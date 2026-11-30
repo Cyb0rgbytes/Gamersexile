@@ -1,5 +1,7 @@
 import "server-only";
 import { AuthError, requireUserId } from "@/lib/auth";
+import { securityEvent } from "@/lib/security/log";
+import { isRateLimited } from "@/lib/security/ratelimit";
 import type { TeamErrorCode } from "./config";
 import { getMembership, getTeamById, type Team } from "./queries";
 
@@ -15,14 +17,18 @@ export class TeamError extends Error {
   }
 }
 
-/** Signed-in user id, or TeamError("auth-disabled" | "unauthenticated"). */
+/** Signed-in user id, or TeamError("auth-disabled" | "unauthenticated").
+ *  Only Server Actions call this, so it also applies the per-minute limit. */
 export async function requireSignedIn(): Promise<string> {
+  let userId: string;
   try {
-    return await requireUserId();
+    userId = await requireUserId();
   } catch (e) {
     if (e instanceof AuthError) throw new TeamError(e.code === "auth-disabled" ? "auth-disabled" : "unauthenticated");
     throw e;
   }
+  if (await isRateLimited("actions", userId)) throw new TeamError("too-fast");
+  return userId;
 }
 
 async function loadTeam(teamId: unknown): Promise<Team> {
@@ -45,7 +51,10 @@ export async function requireMember(teamId: unknown) {
 export async function requireCaptain(teamId: unknown) {
   const userId = await requireSignedIn();
   const team = await loadTeam(teamId);
-  if (team.captainId !== userId) throw new TeamError("forbidden");
+  if (team.captainId !== userId) {
+    securityEvent("forbidden", { area: "teams", userId, teamId: team.id });
+    throw new TeamError("forbidden");
+  }
   return { userId, team };
 }
 

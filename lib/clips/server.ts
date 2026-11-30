@@ -1,7 +1,9 @@
 import "server-only";
 import { and, count, eq, gte } from "drizzle-orm";
-import { AuthError } from "@/lib/auth";
+import { AuthError, requireUserId } from "@/lib/auth";
 import { getClipsBucket, getDb, schema } from "@/lib/db";
+import { isJsonRequest, isSameOrigin } from "@/lib/security/origin";
+import { isRateLimited } from "@/lib/security/ratelimit";
 import {
   CLIP_ID_RE,
   UPLOADS_PER_DAY,
@@ -53,6 +55,7 @@ const STATUS: Partial<Record<ClipErrorCode, number>> = {
   forbidden: 403,
   "not-found": 404,
   "rate-limited": 429,
+  "too-fast": 429,
   "too-large": 413,
   server: 500,
 };
@@ -68,6 +71,24 @@ export function toCode(err: unknown): ClipErrorCode {
 export function errorResponse(err: unknown): Response {
   const code = toCode(err);
   return Response.json({ ok: false, error: code }, { status: STATUS[code] ?? 400, headers: { "Cache-Control": "no-store" } });
+}
+
+/* ── Request guards ───────────────────────────────────────────────────── */
+
+/** Every upload route: same-origin (CSRF), signed in, per-minute limit.
+ *  `json` routes also require a JSON content type. Returns the user id. */
+export async function guardUpload(req: Request, opts: { json?: boolean } = {}): Promise<string> {
+  if (!isSameOrigin(req) || (opts.json && !isJsonRequest(req))) throw new ClipError("forbidden");
+  const userId = await requireUserId();
+  if (await isRateLimited("upload", userId)) throw new ClipError("too-fast");
+  return userId;
+}
+
+/** Signed-in user for a clip Server Action, with the per-minute limit. */
+export async function actionUser(): Promise<string> {
+  const userId = await requireUserId();
+  if (await isRateLimited("actions", userId)) throw new ClipError("too-fast");
+  return userId;
 }
 
 /* ── Rate limit ───────────────────────────────────────────────────────── */

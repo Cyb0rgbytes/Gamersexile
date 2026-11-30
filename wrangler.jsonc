@@ -47,6 +47,13 @@
   "images": {
     "binding": "IMAGES"
   },
+  // Per-minute rate limits (lib/security/ratelimit.ts). namespace_id is any
+  // number unique within the account; limits are per Cloudflare location.
+  "ratelimits": [
+    { "name": "RL_ACTIONS", "namespace_id": "47001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "RL_UPLOAD", "namespace_id": "47002", "simple": { "limit": 60, "period": 60 } },
+    { "name": "RL_PUBLIC", "namespace_id": "47003", "simple": { "limit": 20, "period": 60 } }
+  ],
   "vars": {
     // Public values. Secrets (CLERK_SECRET_KEY) are set with
     //   npx wrangler secret put CLERK_SECRET_KEY

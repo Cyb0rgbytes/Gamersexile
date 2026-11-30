@@ -6,13 +6,36 @@ import type { NextConfig } from "next";
  * deployment in DNS / the host's domain settings for this to take effect. */
 const ALT_HOSTS = ["gamersexile.org", "www.gamersexile.org", "www.gamersexile.net"];
 
-/* Security headers on every page and API response. No full script CSP yet:
- * Clerk, Turnstile and Next's inline bootstrap would each need allow-listing;
- * frame-ancestors alone stops clickjacking of the captain/admin buttons. */
+/* Hosts the pages legitimately load from: Clerk (production frontend API on
+ * clerk.gamersexile.net, *.clerk.accounts.dev in development), Cloudflare
+ * Turnstile (Clerk's bot check), Clerk-hosted and Discord avatars. */
+const CLERK = "https://clerk.gamersexile.net https://*.clerk.accounts.dev";
+const FULL_CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' ${CLERK} https://challenges.cloudflare.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://img.clerk.com https://images.clerk.dev https://cdn.discordapp.com",
+  "font-src 'self' data:",
+  `connect-src 'self' ${CLERK} https://clerk-telemetry.com`,
+  "frame-src https://challenges.cloudflare.com",
+  "worker-src 'self' blob:",
+  "media-src 'self' blob:",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "form-action 'self'",
+  "report-uri /api/csp-report",
+].join("; ");
+
+/* Security headers on every page and API response. The enforced CSP covers
+ * clickjacking, <base> and plugin injection; the full allow-list runs in
+ * Report-Only mode first, with violations logged by /api/csp-report. Once the
+ * logs are clean, move FULL_CSP into the enforced header. */
 const SECURITY_HEADERS = [
-  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains; preload" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+  { key: "Content-Security-Policy-Report-Only", value: FULL_CSP },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },

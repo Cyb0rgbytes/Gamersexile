@@ -139,9 +139,16 @@ export const clipReports = sqliteTable(
       .references(() => clips.id, { onDelete: "cascade" }),
     userId: text("user_id").notNull(),
     reason: text("reason").notNull(),
+    /** Reporter was an established account (see TRUSTED_REPORTER_AGE_S).
+     *  Only trusted reports count toward the auto-hide threshold. */
+    trusted: integer("trusted", { mode: "boolean" }).notNull().default(true),
     createdAt: integer("created_at").notNull().default(now),
   },
   (t) => [primaryKey({ columns: [t.clipId, t.userId] })],
 );
 
 export const REPORT_HIDE_THRESHOLD = 3;
+/** Accounts younger than this (or without Discord linked) can still report,
+ *  but their reports alone never auto-hide a clip. Stops throwaway accounts
+ *  from hiding any clip with three sign-ups. */
+export const TRUSTED_REPORTER_AGE_S = 7 * 86400;

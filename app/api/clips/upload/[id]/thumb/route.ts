@@ -1,4 +1,3 @@
-import { requireUserId } from "@/lib/auth";
 import { getClipsBucket } from "@/lib/db";
 import { MAX_THUMB_BYTES, THUMB_TYPES, isThumbMime } from "@/lib/clips/constants";
 import {
@@ -8,13 +7,14 @@ import {
   pendingThumbKey,
   readBodyCapped,
   sniffThumb,
+  guardUpload,
 } from "@/lib/clips/server";
 
 /* PUT /api/clips/upload/:id/thumb — the poster frame the browser cut from the
  * video (step 2, optional). WebP or JPEG, at most 300 KB, magic bytes checked. */
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const userId = await requireUserId();
+    const userId = await guardUpload(req);
     const { id } = await params;
     const pending = await loadPending(id, userId);
 
