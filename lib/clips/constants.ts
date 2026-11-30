@@ -101,6 +101,7 @@ export const ERROR_CODES = [
   "not-found",
   "rate-limited",
   "too-fast",
+  "consent-required",
   "invalid-title",
   "invalid-game",
   "invalid-type",

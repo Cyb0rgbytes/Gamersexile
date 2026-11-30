@@ -38,7 +38,7 @@
   "cta": {
     "joinDiscord": "Rejoindre le Discord",
     "joinTheDiscord": "Rejoins le Discord",
-    "freeLine": "Gratuit pour toujours · Sans candidature · Tous niveaux"
+    "freeLine": "Inscription gratuite · Sans candidature · Tous niveaux"
   },
   "brand": {
     "homeLabel": "{name} — accueil",
@@ -54,8 +54,11 @@
     "getInTouch": "Nous contacter",
     "contactLead": "Partenariats, presse ou demandes liées aux tournois.",
     "rights": "© {year} {name}. Tous droits réservés.",
-    "privacy": "Confidentialité et cookies",
-    "terms": "Conditions et remboursements"
+    "privacy": "Confidentialité",
+    "cookies": "Cookies",
+    "terms": "Conditions",
+    "refunds": "Remboursements",
+    "legalNav": "Mentions légales"
   },
   "beacon": {
     "label": "Rejoins le Discord",
@@ -109,5 +112,11 @@
   },
   "social": {
     "onPlatform": "{name} sur {platform}"
+  },
+  "cookieNotice": {
+    "label": "Information sur les cookies",
+    "text": "Gamers Exile n'utilise que les cookies nécessaires à la connexion, à ta langue et à la sécurité. Ni pistage ni publicité.",
+    "policy": "Politique de cookies",
+    "ok": "OK"
   }
 }

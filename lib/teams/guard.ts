@@ -1,5 +1,6 @@
 import "server-only";
 import { AuthError, requireUserId } from "@/lib/auth";
+import { hasAcceptedTerms } from "@/lib/consent";
 import { securityEvent } from "@/lib/security/log";
 import { isRateLimited } from "@/lib/security/ratelimit";
 import type { TeamErrorCode } from "./config";
@@ -18,8 +19,10 @@ export class TeamError extends Error {
 }
 
 /** Signed-in user id, or TeamError("auth-disabled" | "unauthenticated").
- *  Only Server Actions call this, so it also applies the per-minute limit. */
-export async function requireSignedIn(): Promise<string> {
+ *  Only Server Actions call this, so it also applies the per-minute limit
+ *  and, unless `consent: false` (account deletion, consent itself), requires
+ *  the current Terms to be accepted. */
+export async function requireSignedIn(opts: { consent?: boolean } = {}): Promise<string> {
   let userId: string;
   try {
     userId = await requireUserId();
@@ -28,6 +31,7 @@ export async function requireSignedIn(): Promise<string> {
     throw e;
   }
   if (await isRateLimited("actions", userId)) throw new TeamError("too-fast");
+  if (opts.consent !== false && !(await hasAcceptedTerms(userId))) throw new TeamError("consent-required");
   return userId;
 }
 

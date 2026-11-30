@@ -1,5 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
+import { cookiesAr, cookiesEn } from "./cookies";
 import { privacyAr, privacyEn } from "./privacy";
+import { refundsAr, refundsEn } from "./refunds";
 import { termsAr, termsEn } from "./terms";
 import type { LegalDoc } from "./types";
 
@@ -9,6 +11,8 @@ export type { LegalDoc } from "./types";
 const DOCS = {
   privacy: { en: privacyEn, ar: privacyAr },
   terms: { en: termsEn, ar: termsAr },
+  cookies: { en: cookiesEn, ar: cookiesAr },
+  refunds: { en: refundsEn, ar: refundsAr },
 } as const;
 
 /* Shown above the English text in locales that have no translation yet. */
@@ -29,7 +33,9 @@ export interface LegalView {
   notice?: string;
 }
 
-export function getLegal(kind: keyof typeof DOCS, locale: Locale): LegalView {
+export type LegalKind = keyof typeof DOCS;
+
+export function getLegal(kind: LegalKind, locale: Locale): LegalView {
   if (locale === "ar") return { doc: DOCS[kind].ar, lang: "ar", dir: "rtl" };
   return { doc: DOCS[kind].en, lang: "en", dir: "ltr", notice: ENGLISH_ONLY[locale] };
 }

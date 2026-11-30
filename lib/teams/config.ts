@@ -52,6 +52,7 @@ export const TEAM_ERRORS = [
   "not-a-member",
   "confirm-mismatch",
   "too-fast",
+  "consent-required",
   "unknown",
 ] as const;
 export type TeamErrorCode = (typeof TEAM_ERRORS)[number];
