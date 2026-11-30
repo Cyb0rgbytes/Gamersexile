@@ -35,7 +35,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero t={t.home.hero} />
-      <Marquee items={band} />
+      <Marquee items={band} labels={t.common.motion} />
       <Pillars />
       <FeaturedTournament />
       <CreatorSpotlight />

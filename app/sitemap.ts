@@ -21,6 +21,8 @@ const PAGES: { path: string; freq: "daily" | "weekly" | "monthly"; priority: num
   { path: "/join", freq: "monthly", priority: 0.8 },
   { path: "/privacy", freq: "monthly", priority: 0.3 },
   { path: "/terms", freq: "monthly", priority: 0.3 },
+  { path: "/cookies", freq: "monthly", priority: 0.3 },
+  { path: "/refunds", freq: "monthly", priority: 0.3 },
 ];
 
 const abs = (path: string) => `${SITE.url}${path}`;

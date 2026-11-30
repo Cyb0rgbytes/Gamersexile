@@ -9,11 +9,14 @@ export function Avatar({
   src,
   size = 40,
   className = "",
+  labelled = false,
 }: {
   name: string;
   src: string | null;
   size?: number;
   className?: string;
+  /** Expose the name to assistive tech, for avatars shown without a visible name. */
+  labelled?: boolean;
 }) {
   const initials =
     name
@@ -31,7 +34,7 @@ export function Avatar({
         height: size,
         backgroundColor: src ? undefined : `oklch(0.38 0.1 ${hueOf(name)})`,
       }}
-      aria-hidden="true"
+      {...(labelled ? { role: "img", "aria-label": name, title: name } : { "aria-hidden": true })}
     >
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element

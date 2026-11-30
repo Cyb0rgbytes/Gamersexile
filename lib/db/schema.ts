@@ -18,6 +18,14 @@ export const profiles = sqliteTable("profiles", {
   displayName: text("display_name").notNull(),
   avatarUrl: text("avatar_url"),
   discordUsername: text("discord_username"),
+  /** Consent record (lib/consent): the LEGAL_UPDATED version of the Terms and
+   *  Privacy Policy accepted, when, and the 18+ confirmation. */
+  termsVersion: text("terms_version"),
+  termsAcceptedAt: integer("terms_accepted_at"),
+  ageConfirmedAt: integer("age_confirmed_at"),
+  /** Optional news/event emails: separate, unticked by default, revocable. */
+  marketingOptIn: integer("marketing_opt_in", { mode: "boolean" }).notNull().default(false),
+  marketingChangedAt: integer("marketing_changed_at"),
   createdAt: integer("created_at").notNull().default(now),
   updatedAt: integer("updated_at").notNull().default(now),
 });
@@ -94,6 +102,8 @@ export const clips = sqliteTable(
     userId: text("user_id").notNull(),
     title: text("title").notNull(),
     game: text("game").notNull(),
+    /** Optional, up to DESCRIPTION_MAX characters; line breaks kept. */
+    description: text("description"),
     videoKey: text("video_key").notNull(), // R2 key in CLIPS bucket
     thumbKey: text("thumb_key"), // R2 key of the poster frame (webp/jpeg)
     mime: text("mime").notNull(),
@@ -108,6 +118,8 @@ export const clips = sqliteTable(
     clutchCount: integer("clutch_count").notNull().default(0),
     lolCount: integer("lol_count").notNull().default(0),
     createdAt: integer("created_at").notNull().default(now),
+    /** Last time the owner edited title, game or description. */
+    editedAt: integer("edited_at"),
   },
   (t) => [
     index("clips_status_created_idx").on(t.status, t.createdAt),

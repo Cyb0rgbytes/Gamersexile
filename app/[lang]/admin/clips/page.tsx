@@ -52,10 +52,10 @@ export default async function AdminClipsPage() {
         <ul className="mt-10 grid gap-4">
           {queue.map((clip) => (
             <li key={clip.id} className="clip-notch grid gap-4 border border-steel-line bg-steel p-4 sm:grid-cols-[12rem_1fr]">
-              <Link href={`/clips/${clip.id}`} className="block aspect-video overflow-hidden bg-void" aria-label={a.view}>
+              <Link href={`/clips/${clip.id}`} className="block aspect-video overflow-hidden bg-void" aria-label={`${a.view}: ${clip.title}`}>
                 {clip.hasThumb && (
                   // eslint-disable-next-line @next/next/no-img-element -- R2 poster, served privately for hidden clips
-                  <img src={thumbUrl(clip.id)} alt="" loading="lazy" className="size-full object-cover" />
+                  <img src={thumbUrl(clip.id, clip.editedAt)} alt="" loading="lazy" className="size-full object-cover" />
                 )}
               </Link>
 

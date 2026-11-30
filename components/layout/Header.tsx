@@ -15,6 +15,8 @@ export async function Header() {
     joinDiscord: t.common.cta.joinDiscord,
     joinTheDiscord: t.common.cta.joinTheDiscord,
     language: t.common.language,
+    themeToLight: t.common.theme.toLight,
+    themeToDark: t.common.theme.toDark,
     homeLabel: t.common.brand.homeLabel,
     emblemAlt: t.common.brand.emblemAlt,
   };

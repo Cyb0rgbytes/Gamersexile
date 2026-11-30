@@ -6,7 +6,7 @@ import type { ActionState } from "@/lib/teams/config";
  * their field with aria-describedby + aria-invalid. */
 
 export const inputClass =
-  "w-full border border-steel-line bg-void px-3.5 py-2.5 text-sm text-bone placeholder:text-bone-faint/70 transition-colors hover:border-steel-hi focus:border-violet aria-[invalid=true]:border-rose";
+  "w-full border border-field-line bg-void px-3.5 py-2.5 text-sm text-bone placeholder:text-bone-faint transition-colors hover:border-steel-hi focus:border-violet aria-[invalid=true]:border-rose";
 
 export const labelClass = "block font-display text-[0.7rem] font-semibold tracking-[0.16em] text-bone uppercase";
 

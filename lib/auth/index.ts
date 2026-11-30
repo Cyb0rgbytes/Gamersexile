@@ -67,8 +67,8 @@ export type Profile = typeof schema.profiles.$inferSelect;
 /**
  * The signed-in user's profile row, created or refreshed from Clerk.
  * Display name and avatar follow Clerk; a Discord username linked through
- * Clerk's Discord sign-in fills `discordUsername` if the user has not set
- * one by hand. Call from mutations that need to show the user to others.
+ * Clerk's Discord sign-in fills `discordUsername` when the profile is first
+ * created. Call from mutations that need to show the user to others.
  */
 export async function syncProfile(): Promise<Profile> {
   const userId = await requireUserId();
@@ -85,7 +85,8 @@ export async function syncProfile(): Promise<Profile> {
     userId,
     displayName,
     avatarUrl: user.imageUrl ?? null,
-    discordUsername: existing?.discordUsername ?? discord?.username ?? null,
+    // Pre-filled from Discord sign-in only once, so a removed username stays removed.
+    discordUsername: existing ? existing.discordUsername : (discord?.username ?? null),
     updatedAt: Math.floor(Date.now() / 1000),
   };
 
@@ -97,7 +98,16 @@ export async function syncProfile(): Promise<Profile> {
       set: { displayName: values.displayName, avatarUrl: values.avatarUrl, discordUsername: values.discordUsername, updatedAt: values.updatedAt },
     });
 
-  return { ...values, createdAt: existing?.createdAt ?? values.updatedAt };
+  return {
+    termsVersion: null,
+    termsAcceptedAt: null,
+    ageConfirmedAt: null,
+    marketingOptIn: false,
+    marketingChangedAt: null,
+    createdAt: values.updatedAt,
+    ...existing,
+    ...values,
+  };
 }
 
 /** Set the Discord username shown to teammates (validated by the caller's UI too). */

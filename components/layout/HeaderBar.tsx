@@ -8,6 +8,7 @@ import { stripLocale } from "@/lib/i18n/config";
 import { LogoLockup } from "@/components/brand/LogoLockup";
 import { NotchButton } from "@/components/ui/NotchButton";
 import { MobileNav } from "./MobileNav";
+import { ThemeToggle } from "./ThemeToggle";
 import { NAV, SITE, isNavActive, type NavKey } from "@/lib/site";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -27,6 +28,8 @@ export interface HeaderLabels {
   joinDiscord: string;
   joinTheDiscord: string;
   language: string;
+  themeToLight: string;
+  themeToDark: string;
   homeLabel: string;
   emblemAlt: string;
 }
@@ -92,6 +95,7 @@ export function HeaderBar({ labels, auth }: { labels: HeaderLabels; auth: ReactN
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle toLight={labels.themeToLight} toDark={labels.themeToDark} className="hidden lg:grid" />
           <LanguageSwitcher label={labels.language} className="hidden lg:block" />
 
           <NotchButton href={SITE.discord} external size="sm" className="hidden sm:inline-flex">
