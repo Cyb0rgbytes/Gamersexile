@@ -13,6 +13,8 @@ which this notice does not change:
 - npm dependencies (see package.json and package-lock.json): each under its
   own licence, mostly MIT, Apache-2.0, ISC and BSD. sharp's prebuilt binaries
   include libvips under LGPL-3.0-or-later.
+- Mediabunny (in-browser video trimming and compression): Mozilla Public
+  License 2.0; its source is available at https://github.com/Vanilagy/mediabunny.
 - GSAP and @gsap/react: GreenSock "Standard No Charge" licence
   (https://gsap.com/standard-license).
 - Fonts loaded through next/font/google (Chakra Petch, Inter, Zen Kaku Gothic

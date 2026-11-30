@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SignInPrompt } from "@/components/auth/AuthPanels";
 import { EditClipForm } from "@/components/clips/EditClipForm";
+import { RecutVideo } from "@/components/clips/RecutVideo";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { getUserId } from "@/lib/auth";
+import { videoUrl } from "@/lib/clips/constants";
 import { getClip } from "@/lib/clips/queries";
 import { GAMES } from "@/lib/games";
 import { localePath } from "@/lib/i18n/config";
@@ -31,14 +33,23 @@ export default async function EditClipPage({ params }: { params: Params }) {
     notFound();
   } else {
     body = (
-      <div className="clip-notch mx-auto max-w-2xl border border-steel-line bg-steel p-6 sm:p-9">
-        <EditClipForm
-          clipId={clip.id}
-          initial={{ title: clip.title, game: clip.game, description: clip.description ?? "" }}
-          games={GAMES.map((g) => ({ key: g.key, name: g.name }))}
-          labels={{ ...c.upload, ...c.edit }}
-          errors={c.errors}
-        />
+      <div className="mx-auto grid max-w-2xl gap-6">
+        <div className="clip-notch border border-steel-line bg-steel p-6 sm:p-9">
+          <EditClipForm
+            clipId={clip.id}
+            initial={{ title: clip.title, game: clip.game, description: clip.description ?? "" }}
+            games={GAMES.map((g) => ({ key: g.key, name: g.name }))}
+            labels={{ ...c.upload, ...c.edit }}
+            errors={c.errors}
+          />
+        </div>
+        <section aria-labelledby="recut-title" className="clip-notch border border-steel-line bg-steel p-6 sm:p-9">
+          <h2 id="recut-title" className="font-display text-sm font-bold tracking-[0.16em] text-bone uppercase">
+            {c.edit.recutTitle}
+          </h2>
+          <p className="mt-2 mb-5 text-sm text-bone-dim">{c.edit.recutLead}</p>
+          <RecutVideo clipId={clip.id} src={videoUrl(clip.id, clip.editedAt)} labels={{ ...c.upload, ...c.edit }} errors={c.errors} />
+        </section>
       </div>
     );
   }

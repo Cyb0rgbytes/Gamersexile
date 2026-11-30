@@ -69,7 +69,7 @@ export const privacyEn: LegalDoc = {
               ],
               [
                 "Clips: the videos and poster images you upload, their title, description, game, size and length",
-                "To publish your highlights",
+                "To publish your highlights. Trimming and compression happen in your browser; only the finished clip is uploaded",
                 "Contract",
                 "Until you or a moderator delete them; unfinished uploads are deleted after 1 day",
               ],
@@ -277,7 +277,7 @@ export const privacyAr: LegalDoc = {
               ],
               [
                 "المقاطع: الفيديوهات وصور الغلاف التي ترفعها، وعناوينها، ووصفها، واللعبة، والحجم والمدة",
-                "نشر لقطاتك",
+                "نشر لقطاتك. يتم القص والضغط داخل متصفحك، ولا يُرفع إلا المقطع النهائي",
                 "العقد",
                 "حتى تحذفها أنت أو المشرف، وتُحذف عمليات الرفع غير المكتملة بعد يوم واحد",
               ],
