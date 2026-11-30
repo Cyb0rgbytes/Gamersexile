@@ -44,7 +44,9 @@
     "deleting": "删除中…",
     "noVideo": "你的浏览器无法播放此视频格式。",
     "size": "{size}",
-    "duration": "{duration}"
+    "duration": "{duration}",
+    "edit": "编辑",
+    "edited": "已编辑"
   },
   "reactions": {
     "label": "回应",
@@ -88,6 +90,9 @@
     "titlePlaceholder": "亚海悬城 1v4 残局翻盘",
     "gameLabel": "游戏",
     "gamePlaceholder": "选择游戏",
+    "descriptionLabel": "描述（可选）",
+    "descriptionHint": "最多 {max} 个字符。使用了 AI 工具？请在此注明。",
+    "descriptionPlaceholder": "发生了什么、谁在玩、什么段位…",
     "fileLabel": "视频文件",
     "fileHint": "MP4、WebM 或 MOV · 最大 {max}",
     "choose": "选择视频",
@@ -116,6 +121,7 @@
     "consent-required": "请先同意当前的服务条款和隐私政策。",
     "invalid-title": "标题需为 3 到 80 个字符。",
     "invalid-game": "请从列表中选择游戏。",
+    "invalid-description": "描述最多 500 个字符。",
     "invalid-type": "不支持该文件类型，请使用 MP4、WebM 或 MOV。",
     "too-large": "文件超过 45 MB，请剪短后重试。",
     "bad-signature": "该文件看起来不是其声称格式的真实视频。",
@@ -128,5 +134,13 @@
     "already-reported": "你已经举报过这个片段了。",
     "network": "网络错误，请检查连接后重试。",
     "server": "我们这边出了点问题，请重试。"
+  },
+  "edit": {
+    "eyebrow": "片段",
+    "title": "编辑片段",
+    "lead": "修改标题、游戏或描述。视频本身无法替换。",
+    "save": "保存更改",
+    "saving": "正在保存…",
+    "cancel": "取消"
   }
 }

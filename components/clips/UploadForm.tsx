@@ -10,6 +10,7 @@ import {
   THUMB_TARGET_BYTES,
   THUMB_WIDTH,
   TITLE_MAX,
+  DESCRIPTION_MAX,
   TITLE_MIN,
   VIDEO_ACCEPT,
   normaliseTitle,
@@ -34,6 +35,9 @@ type Labels = {
   titlePlaceholder: string;
   gameLabel: string;
   gamePlaceholder: string;
+  descriptionLabel: string;
+  descriptionHint: string;
+  descriptionPlaceholder: string;
   fileLabel: string;
   fileHint: string;
   choose: string;
@@ -161,7 +165,7 @@ function send(
 
 /* ── Component ────────────────────────────────────────────────────────── */
 
-const field = "clip-notch-sm w-full border border-steel-line bg-void px-3 py-2.5 text-bone placeholder:text-bone-faint/70 focus:border-crimson";
+const field = "clip-notch-sm w-full border border-field-line bg-void px-3 py-2.5 text-bone placeholder:text-bone-faint focus:border-crimson";
 const labelCls = "font-display text-xs tracking-[0.14em] text-bone-faint uppercase";
 
 export function UploadForm({ games, labels, errors }: UploadFormProps) {
@@ -216,8 +220,10 @@ export function UploadForm({ games, labels, errors }: UploadFormProps) {
     const data = new FormData(e.currentTarget);
     const title = normaliseTitle(data.get("title"));
     const game = String(data.get("game") ?? "");
+    const description = String(data.get("description") ?? "");
     if (!title) return setError(errors["invalid-title"]);
     if (!games.some((g) => g.key === game)) return setError(errors["invalid-game"]);
+    if ([...description.trim()].length > DESCRIPTION_MAX) return setError(errors["invalid-description"]);
 
     setError(null);
     setPhase("uploading");
@@ -230,7 +236,7 @@ export function UploadForm({ games, labels, errors }: UploadFormProps) {
       const init = await send(
         "POST",
         "/api/clips/upload",
-        JSON.stringify({ title, game, mime, fileName: file.name, size: file.size, durationS: duration }),
+        JSON.stringify({ title, game, description, mime, fileName: file.name, size: file.size, durationS: duration }),
         { contentType: "application/json", register },
       );
       const id = String(init.id);
@@ -317,6 +323,22 @@ export function UploadForm({ games, labels, errors }: UploadFormProps) {
             </option>
           ))}
         </select>
+      </label>
+
+      <label className="grid gap-2">
+        <span className={labelCls}>{labels.descriptionLabel}</span>
+        <textarea
+          name="description"
+          rows={3}
+          maxLength={DESCRIPTION_MAX}
+          placeholder={labels.descriptionPlaceholder}
+          disabled={busy}
+          className={`${field} resize-y`}
+          aria-describedby="clip-desc-hint"
+        />
+        <span id="clip-desc-hint" className="text-xs text-bone-faint">
+          {fill(labels.descriptionHint, { max: DESCRIPTION_MAX })}
+        </span>
       </label>
 
       <div className="grid gap-2">

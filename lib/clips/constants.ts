@@ -30,6 +30,7 @@ export const THUMB_WIDTH = 640;
 
 export const TITLE_MIN = 3;
 export const TITLE_MAX = 80;
+export const DESCRIPTION_MAX = 500;
 
 export const MAX_DURATION_S = 60 * 60;
 
@@ -84,6 +85,16 @@ export function normaliseTitle(raw: unknown): string | null {
   return len >= TITLE_MIN && len <= TITLE_MAX ? t : null;
 }
 
+/** Optional description: trimmed, at most two blank lines in a row, up to
+ *  DESCRIPTION_MAX code points. Empty → null. Undefined → invalid. */
+export function normaliseDescription(raw: unknown): string | null | undefined {
+  if (raw === undefined || raw === null) return null;
+  if (typeof raw !== "string") return undefined;
+  const d = raw.replace(/\r\n?/g, "\n").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  if (!d) return null;
+  return [...d].length <= DESCRIPTION_MAX ? d : undefined;
+}
+
 export const REPORT_REASONS = ["spam", "nsfw", "harassment", "cheating", "copyright", "other"] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 export const isReportReason = (v: unknown): v is ReportReason =>
@@ -104,6 +115,7 @@ export const ERROR_CODES = [
   "consent-required",
   "invalid-title",
   "invalid-game",
+  "invalid-description",
   "invalid-type",
   "too-large",
   "bad-signature",

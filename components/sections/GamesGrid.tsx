@@ -42,7 +42,7 @@ export async function GamesGrid() {
                     {game.name}
                   </h3>
                   <p className="mt-2.5 text-[0.7rem] text-bone-faint">{t.common.genres[game.genre]}</p>
-                  <p className="mt-0.5 font-mono text-[0.65rem] text-bone-faint/70">
+                  <p className="mt-0.5 font-mono text-[0.65rem] text-bone-faint">
                     {game.platforms.map((p) => t.common.platforms[p]).join(" · ")}
                   </p>
                 </div>

@@ -102,6 +102,8 @@ export const clips = sqliteTable(
     userId: text("user_id").notNull(),
     title: text("title").notNull(),
     game: text("game").notNull(),
+    /** Optional, up to DESCRIPTION_MAX characters; line breaks kept. */
+    description: text("description"),
     videoKey: text("video_key").notNull(), // R2 key in CLIPS bucket
     thumbKey: text("thumb_key"), // R2 key of the poster frame (webp/jpeg)
     mime: text("mime").notNull(),
@@ -116,6 +118,8 @@ export const clips = sqliteTable(
     clutchCount: integer("clutch_count").notNull().default(0),
     lolCount: integer("lol_count").notNull().default(0),
     createdAt: integer("created_at").notNull().default(now),
+    /** Last time the owner edited title, game or description. */
+    editedAt: integer("edited_at"),
   },
   (t) => [
     index("clips_status_created_idx").on(t.status, t.createdAt),

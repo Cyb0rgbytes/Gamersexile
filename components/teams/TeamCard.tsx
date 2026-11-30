@@ -51,7 +51,7 @@ export function TeamCard({ team, t }: { team: TeamCardData; t: Dictionary["teams
         <div className="mt-4 mb-5 flex items-center gap-3">
           <div className="flex -space-x-2">
             {team.roster.map((m, i) => (
-              <Avatar key={i} name={m.displayName} src={m.avatarUrl} size={28} className="ring-2 ring-steel" />
+              <Avatar key={i} name={m.displayName} src={m.avatarUrl} size={28} className="ring-2 ring-steel" labelled />
             ))}
             {extra > 0 && (
               <span className="inline-grid size-7 place-items-center rounded-full border border-steel-line bg-void font-mono text-[0.6rem] text-bone-dim ring-2 ring-steel">

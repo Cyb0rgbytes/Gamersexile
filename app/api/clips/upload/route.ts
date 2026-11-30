@@ -6,6 +6,7 @@ import {
   PART_SIZE,
   VIDEO_TYPES,
   isVideoMime,
+  normaliseDescription,
   normaliseTitle,
   resolveVideoMime,
 } from "@/lib/clips/constants";
@@ -59,6 +60,9 @@ export async function POST(req: Request) {
     const game = typeof body.game === "string" ? body.game : "";
     if (!GAME_KEYS.includes(game)) throw new ClipError("invalid-game");
 
+    const description = normaliseDescription(body.description);
+    if (description === undefined) throw new ClipError("invalid-description");
+
     const name = typeof body.fileName === "string" ? body.fileName.slice(0, 255) : "";
     const type = typeof body.mime === "string" ? body.mime : "";
     const mime = resolveVideoMime(type, name);
@@ -90,6 +94,7 @@ export async function POST(req: Request) {
       parts,
       title,
       game,
+      description,
       durationS,
       createdAt: nowS(),
     });

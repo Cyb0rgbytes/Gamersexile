@@ -44,7 +44,9 @@
     "deleting": "Wird gelöscht…",
     "noVideo": "Dein Browser kann dieses Videoformat nicht abspielen.",
     "size": "{size}",
-    "duration": "{duration}"
+    "duration": "{duration}",
+    "edit": "Bearbeiten",
+    "edited": "bearbeitet"
   },
   "reactions": {
     "label": "Reaktionen",
@@ -88,6 +90,9 @@
     "titlePlaceholder": "1v4-Clutch auf Ascent",
     "gameLabel": "Spiel",
     "gamePlaceholder": "Spiel auswählen",
+    "descriptionLabel": "Beschreibung (optional)",
+    "descriptionHint": "Bis zu {max} Zeichen. Mit KI-Tools erstellt? Schreib es hier dazu.",
+    "descriptionPlaceholder": "Was passiert ist, wer gespielt hat, welcher Rang…",
     "fileLabel": "Videodatei",
     "fileHint": "MP4, WebM oder MOV · max. {max}",
     "choose": "Video auswählen",
@@ -116,6 +121,7 @@
     "consent-required": "Bitte akzeptiere zuerst die aktuellen Nutzungsbedingungen und die Datenschutzerklärung.",
     "invalid-title": "Titel brauchen 3 bis 80 Zeichen.",
     "invalid-game": "Wähle ein Spiel aus der Liste.",
+    "invalid-description": "Beschreibungen dürfen bis zu 500 Zeichen lang sein.",
     "invalid-type": "Dieser Dateityp wird nicht unterstützt. Nutze MP4, WebM oder MOV.",
     "too-large": "Die Datei ist größer als 45 MB. Kürz sie und versuch es noch mal.",
     "bad-signature": "Diese Datei sieht nicht nach einem echten Video des angegebenen Typs aus.",
@@ -128,5 +134,13 @@
     "already-reported": "Du hast diesen Clip bereits gemeldet.",
     "network": "Netzwerkfehler. Prüf deine Verbindung und versuch es noch mal.",
     "server": "Bei uns ist etwas schiefgelaufen. Bitte versuch es noch mal."
+  },
+  "edit": {
+    "eyebrow": "Clips",
+    "title": "Clip bearbeiten",
+    "lead": "Ändere Titel, Spiel oder Beschreibung. Das Video selbst kann nicht ersetzt werden.",
+    "save": "Änderungen speichern",
+    "saving": "Wird gespeichert…",
+    "cancel": "Abbrechen"
   }
 }

@@ -7,16 +7,18 @@ import type { NextConfig } from "next";
 const ALT_HOSTS = ["gamersexile.org", "www.gamersexile.org", "www.gamersexile.net"];
 
 /* Hosts the pages legitimately load from: Clerk (production frontend API on
- * clerk.gamersexile.net, *.clerk.accounts.dev in development), Cloudflare
- * Turnstile (Clerk's bot check), Clerk-hosted and Discord avatars. */
+ * clerk.gamersexile.net, *.clerk.accounts.dev in development, and its bot
+ * protection on *.protect.clerk.com, which probes several ports), Cloudflare
+ * Turnstile, Clerk-hosted and Discord avatars. */
 const CLERK = "https://clerk.gamersexile.net https://*.clerk.accounts.dev";
+const CLERK_PROTECT = "https://cdn.protect.clerk.com https://*.protect.clerk.com:*";
 const FULL_CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${CLERK} https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline' ${CLERK} ${CLERK_PROTECT} https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://img.clerk.com https://images.clerk.dev https://cdn.discordapp.com",
   "font-src 'self' data:",
-  `connect-src 'self' ${CLERK} https://clerk-telemetry.com`,
+  `connect-src 'self' ${CLERK} ${CLERK_PROTECT} https://clerk-telemetry.com`,
   "frame-src https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "media-src 'self' blob:",

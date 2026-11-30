@@ -104,6 +104,7 @@ export default async function ClipPage({ params }: { params: Params }) {
           preload="metadata"
           poster={clip.hasThumb ? thumbUrl(clip.id) : undefined}
           src={videoUrl(clip.id)}
+          aria-label={clip.title}
           className="aspect-video max-h-[75svh] w-full bg-black"
         >
           {c.clip.noVideo}
@@ -127,6 +128,9 @@ export default async function ClipPage({ params }: { params: Params }) {
           </div>
 
           <h1 className="mt-4 font-display text-2xl leading-tight font-bold tracking-display break-words text-bone">{clip.title}</h1>
+          {clip.description && (
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed break-words whitespace-pre-line text-bone-dim">{clip.description}</p>
+          )}
 
           <div className="mt-4 flex items-center gap-3">
             <Avatar name={clip.author.name} url={clip.author.avatarUrl} size={36} />
@@ -136,6 +140,12 @@ export default async function ClipPage({ params }: { params: Params }) {
                 <time dateTime={created.toISOString()} title={created.toLocaleString(locale)}>
                   {fill(c.clip.posted, { date: relativeTime(clip.createdAt, locale) })}
                 </time>
+                {clip.editedAt && (
+                  <>
+                    {" · "}
+                    <time dateTime={new Date(clip.editedAt * 1000).toISOString()}>{c.clip.edited}</time>
+                  </>
+                )}
               </p>
             </div>
           </div>
@@ -153,6 +163,14 @@ export default async function ClipPage({ params }: { params: Params }) {
               signInLabel={c.reactions.signIn}
               errors={c.errors}
             />
+          )}
+          {isOwner && (
+            <Link
+              href={`${path}/edit`}
+              className="clip-notch-sm inline-flex items-center gap-2 border border-steel-line px-3 py-2 text-xs text-bone-dim transition-colors hover:border-steel-hi hover:text-bone"
+            >
+              {c.clip.edit}
+            </Link>
           )}
           {(isOwner || admin) && (
             <DeleteClipButton

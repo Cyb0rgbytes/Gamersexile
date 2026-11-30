@@ -9,6 +9,7 @@ import { NotchButton } from "@/components/ui/NotchButton";
 import { KanjiWatermark } from "@/components/ui/Texture";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 import { NAV, SITE, isNavActive } from "@/lib/site";
 import type { HeaderLabels } from "./HeaderBar";
 
@@ -55,7 +56,7 @@ export function MobileNav({ labels, auth }: { labels: HeaderLabels; auth?: React
       if (e.key !== "Tab" || !panelRef.current) return;
 
       const focusable = panelRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])',
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
       );
       if (focusable.length === 0) return;
 
@@ -122,6 +123,7 @@ export function MobileNav({ labels, auth }: { labels: HeaderLabels; auth?: React
             />
 
             <div className="flex items-center justify-end gap-4 px-gutter py-5">
+              <ThemeToggle toLight={labels.themeToLight} toDark={labels.themeToDark} />
               <LanguageSwitcher label={labels.language} />
               <button
                 type="button"

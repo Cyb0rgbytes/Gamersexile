@@ -6,9 +6,12 @@ import { isAdmin, isEstablishedAccount, requireAdmin } from "@/lib/auth";
 import { REPORT_HIDE_THRESHOLD, TRUSTED_REPORTER_AGE_S } from "@/lib/db/schema";
 import { securityEvent } from "@/lib/security/log";
 import { getDb, schema } from "@/lib/db";
+import { GAME_KEYS } from "@/lib/games";
 import {
   countsOf,
   isReaction,
+  normaliseDescription,
+  normaliseTitle,
   isReportReason,
   type ActionResult,
   type ReactionCounts,
@@ -139,6 +142,47 @@ export async function reportClip(clipId: string, reason: string): Promise<Action
     if (hidden) securityEvent("clip-auto-hidden", { clipId: clip.id, lastReporter: userId });
     revalidate();
     return { ok: true, data: { hidden } };
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+/* ── Editing ──────────────────────────────────────────────────────────── */
+
+export interface ClipEdit {
+  title: string;
+  game: string;
+  description: string;
+}
+
+/** Owner edits a clip's title, game and description. Video and poster are
+ *  fixed: replacing them would be a new clip. */
+export async function updateClip(clipId: string, input: ClipEdit): Promise<ActionResult> {
+  try {
+    const userId = await actionUser();
+    if (!isClipId(clipId)) throw new ClipError("not-found");
+    const title = normaliseTitle(input?.title);
+    if (!title) throw new ClipError("invalid-title");
+    const game = typeof input?.game === "string" ? input.game : "";
+    if (!GAME_KEYS.includes(game)) throw new ClipError("invalid-game");
+    const description = normaliseDescription(input?.description);
+    if (description === undefined) throw new ClipError("invalid-description");
+
+    const db = await getDb();
+    const res = await db
+      .update(clips)
+      .set({ title, game, description, editedAt: sql`(unixepoch())` })
+      .where(and(eq(clips.id, clipId), eq(clips.userId, userId)))
+      .returning({ id: clips.id });
+    if (res.length === 0) {
+      const exists = await db.query.clips.findFirst({ where: eq(clips.id, clipId), columns: { id: true } });
+      if (!exists) throw new ClipError("not-found");
+      securityEvent("forbidden", { area: "clips", userId, clipId });
+      throw new ClipError("forbidden");
+    }
+
+    revalidate();
+    return { ok: true, data: undefined };
   } catch (err) {
     return fail(err);
   }

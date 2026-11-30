@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import type { FaqItem } from "@/types";
@@ -13,6 +13,7 @@ import type { FaqItem } from "@/types";
 
 export function Accordion({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
+  const uid = useId();
   const reduce = usePrefersReducedMotion();
 
   return (
@@ -27,6 +28,7 @@ export function Accordion({ items }: { items: FaqItem[] }) {
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
+                aria-controls={`${uid}-panel-${i}`}
                 className="group flex w-full items-center justify-between gap-6 py-5 text-start transition-colors hover:text-bone"
               >
                 <span
@@ -54,6 +56,7 @@ export function Accordion({ items }: { items: FaqItem[] }) {
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
+                  id={`${uid}-panel-${i}`}
                   initial={reduce ? false : { height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
