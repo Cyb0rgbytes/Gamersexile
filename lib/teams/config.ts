@@ -51,6 +51,7 @@ export const TEAM_ERRORS = [
   "cannot-remove-self",
   "not-a-member",
   "confirm-mismatch",
+  "too-fast",
   "unknown",
 ] as const;
 export type TeamErrorCode = (typeof TEAM_ERRORS)[number];

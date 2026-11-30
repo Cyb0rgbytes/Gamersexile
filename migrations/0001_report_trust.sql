@@ -1,0 +1,1 @@
+ALTER TABLE `clip_reports` ADD `trusted` integer DEFAULT true NOT NULL;

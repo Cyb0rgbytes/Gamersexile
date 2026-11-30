@@ -2,6 +2,7 @@ import "server-only";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { eq } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db";
+import { securityEvent } from "@/lib/security/log";
 import { AUTH_ENABLED } from "./enabled";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -46,8 +47,19 @@ export async function isAdmin(): Promise<boolean> {
 
 export async function requireAdmin(): Promise<string> {
   const id = await requireUserId();
-  if (!(await isAdmin())) throw new AuthError("forbidden");
+  if (!(await isAdmin())) {
+    securityEvent("forbidden", { area: "admin", userId: id });
+    throw new AuthError("forbidden");
+  }
   return id;
+}
+
+/** Account is older than `minAgeS` or has Discord linked. False if Clerk is unreachable. */
+export async function isEstablishedAccount(minAgeS: number): Promise<boolean> {
+  const user = await currentUser().catch(() => null);
+  if (!user) return false;
+  const discord = user.externalAccounts.some((a) => a.provider === "oauth_discord" || a.provider === "discord");
+  return discord || Date.now() - user.createdAt >= minAgeS * 1000;
 }
 
 export type Profile = typeof schema.profiles.$inferSelect;

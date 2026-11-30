@@ -1,5 +1,5 @@
 import { revalidatePath } from "next/cache";
-import { requireUserId, syncProfile } from "@/lib/auth";
+import { syncProfile } from "@/lib/auth";
 import { getClipsBucket, getDb, schema } from "@/lib/db";
 import { MAX_CLIP_BYTES } from "@/lib/clips/constants";
 import {
@@ -12,13 +12,14 @@ import {
   pendingThumbKey,
   readBodyCapped,
   thumbKeyFor,
+  guardUpload,
 } from "@/lib/clips/server";
 
 /* POST /api/clips/upload/:id/complete — step 4. Assembles the parts, checks
  * the stored object's real size, then (and only then) inserts the clip row. */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const userId = await requireUserId();
+    const userId = await guardUpload(req, { json: true });
     const { id } = await params;
     const pending = await loadPending(id, userId);
     await assertUploadQuota(userId, { includePending: false });

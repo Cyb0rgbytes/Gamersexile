@@ -1,7 +1,6 @@
-import { requireUserId } from "@/lib/auth";
 import { getClipsBucket } from "@/lib/db";
 import { PART_SIZE } from "@/lib/clips/constants";
-import { ClipError, errorResponse, loadPending, readBodyCapped, sniffVideo } from "@/lib/clips/server";
+import { ClipError, errorResponse, loadPending, readBodyCapped, sniffVideo, guardUpload } from "@/lib/clips/server";
 
 /* PUT /api/clips/upload/:id/part/:n — one chunk of the video (step 3).
  *
@@ -13,7 +12,7 @@ import { ClipError, errorResponse, loadPending, readBodyCapped, sniffVideo } fro
  * magic bytes checked against the declared container. */
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string; n: string }> }) {
   try {
-    const userId = await requireUserId();
+    const userId = await guardUpload(req);
     const { id, n } = await params;
     const pending = await loadPending(id, userId);
 
