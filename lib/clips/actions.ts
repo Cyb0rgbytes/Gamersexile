@@ -2,8 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { and, eq, sql } from "drizzle-orm";
-import { isAdmin, requireAdmin, requireUserId } from "@/lib/auth";
-import { REPORT_HIDE_THRESHOLD } from "@/lib/db/schema";
+import { isAdmin, isEstablishedAccount, requireAdmin } from "@/lib/auth";
+import { REPORT_HIDE_THRESHOLD, TRUSTED_REPORTER_AGE_S } from "@/lib/db/schema";
+import { securityEvent } from "@/lib/security/log";
 import { getDb, schema } from "@/lib/db";
 import {
   countsOf,
@@ -13,7 +14,7 @@ import {
   type ReactionCounts,
   type ReactionKind,
 } from "./constants";
-import { ClipError, deleteClipEverywhere, isClipId, toCode } from "./server";
+import { ClipError, actionUser, deleteClipEverywhere, isClipId, toCode } from "./server";
 
 /* ═══════════════════════════════════════════════════════════════════════════
  *  CLIP SERVER ACTIONS
@@ -42,6 +43,9 @@ const reactionCount = (clipId: string, kind: ReactionKind) =>
 const reportCountSql = (clipId: string) =>
   sql<number>`(select count(*) from ${clipReports} where ${clipReports.clipId} = ${clipId})`;
 
+const trustedReportCountSql = (clipId: string) =>
+  sql<number>`(select count(*) from ${clipReports} where ${clipReports.clipId} = ${clipId} and ${clipReports.trusted} = 1)`;
+
 async function publishedClip(id: unknown) {
   if (!isClipId(id)) throw new ClipError("not-found");
   const db = await getDb();
@@ -63,7 +67,7 @@ export interface ReactionState {
  */
 export async function setReaction(clipId: string, kind: ReactionKind | null): Promise<ActionResult<ReactionState>> {
   try {
-    const userId = await requireUserId();
+    const userId = await actionUser();
     if (kind !== null && !isReaction(kind)) throw new ClipError("invalid-reaction");
     const clip = await publishedClip(clipId);
     const db = await getDb();
@@ -106,7 +110,7 @@ export async function setReaction(clipId: string, kind: ReactionKind | null): Pr
 
 export async function reportClip(clipId: string, reason: string): Promise<ActionResult<{ hidden: boolean }>> {
   try {
-    const userId = await requireUserId();
+    const userId = await actionUser();
     if (!isReportReason(reason)) throw new ClipError("invalid-reason");
     const clip = await publishedClip(clipId);
     if (clip.userId === userId) throw new ClipError("own-clip");
@@ -117,21 +121,24 @@ export async function reportClip(clipId: string, reason: string): Promise<Action
       columns: { reason: true },
     });
     if (existing) throw new ClipError("already-reported");
+    const trusted = await isEstablishedAccount(TRUSTED_REPORTER_AGE_S);
 
     const [, , row] = await db.batch([
-      db.insert(clipReports).values({ clipId: clip.id, userId, reason }).onConflictDoNothing(),
+      db.insert(clipReports).values({ clipId: clip.id, userId, reason, trusted }).onConflictDoNothing(),
       db
         .update(clips)
         .set({
           reportCount: reportCountSql(clip.id),
-          status: sql`case when ${reportCountSql(clip.id)} >= ${REPORT_HIDE_THRESHOLD} then 'hidden' else ${clips.status} end`,
+          status: sql`case when ${trustedReportCountSql(clip.id)} >= ${REPORT_HIDE_THRESHOLD} then 'hidden' else ${clips.status} end`,
         })
         .where(eq(clips.id, clip.id)),
       db.query.clips.findFirst({ where: eq(clips.id, clip.id), columns: { status: true } }),
     ]);
 
+    const hidden = row?.status === "hidden";
+    if (hidden) securityEvent("clip-auto-hidden", { clipId: clip.id, lastReporter: userId });
     revalidate();
-    return { ok: true, data: { hidden: row?.status === "hidden" } };
+    return { ok: true, data: { hidden } };
   } catch (err) {
     return fail(err);
   }
@@ -142,12 +149,15 @@ export async function reportClip(clipId: string, reason: string): Promise<Action
 /** Owner (or admin) deletes a clip: R2 objects first, then the row. */
 export async function deleteClip(clipId: string): Promise<ActionResult> {
   try {
-    const userId = await requireUserId();
+    const userId = await actionUser();
     if (!isClipId(clipId)) throw new ClipError("not-found");
     const db = await getDb();
     const clip = await db.query.clips.findFirst({ where: eq(clips.id, clipId) });
     if (!clip) throw new ClipError("not-found");
-    if (clip.userId !== userId && !(await isAdmin())) throw new ClipError("forbidden");
+    if (clip.userId !== userId && !(await isAdmin())) {
+      securityEvent("forbidden", { area: "clips", userId, clipId: clip.id });
+      throw new ClipError("forbidden");
+    }
 
     await deleteClipEverywhere(clip);
     revalidate();
@@ -164,7 +174,7 @@ export async function moderateClip(
   action: "restore" | "restore-reset" | "hide" | "delete",
 ): Promise<ActionResult> {
   try {
-    await requireAdmin();
+    const adminId = await requireAdmin();
     if (!isClipId(clipId)) throw new ClipError("not-found");
     const db = await getDb();
     const clip = await db.query.clips.findFirst({ where: eq(clips.id, clipId) });
@@ -190,6 +200,7 @@ export async function moderateClip(
         throw new ClipError("invalid-upload");
     }
 
+    securityEvent("clip-moderated", { clipId: clip.id, action, adminId });
     revalidate();
     revalidatePath("/[lang]/admin/clips", "page");
     return { ok: true, data: undefined };

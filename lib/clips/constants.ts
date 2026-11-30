@@ -100,6 +100,7 @@ export const ERROR_CODES = [
   "forbidden",
   "not-found",
   "rate-limited",
+  "too-fast",
   "invalid-title",
   "invalid-game",
   "invalid-type",
