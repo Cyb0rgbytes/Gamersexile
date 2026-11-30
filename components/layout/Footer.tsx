@@ -130,13 +130,12 @@ export async function Footer() {
             <p className="text-xs text-bone-faint">
               {fill(f.rights, { year, name: SITE.name })}
             </p>
-            <nav aria-label={`${f.privacy} · ${f.terms}`} className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
-              <Link href="/privacy" className="text-bone-dim transition-colors hover:text-crimson-hot">
-                {f.privacy}
-              </Link>
-              <Link href="/terms" className="text-bone-dim transition-colors hover:text-crimson-hot">
-                {f.terms}
-              </Link>
+            <nav aria-label={f.legalNav} className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+              {(["privacy", "cookies", "terms", "refunds"] as const).map((k) => (
+                <Link key={k} href={`/${k}`} className="text-bone-dim transition-colors hover:text-crimson-hot">
+                  {f[k]}
+                </Link>
+              ))}
             </nav>
           </div>
           <p lang="ja" className="font-jp text-xs tracking-[0.3em] text-bone-faint/70">

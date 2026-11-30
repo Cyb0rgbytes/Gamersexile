@@ -222,6 +222,7 @@
     "not-a-member": "Ce joueur ne fait pas partie de cette équipe.",
     "confirm-mismatch": "Le nom ne correspond pas. Saisis exactement le nom de l'équipe pour confirmer.",
     "too-fast": "Tu vas trop vite. Attends une minute puis réessaie.",
+    "consent-required": "Accepte d'abord les Conditions d'utilisation et la Politique de confidentialité actuelles.",
     "unknown": "Un problème est survenu. Réessaie."
   }
 }

@@ -38,7 +38,7 @@
   "cta": {
     "joinDiscord": "Discordに参加",
     "joinTheDiscord": "Discordに参加する",
-    "freeLine": "永久無料・審査なし・全スキルレベル歓迎"
+    "freeLine": "参加無料・審査なし・全スキルレベル歓迎"
   },
   "brand": {
     "homeLabel": "{name} — ホーム",
@@ -54,8 +54,11 @@
     "getInTouch": "お問い合わせ",
     "contactLead": "提携、取材、大会に関するお問い合わせはこちら。",
     "rights": "© {year} {name}. All rights reserved.",
-    "privacy": "プライバシーとCookie",
-    "terms": "利用規約と返金"
+    "privacy": "プライバシー",
+    "cookies": "Cookie",
+    "terms": "利用規約",
+    "refunds": "返金",
+    "legalNav": "法的情報"
   },
   "beacon": {
     "label": "Discordに参加",
@@ -109,5 +112,11 @@
   },
   "social": {
     "onPlatform": "{platform}の{name}"
+  },
+  "cookieNotice": {
+    "label": "Cookieのお知らせ",
+    "text": "Gamers Exileは、ログイン、言語設定、セキュリティに必要なCookieのみを使用します。トラッキングや広告はありません。",
+    "policy": "Cookieポリシー",
+    "ok": "OK"
   }
 }

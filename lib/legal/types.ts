@@ -30,5 +30,7 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-/** Date both documents last changed. ISO; formatted per locale on the page. */
-export const LEGAL_UPDATED = "2026-11-25";
+/** Date the legal documents last changed. ISO; formatted per locale on the
+ *  page. Also the version members accept (lib/consent): bumping it asks
+ *  everyone to review and accept again on their next visit. */
+export const LEGAL_UPDATED = "2026-11-30";

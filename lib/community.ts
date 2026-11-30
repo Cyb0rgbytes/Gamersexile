@@ -7,13 +7,13 @@ import type { CommunityEvent, Pillar, Value } from "@/types";
  *  join.json, tournaments.json), looked up by each item's `key`.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-/** Hero stats row. Real Discord figures only. Update them as they change.
+/** Hero stats row. Real, checkable figures only: no stat for something that
+ *  doesn't exist yet (the creator roster is empty). Update as they change.
  *  `value: null` renders the translated "Soon" (home.hero.soon). Labels:
  *  home.hero.highlights[key]. */
 export const HIGHLIGHTS = [
   { key: "members", value: "687", jp: "仲間" },
   { key: "tournaments", value: null, jp: "大会" },
-  { key: "creators", value: "5+", jp: "配信者" },
 ] as const;
 
 /** Copy: home.pillars.items[key]. */

@@ -113,6 +113,7 @@
     "not-found": "该片段不存在或已被删除。",
     "rate-limited": "你在过去 24 小时内已发布 10 个片段，请稍后再试。",
     "too-fast": "操作过于频繁，请等一分钟后再试。",
+    "consent-required": "请先同意当前的服务条款和隐私政策。",
     "invalid-title": "标题需为 3 到 80 个字符。",
     "invalid-game": "请从列表中选择游戏。",
     "invalid-type": "不支持该文件类型，请使用 MP4、WebM 或 MOV。",

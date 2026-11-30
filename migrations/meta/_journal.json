@@ -15,6 +15,13 @@
       "when": 1796063780420,
       "tag": "0001_report_trust",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796064808914,
+      "tag": "0002_consents",
+      "breakpoints": true
     }
   ]
 }

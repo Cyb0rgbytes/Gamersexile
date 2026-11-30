@@ -1,16 +1,17 @@
 import type { LegalDoc } from "./types";
 
-/* Privacy & Cookie Policy. Describes the site as it runs today: accounts
- * (Clerk), teams, clips, reactions and reports (Cloudflare D1/R2), request
- * logs, and only strictly necessary cookies. Update it BEFORE adding any new
- * data type, vendor, payment, analytics or AI feature. */
+/* Privacy Policy. Describes the site as it runs today: accounts (Clerk),
+ * teams, clips, reactions and reports (Cloudflare D1/R2), consent records,
+ * request logs. Cookies are in cookies.ts. Update it BEFORE adding any new
+ * data type, vendor, payment, analytics, email or AI feature. Retention
+ * periods must match lib/retention.ts. */
 
 export const privacyEn: LegalDoc = {
   eyebrow: "Privacy",
-  title: "Privacy & Cookie Policy",
-  lead: "What Gamers Exile collects, why, who it is shared with, and the choices you have.",
+  title: "Privacy Policy",
+  lead: "What Gamers Exile collects, why, who it is shared with, how long we keep it, and the choices you have.",
   metaDescription:
-    "How Gamers Exile handles your personal data and cookies: what we collect, why, who we share it with, how long we keep it and your rights.",
+    "How Gamers Exile handles your personal data: what we collect, why, who we share it with, how long we keep it and how to download or delete it.",
   updatedLabel: "Last updated",
   contentsLabel: "Contents",
   sections: [
@@ -19,7 +20,7 @@ export const privacyEn: LegalDoc = {
       heading: "Who we are",
       blocks: [
         {
-          p: "Gamers Exile (gamersexile.net and gamersexile.org) is a gaming community site run by the Gamers Exile team. We decide how your personal data is used, which makes us its \"controller\". The company that operates the site is being registered; its name and address will be added here as soon as it is.",
+          p: "Gamers Exile (gamersexile.net and gamersexile.org) is a gaming community site run by the Gamers Exile team. We decide how your personal data is used, which makes us its \"controller\". The company that operates the site is being registered; its name and address will be added here as soon as it is, together with our representative in the EU if the law requires one.",
         },
         { p: "For anything about your data, email hello@gamersexile.net." },
       ],
@@ -29,7 +30,7 @@ export const privacyEn: LegalDoc = {
       heading: "Who can use Gamers Exile",
       blocks: [
         {
-          p: "Gamers Exile is for people aged 18 or over. If we learn that an account belongs to someone younger, we close it and delete its data.",
+          p: "Gamers Exile is for people aged 18 or over. You confirm your age when you join, and we record that you did. We don't knowingly collect data from anyone younger. If we learn that an account belongs to someone under 18, we close it and delete its data. If you believe a child has signed up, tell us at hello@gamersexile.net.",
         },
       ],
     },
@@ -37,6 +38,7 @@ export const privacyEn: LegalDoc = {
       id: "what-we-collect",
       heading: "What we collect and why",
       blocks: [
+        { p: "We collect only what we need to run the features you use:" },
         {
           table: {
             head: ["Data", "Why we use it", "Legal basis", "How long we keep it"],
@@ -45,7 +47,7 @@ export const privacyEn: LegalDoc = {
                 "Account: email address, how you sign in (Discord, Google, Twitch or email), and the username, name and profile picture that sign-in provides",
                 "To create your account and keep it secure",
                 "Contract",
-                "While your account is open; deleted within 30 days of closing it",
+                "While your account is open; deleted when you delete your account",
               ],
               [
                 "Profile: display name, avatar, and the Discord username you add",
@@ -54,26 +56,33 @@ export const privacyEn: LegalDoc = {
                 "While your account is open, or until you remove it",
               ],
               [
+                "Agreement records: which version of the Terms and this policy you accepted and when, your age confirmation, and your choice about news emails",
+                "To show what you agreed to and respect your choices",
+                "Legal obligation; consent (news emails)",
+                "While your account is open",
+              ],
+              [
                 "Teams: teams you create or join, your role, invite links",
                 "To run teams",
                 "Contract",
-                "Until the team is disbanded; invite links expire after 1 to 30 days",
+                "Until the team is disbanded or you leave it; invite links expire after 1 to 30 days and are deleted 30 days later",
               ],
               [
-                "Clips: the videos and poster images you upload, their title, game, size and length",
+                "Clips: the videos and poster images you upload, their title, description, game, size and length",
                 "To publish your highlights",
                 "Contract",
-                "Until you or a moderator delete them; unfinished uploads are removed after 1 day",
+                "Until you or a moderator delete them; unfinished uploads are deleted after 1 day",
+              ],
+              ["Reactions you give", "To show reactions on clips", "Contract", "While the clip exists, or until you remove the reaction"],
+              [
+                "Reports you make",
+                "To keep the community safe and handle appeals",
+                "Legitimate interests (safety)",
+                "12 months, then deleted automatically",
               ],
               [
-                "Reactions and reports you make",
-                "To show reactions and keep the community safe",
-                "Contract; legitimate interests (safety)",
-                "While the clip exists",
-              ],
-              [
-                "Technical data: IP address, browser and request details, error logs",
-                "Security, preventing abuse and fixing faults",
+                "Technical data: IP address, browser and request details, error and security logs",
+                "Security, preventing abuse (for example rate limits) and fixing faults",
                 "Legitimate interests",
                 "Up to 30 days",
               ],
@@ -81,10 +90,28 @@ export const privacyEn: LegalDoc = {
           },
         },
         {
-          p: "We do not sell your personal data, show advertising, or use analytics or tracking tools. We do not make decisions about you based solely on automated processing.",
+          p: "We do not sell your personal data, show advertising, or use analytics or tracking tools. We do not make decisions about you based solely on automated processing. The only automated step is that a clip reported by several established members is hidden until a moderator reviews it.",
         },
         {
           p: "The leaderboard shows the public ranking of our Discord server as published by MEE6 (usernames, avatars, levels and XP). MEE6 controls that data; to change what it publishes, use your MEE6 or Discord settings or contact MEE6.",
+        },
+      ],
+    },
+    {
+      id: "emails",
+      heading: "Emails",
+      blocks: [
+        {
+          p: "We send account emails (such as sign-in codes) through Clerk because the service needs them. We send news and event emails only if you tick the separate, optional box for them; it is never pre-ticked and isn't needed to use the site. You can change your mind at any time on your Account page, and every news email will include an unsubscribe link. We don't send any news emails today.",
+        },
+      ],
+    },
+    {
+      id: "ai",
+      heading: "Artificial intelligence",
+      blocks: [
+        {
+          p: "We don't use your clips, profile or any other personal data to train artificial intelligence models, and we don't sell or license them to anyone who does. Our site tells known AI-training crawlers not to collect its pages. Gamers Exile has no AI features; if we ever add one, we will update this policy first and label anything AI-generated.",
         },
       ],
     },
@@ -96,18 +123,25 @@ export const privacyEn: LegalDoc = {
           table: {
             head: ["Who", "What for", "Where"],
             rows: [
-              ["Clerk", "Sign-in and account management", "United States"],
-              ["Cloudflare", "Hosting, database, file storage and security", "Global network"],
+              ["Clerk", "Sign-in, account management, account emails and hosting profile pictures", "United States"],
+              ["Cloudflare", "Hosting, database, file storage, security and bot protection", "Global network"],
               [
                 "Discord, Google, Twitch",
                 "Only if you sign in with them: they confirm who you are and share your basic profile with us",
                 "Their own locations",
               ],
+              [
+                "Discord (images)",
+                "Leaderboard avatars load from Discord's image servers, which receive your IP address when your browser fetches them",
+                "United States",
+              ],
               ["Authorities", "Only when the law requires it", "The country concerned"],
             ],
           },
         },
-        { p: "Clerk and Cloudflare process data on our behalf under their data processing terms." },
+        {
+          p: "Clerk and Cloudflare process data on our behalf under data processing agreements that require them to protect it and use it only to provide their service to us.",
+        },
       ],
     },
     {
@@ -135,7 +169,10 @@ export const privacyEn: LegalDoc = {
           ],
         },
         {
-          p: "To use any of these rights, email hello@gamersexile.net from the address on your account. We reply within one month. Deleting your account removes your profile, your clips and your team memberships; teams you captain must first be handed over or disbanded.",
+          p: "You can do the most common things yourself on your Account page: download all your data as a file, remove your Discord username, change your email choice, and delete your account. Deleting your account removes your profile, clips, reactions, reports, team memberships and sign-in account straight away. Teams you captain pass to their longest-standing member, or are disbanded if you are the only member.",
+        },
+        {
+          p: "For anything else, email hello@gamersexile.net from the address on your account. We reply within one month.",
         },
         {
           p: "You can complain to your local data protection authority in the EU, the UAE Data Office, the Saudi Data and AI Authority (SDAIA), Egypt's Personal Data Protection Centre, or the authority in your country.",
@@ -147,7 +184,7 @@ export const privacyEn: LegalDoc = {
       heading: "Security",
       blocks: [
         {
-          p: "Connections to the site are encrypted, access to data is limited to the people who run the site, and uploaded files are checked and stored privately. If a breach is likely to put you at risk, we will tell you and the relevant authorities within the time the law requires.",
+          p: "Connections to the site are encrypted, access to data is limited to the people who run the site, requests are rate-limited, and uploaded files are checked and stored privately. If a breach is likely to put you at risk, we will tell you and the relevant authorities within the time the law requires.",
         },
       ],
     },
@@ -155,19 +192,8 @@ export const privacyEn: LegalDoc = {
       id: "cookies",
       heading: "Cookies",
       blocks: [
-        { p: "Gamers Exile uses only cookies that are strictly necessary for the site to work:" },
         {
-          table: {
-            head: ["Cookie", "Set by", "Purpose", "Lasts"],
-            rows: [
-              ["ge_lang", "Gamers Exile", "Remembers the language you chose", "1 year"],
-              ["__session, __client_uat, __clerk_*", "Clerk", "Keeps you signed in securely", "Session to 1 year"],
-              ["__cf_bm, cf_clearance", "Cloudflare", "Protection against bots and attacks", "Up to 1 year"],
-            ],
-          },
-        },
-        {
-          p: "Because these cookies are strictly necessary, we don't ask for consent. We use no analytics, advertising or tracking cookies. If that ever changes, we will ask first, with Accept and Reject options of equal weight, and load nothing optional before you choose.",
+          p: "We use only cookies that are strictly necessary for the site to work, and no tracking. Our Cookie Policy lists each one.",
         },
       ],
     },
@@ -176,7 +202,7 @@ export const privacyEn: LegalDoc = {
       heading: "Changes to this policy",
       blocks: [
         {
-          p: "We will post any update here and change the date at the top. For significant changes, we will also announce them on the site or on our Discord before they take effect.",
+          p: "We will post any update here and change the date at the top. For significant changes, we will ask you to review and accept the new version the next time you use the site.",
         },
       ],
     },
@@ -190,10 +216,10 @@ export const privacyEn: LegalDoc = {
 
 export const privacyAr: LegalDoc = {
   eyebrow: "الخصوصية",
-  title: "سياسة الخصوصية وملفات تعريف الارتباط",
-  lead: "ما الذي يجمعه Gamers Exile، ولماذا، ومع من نشاركه، وما الخيارات المتاحة لك.",
+  title: "سياسة الخصوصية",
+  lead: "ما الذي يجمعه Gamers Exile، ولماذا، ومع من نشاركه، ومدة الاحتفاظ به، وما الخيارات المتاحة لك.",
   metaDescription:
-    "كيف يتعامل Gamers Exile مع بياناتك الشخصية وملفات تعريف الارتباط: ما نجمعه، ولماذا، ومع من نشاركه، ومدة الاحتفاظ به، وحقوقك.",
+    "كيف يتعامل Gamers Exile مع بياناتك الشخصية: ما نجمعه، ولماذا، ومع من نشاركه، ومدة الاحتفاظ به، وكيف تنزّله أو تحذفه.",
   updatedLabel: "آخر تحديث",
   contentsLabel: "المحتويات",
   sections: [
@@ -202,7 +228,7 @@ export const privacyAr: LegalDoc = {
       heading: "من نحن",
       blocks: [
         {
-          p: "Gamers Exile (gamersexile.net وgamersexile.org) موقع لمجتمع الألعاب يديره فريق Gamers Exile. نحن من يحدد كيفية استخدام بياناتك الشخصية، أي أننا \"المتحكم\" فيها. الشركة المشغّلة للموقع قيد التسجيل، وسنضيف اسمها وعنوانها هنا فور اكتمال ذلك.",
+          p: "Gamers Exile (gamersexile.net وgamersexile.org) موقع لمجتمع الألعاب يديره فريق Gamers Exile. نحن من يحدد كيفية استخدام بياناتك الشخصية، أي أننا \"المتحكم\" فيها. الشركة المشغّلة للموقع قيد التسجيل، وسنضيف اسمها وعنوانها هنا فور اكتمال ذلك، ومعهما ممثلنا في الاتحاد الأوروبي إن كان القانون يشترط تعيينه.",
         },
         { p: "لأي أمر يخص بياناتك، راسلنا على hello@gamersexile.net" },
       ],
@@ -212,7 +238,7 @@ export const privacyAr: LegalDoc = {
       heading: "من يحق له استخدام الموقع",
       blocks: [
         {
-          p: "Gamers Exile مخصص لمن بلغوا 18 عامًا فأكثر. إذا تبيّن لنا أن حسابًا يعود لشخص أصغر سنًا، نغلقه ونحذف بياناته.",
+          p: "Gamers Exile مخصص لمن بلغوا 18 عامًا فأكثر. تؤكد عمرك عند الانضمام، ونسجّل أنك أكدته. لا نجمع عن علم بيانات أي شخص أصغر سنًا. إذا تبيّن لنا أن حسابًا يعود لشخص دون 18 عامًا، نغلقه ونحذف بياناته. وإذا كنت تعتقد أن طفلًا قد سجّل، فأبلغنا على hello@gamersexile.net",
         },
       ],
     },
@@ -220,6 +246,7 @@ export const privacyAr: LegalDoc = {
       id: "what-we-collect",
       heading: "البيانات التي نجمعها ولماذا",
       blocks: [
+        { p: "لا نجمع إلا ما نحتاجه لتشغيل الميزات التي تستخدمها:" },
         {
           table: {
             head: ["البيانات", "سبب استخدامها", "الأساس القانوني", "مدة الاحتفاظ"],
@@ -228,7 +255,7 @@ export const privacyAr: LegalDoc = {
                 "الحساب: البريد الإلكتروني، وطريقة تسجيل الدخول (Discord أو Google أو Twitch أو البريد الإلكتروني)، واسم المستخدم والاسم والصورة التي توفرها تلك الخدمة",
                 "إنشاء حسابك وحمايته",
                 "العقد",
-                "طوال مدة الحساب، وتُحذف خلال 30 يومًا من إغلاقه",
+                "طوال مدة الحساب، وتُحذف عند حذفك للحساب",
               ],
               [
                 "الملف الشخصي: الاسم الظاهر والصورة الرمزية واسم المستخدم في Discord الذي تضيفه",
@@ -237,26 +264,33 @@ export const privacyAr: LegalDoc = {
                 "طوال مدة الحساب أو حتى تحذفه",
               ],
               [
+                "سجلات الموافقة: نسخة الشروط وهذه السياسة التي وافقت عليها وتاريخ ذلك، وتأكيد عمرك، واختيارك بشأن الرسائل الإخبارية",
+                "إثبات ما وافقت عليه واحترام اختياراتك",
+                "الالتزام القانوني؛ الموافقة (الرسائل الإخبارية)",
+                "طوال مدة الحساب",
+              ],
+              [
                 "الفرق: الفرق التي تنشئها أو تنضم إليها، ودورك فيها، وروابط الدعوة",
                 "إدارة الفرق",
                 "العقد",
-                "حتى حلّ الفريق، وتنتهي روابط الدعوة بعد يوم إلى 30 يومًا",
+                "حتى حلّ الفريق أو مغادرتك له، وتنتهي روابط الدعوة بعد يوم إلى 30 يومًا وتُحذف بعد 30 يومًا من ذلك",
               ],
               [
-                "المقاطع: الفيديوهات وصور الغلاف التي ترفعها، وعناوينها، واللعبة، والحجم والمدة",
+                "المقاطع: الفيديوهات وصور الغلاف التي ترفعها، وعناوينها، ووصفها، واللعبة، والحجم والمدة",
                 "نشر لقطاتك",
                 "العقد",
                 "حتى تحذفها أنت أو المشرف، وتُحذف عمليات الرفع غير المكتملة بعد يوم واحد",
               ],
+              ["التفاعلات التي تقدمها", "إظهار التفاعلات على المقاطع", "العقد", "ما دام المقطع موجودًا أو حتى تزيل التفاعل"],
               [
-                "التفاعلات والبلاغات التي تقدمها",
-                "إظهار التفاعلات وحماية المجتمع",
-                "العقد؛ المصلحة المشروعة (السلامة)",
-                "ما دام المقطع موجودًا",
+                "البلاغات التي تقدمها",
+                "حماية المجتمع ومعالجة الاعتراضات",
+                "المصلحة المشروعة (السلامة)",
+                "12 شهرًا، ثم تُحذف تلقائيًا",
               ],
               [
-                "البيانات التقنية: عنوان IP، وتفاصيل المتصفح والطلبات، وسجلات الأخطاء",
-                "الأمان ومنع الإساءة وإصلاح الأعطال",
+                "البيانات التقنية: عنوان IP، وتفاصيل المتصفح والطلبات، وسجلات الأخطاء والأمان",
+                "الأمان ومنع الإساءة (مثل تحديد عدد الطلبات) وإصلاح الأعطال",
                 "المصلحة المشروعة",
                 "حتى 30 يومًا",
               ],
@@ -264,10 +298,28 @@ export const privacyAr: LegalDoc = {
           },
         },
         {
-          p: "لا نبيع بياناتك الشخصية، ولا نعرض إعلانات، ولا نستخدم أدوات تحليل أو تتبع. ولا نتخذ قرارات بشأنك تعتمد على المعالجة الآلية وحدها.",
+          p: "لا نبيع بياناتك الشخصية، ولا نعرض إعلانات، ولا نستخدم أدوات تحليل أو تتبع. ولا نتخذ قرارات بشأنك تعتمد على المعالجة الآلية وحدها. الخطوة الآلية الوحيدة هي إخفاء المقطع الذي يبلّغ عنه عدد من الأعضاء الموثوقين حتى يراجعه المشرف.",
         },
         {
           p: "تعرض لوحة الصدارة الترتيب العام لخادم Discord الخاص بنا كما ينشره MEE6 (أسماء المستخدمين والصور الرمزية والمستويات ونقاط الخبرة). يتحكم MEE6 في هذه البيانات، ولتغيير ما ينشره استخدم إعدادات MEE6 أو Discord أو تواصل مع MEE6.",
+        },
+      ],
+    },
+    {
+      id: "emails",
+      heading: "الرسائل البريدية",
+      blocks: [
+        {
+          p: "نرسل رسائل الحساب (مثل رموز تسجيل الدخول) عبر Clerk لأن الخدمة تحتاجها. ولا نرسل الرسائل الإخبارية ورسائل الفعاليات إلا إذا حدّدت المربع الاختياري المنفصل الخاص بها؛ وهو غير محدَّد مسبقًا أبدًا، ولا يلزم لاستخدام الموقع. يمكنك تغيير رأيك في أي وقت من صفحة حسابك، وستتضمن كل رسالة إخبارية رابطًا لإلغاء الاشتراك. لا نرسل أي رسائل إخبارية حاليًا.",
+        },
+      ],
+    },
+    {
+      id: "ai",
+      heading: "الذكاء الاصطناعي",
+      blocks: [
+        {
+          p: "لا نستخدم مقاطعك أو ملفك الشخصي أو أي بيانات شخصية أخرى لتدريب نماذج الذكاء الاصطناعي، ولا نبيعها أو نرخّصها لمن يفعل ذلك. ويطلب موقعنا من برامج الزحف المعروفة الخاصة بتدريب الذكاء الاصطناعي عدم جمع صفحاته. لا يتضمن Gamers Exile أي ميزات ذكاء اصطناعي، وإذا أضفنا واحدة يومًا ما، سنحدّث هذه السياسة أولًا ونضع علامة على أي محتوى مولَّد بالذكاء الاصطناعي.",
         },
       ],
     },
@@ -279,18 +331,25 @@ export const privacyAr: LegalDoc = {
           table: {
             head: ["الجهة", "الغرض", "المكان"],
             rows: [
-              ["Clerk", "تسجيل الدخول وإدارة الحسابات", "الولايات المتحدة"],
-              ["Cloudflare", "الاستضافة وقاعدة البيانات وتخزين الملفات والحماية", "شبكة عالمية"],
+              ["Clerk", "تسجيل الدخول وإدارة الحسابات ورسائل الحساب واستضافة صور الملفات الشخصية", "الولايات المتحدة"],
+              ["Cloudflare", "الاستضافة وقاعدة البيانات وتخزين الملفات والأمان والحماية من الروبوتات", "شبكة عالمية"],
               [
                 "Discord وGoogle وTwitch",
                 "فقط إذا سجّلت الدخول عبرها: تؤكد هويتك وتشاركنا ملفك الأساسي",
                 "مواقعها الخاصة",
               ],
+              [
+                "Discord (الصور)",
+                "تُحمَّل الصور الرمزية في لوحة الصدارة من خوادم صور Discord، التي تتلقى عنوان IP الخاص بك عندما يجلبها متصفحك",
+                "الولايات المتحدة",
+              ],
               ["الجهات الرسمية", "فقط عندما يفرض القانون ذلك", "الدولة المعنية"],
             ],
           },
         },
-        { p: "تعالج Clerk وCloudflare البيانات نيابة عنا وفق شروط معالجة البيانات الخاصة بكل منهما." },
+        {
+          p: "تعالج Clerk وCloudflare البيانات نيابة عنا بموجب اتفاقيات معالجة بيانات تُلزمهما بحمايتها وعدم استخدامها إلا لتقديم خدمتهما لنا.",
+        },
       ],
     },
     {
@@ -318,7 +377,10 @@ export const privacyAr: LegalDoc = {
           ],
         },
         {
-          p: "لممارسة أي من هذه الحقوق، راسلنا على hello@gamersexile.net من البريد المسجّل في حسابك، وسنرد خلال شهر. يؤدي حذف الحساب إلى حذف ملفك الشخصي ومقاطعك وعضويتك في الفرق، ويجب أولًا تسليم قيادة الفرق التي تقودها أو حلّها.",
+          p: "يمكنك القيام بالأمور الأكثر شيوعًا بنفسك من صفحة حسابك: تنزيل جميع بياناتك في ملف، وإزالة اسم المستخدم في Discord، وتغيير اختيارك بشأن الرسائل البريدية، وحذف حسابك. يؤدي حذف الحساب فورًا إلى حذف ملفك الشخصي ومقاطعك وتفاعلاتك وبلاغاتك وعضويتك في الفرق وحساب تسجيل الدخول. وتنتقل قيادة الفرق التي تقودها إلى أقدم عضو فيها، أو تُحلّ إذا كنت العضو الوحيد.",
+        },
+        {
+          p: "لأي طلب آخر، راسلنا على hello@gamersexile.net من البريد المسجّل في حسابك، وسنرد خلال شهر.",
         },
         {
           p: "يمكنك تقديم شكوى إلى جهة حماية البيانات المحلية في الاتحاد الأوروبي، أو مكتب الإمارات للبيانات، أو الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)، أو مركز حماية البيانات الشخصية في مصر، أو الجهة المختصة في بلدك.",
@@ -330,7 +392,7 @@ export const privacyAr: LegalDoc = {
       heading: "الأمان",
       blocks: [
         {
-          p: "الاتصال بالموقع مشفّر، والوصول إلى البيانات مقصور على القائمين على الموقع، والملفات المرفوعة تُفحص وتُخزَّن بشكل خاص. إذا وقع اختراق يُرجَّح أن يعرّضك للخطر، نبلغك ونبلغ الجهات المختصة خلال المهلة التي يحددها القانون.",
+          p: "الاتصال بالموقع مشفّر، والوصول إلى البيانات مقصور على القائمين على الموقع، وعدد الطلبات محدود، والملفات المرفوعة تُفحص وتُخزَّن بشكل خاص. إذا وقع اختراق يُرجَّح أن يعرّضك للخطر، نبلغك ونبلغ الجهات المختصة خلال المهلة التي يحددها القانون.",
         },
       ],
     },
@@ -338,19 +400,8 @@ export const privacyAr: LegalDoc = {
       id: "cookies",
       heading: "ملفات تعريف الارتباط",
       blocks: [
-        { p: "يستخدم Gamers Exile ملفات تعريف الارتباط الضرورية فقط لعمل الموقع:" },
         {
-          table: {
-            head: ["الملف", "مصدره", "الغرض", "المدة"],
-            rows: [
-              ["ge_lang", "Gamers Exile", "يتذكّر اللغة التي اخترتها", "سنة واحدة"],
-              ["__session و__client_uat و__clerk_*", "Clerk", "يبقيك مسجّل الدخول بأمان", "من مدة الجلسة حتى سنة"],
-              ["__cf_bm وcf_clearance", "Cloudflare", "الحماية من الروبوتات والهجمات", "حتى سنة"],
-            ],
-          },
-        },
-        {
-          p: "لأن هذه الملفات ضرورية، لا نطلب موافقتك عليها. ولا نستخدم ملفات للتحليلات أو الإعلانات أو التتبع. وإذا تغيّر ذلك يومًا، سنطلب موافقتك أولًا بخياري قبول ورفض متساويين، ولن نحمّل أي ملف اختياري قبل أن تختار.",
+          p: "لا نستخدم إلا ملفات تعريف الارتباط الضرورية لعمل الموقع، ولا نستخدم أي تتبع. تسرد سياسة ملفات تعريف الارتباط كل ملف منها.",
         },
       ],
     },
@@ -359,7 +410,7 @@ export const privacyAr: LegalDoc = {
       heading: "التعديلات على هذه السياسة",
       blocks: [
         {
-          p: "ننشر أي تحديث هنا ونغيّر التاريخ في أعلى الصفحة. وفي حال التعديلات الجوهرية، نعلن عنها أيضًا على الموقع أو على Discord قبل سريانها.",
+          p: "ننشر أي تحديث هنا ونغيّر التاريخ في أعلى الصفحة. وفي حال التعديلات الجوهرية، نطلب منك مراجعة النسخة الجديدة والموافقة عليها عند استخدامك التالي للموقع.",
         },
       ],
     },
