@@ -2,14 +2,15 @@
 
 **Date:** 30 November 2026
 **Request:** [docs/requests/2026-11-30-compliance-security-request.md](requests/2026-11-30-compliance-security-request.md)
-**Code:** four stacked pull requests. Merge them in order, then deploy once (see section 9).
+**Code:** built on four stacked branches. A shipped as PR #6. B, C and D, plus in-browser trimming (E, added 1 December), reach `main` together in PR #10. Merge it, then deploy once (see section 3).
 
-| PR | Branch | What it does |
+| Part | Branch | What it does |
 |---|---|---|
 | A | `security/hardening-2` | Rate limits, CSRF checks on the upload API, security logging, report-only CSP, AI-crawler blocking, Sybil-resistant reports, dependency fix |
 | B | `privacy/data-rights` | Download-my-data, delete-my-account, Clerk deletion webhook, remove Discord username, daily data-retention job |
 | C | `legal/consent` | Recorded acceptance of the Terms and Privacy Policy (with 18+), separate marketing consent and unsubscribe, cookie notice, separate Privacy / Cookie / Terms / Refund pages, claims cleanup, licence |
 | D | `feature/clip-edit-theme-a11y` | Clip editing, light/dark theme, colour contrast, keyboard and alt-text fixes |
+| E | `feature/clip-trim-compress` | Trim and compress videos in the browser before upload; re-cut a posted clip's video |
 
 ---
 
@@ -90,7 +91,7 @@ You asked to skip this for now. The risk stays open until you do it. It takes ab
 
 | Item | Status | What was done |
 |---|---|---|
-| Edit uploaded clips | Done | Owners can edit title, game and a new optional description (up to 500 characters). Clips show an "edited" marker. The video itself can't be swapped. |
+| Edit uploaded clips | Done | Owners can edit title, game and a new optional description (up to 500 characters). Clips show an "edited" marker. Since 1 December (part E), the video can also be trimmed before upload and re-cut afterwards. Large or non-H.264 files are compressed to MP4 under 45 MB on the member's own device with Mediabunny (MPL-2.0), so the original never leaves the device. |
 | Dark and light mode | Done | Light theme with a toggle in the header and mobile menu. It follows the OS setting until you choose, then remembers your choice. The hero art, cards, forms and Clerk sign-in all follow the theme. |
 | Fix colour contrast | Done | Form-field borders now 3.5–3.8:1 (were 1.2–1.3:1). Placeholder and faint text raised to ≥5:1 (were 2.2–3.2:1). Light theme: every text colour ≥5:1. |
 | Keyboard navigation | Done | Already good: skip link, visible focus ring, real buttons, mobile menu focus trap. Fixed: the language menu returns focus on Escape and closes when you Tab away (Home/End added); the mobile-menu trap covers form controls; FAQ buttons point to their panels; the scrolling marquee has a pause button (WCAG 2.2.2). |
@@ -101,8 +102,8 @@ You asked to skip this for now. The risk stays open until you do it. It takes ab
 ## 3. Things you need to do
 
 **To ship this work:**
-1. Review and merge the PRs in order: A → B → C → D.
-2. Sign wrangler in to Cloudflare (`npx wrangler login`), then apply the three database migrations: `npm run db:migrate:remote`.
+1. Review and merge PR #10. It carries B–E; A is already in `main` as PR #6.
+2. Apply the three database migrations: `npm run db:migrate:remote`. Wrangler is installed and signed in.
 3. In the Clerk dashboard (production instance) → Webhooks → Add endpoint `https://gamersexile.net/api/webhooks/clerk`, event **user.deleted**. Copy the signing secret, then run `npx wrangler secret put CLERK_WEBHOOK_SIGNING_SECRET`.
 4. Deploy from `main`: `npm run deploy`.
 5. Optional, in Clerk → Legal: turn on "Require express consent to legal documents" and set the Terms and Privacy URLs. The site's own acceptance step already covers this; Clerk's setting adds a second record at sign-up.
@@ -110,7 +111,6 @@ You asked to skip this for now. The risk stays open until you do it. It takes ab
 
 **Open items you kept or that need people:**
 - Rotate the Clerk production secret key (section 1).
-- Turn on branch protection for `main`. Ready to apply once you say so; it changes repository settings.
 - Have a lawyer review the four legal documents, and a native legal translator check the Arabic (brief below).
 - Appoint an EU representative (GDPR Art. 27) once the company is set up outside the EU (section 4).
 - Accept and file the Clerk and Cloudflare DPAs.
