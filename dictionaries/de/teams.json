@@ -221,6 +221,7 @@
     "cannot-remove-self": "Du kannst dich nicht selbst entfernen. Übertrag stattdessen die Captain-Rolle oder löse das Team auf.",
     "not-a-member": "Dieser Spieler ist nicht in diesem Team.",
     "confirm-mismatch": "Der Name stimmt nicht überein. Gib den Teamnamen zur Bestätigung exakt ein.",
+    "too-fast": "Das geht zu schnell. Warte eine Minute und versuch es dann noch mal.",
     "unknown": "Etwas ist schiefgelaufen. Bitte versuch es noch mal."
   }
 }

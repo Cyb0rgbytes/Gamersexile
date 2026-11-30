@@ -112,6 +112,7 @@
     "forbidden": "No tienes permiso para hacer eso.",
     "not-found": "Ese clip no existe o fue eliminado.",
     "rate-limited": "Has subido 10 clips en las últimas 24 horas. Inténtalo más tarde.",
+    "too-fast": "Lo estás haciendo demasiado rápido. Espera un minuto y vuelve a intentarlo.",
     "invalid-title": "El título debe tener entre 3 y 80 caracteres.",
     "invalid-game": "Elige un juego de la lista.",
     "invalid-type": "Ese tipo de archivo no es compatible. Usa MP4, WebM o MOV.",
