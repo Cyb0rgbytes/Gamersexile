@@ -42,6 +42,8 @@ export async function exportUserData(userId: string) {
       id: c.id,
       title: c.title,
       game: c.game,
+      description: c.description,
+      editedAt: iso(c.editedAt),
       status: c.status,
       sizeBytes: c.sizeBytes,
       durationS: c.durationS,

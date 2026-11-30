@@ -14,6 +14,14 @@
   },
   "skipToContent": "本文へスキップ",
   "language": "言語",
+  "theme": {
+    "toLight": "ライトテーマに切り替え",
+    "toDark": "ダークテーマに切り替え"
+  },
+  "motion": {
+    "pause": "流れるテキストを一時停止",
+    "play": "流れるテキストを再生"
+  },
   "auth": {
     "signIn": "ログイン",
     "signUp": "新規登録",

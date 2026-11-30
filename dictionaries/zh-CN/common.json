@@ -14,6 +14,14 @@
   },
   "skipToContent": "跳到主要内容",
   "language": "语言",
+  "theme": {
+    "toLight": "切换到浅色主题",
+    "toDark": "切换到深色主题"
+  },
+  "motion": {
+    "pause": "暂停滚动文字",
+    "play": "播放滚动文字"
+  },
   "auth": {
     "signIn": "登录",
     "signUp": "注册",

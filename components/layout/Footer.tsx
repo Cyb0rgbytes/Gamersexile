@@ -28,7 +28,7 @@ export async function Footer() {
           className="object-cover object-[50%_40%]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-void via-transparent to-void/0" />
-        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0b0a10] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-void to-transparent" />
       </div>
 
       <div className="relative mx-auto max-w-[110rem] px-gutter py-16">
@@ -138,7 +138,7 @@ export async function Footer() {
               ))}
             </nav>
           </div>
-          <p lang="ja" className="font-jp text-xs tracking-[0.3em] text-bone-faint/70">
+          <p lang="ja" className="font-jp text-xs tracking-[0.3em] text-bone-faint">
             {SITE.taglineJp}
           </p>
         </div>

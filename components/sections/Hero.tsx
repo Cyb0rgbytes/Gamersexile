@@ -192,7 +192,7 @@ export function Hero({ t }: { t: Dictionary["home"]["hero"] }) {
                  * keeps the figure visually on top. */}
                 <dt className="order-2 mt-1.5 font-display text-[0.65rem] tracking-[0.18em] text-bone-faint uppercase">
                   {t.highlights[stat.key]}
-                  <span lang="ja" className="block font-jp text-[0.6rem] tracking-normal text-bone-faint/70 normal-case">
+                  <span lang="ja" className="block font-jp text-[0.6rem] tracking-normal text-bone-faint normal-case">
                     {stat.jp}
                   </span>
                 </dt>

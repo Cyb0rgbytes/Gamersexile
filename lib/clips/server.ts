@@ -189,6 +189,7 @@ export interface PendingUpload {
   parts: number;
   title: string;
   game: string;
+  description: string | null;
   durationS: number | null;
   createdAt: number;
 }

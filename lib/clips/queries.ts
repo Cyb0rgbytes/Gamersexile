@@ -14,6 +14,8 @@ export interface ClipSummary {
   userId: string;
   title: string;
   game: string;
+  description: string | null;
+  editedAt: number | null;
   hasThumb: boolean;
   mime: string;
   sizeBytes: number;
@@ -41,6 +43,8 @@ function toSummary({ clip, name, avatarUrl }: Row): ClipSummary {
     userId: clip.userId,
     title: clip.title,
     game: clip.game,
+    description: clip.description,
+    editedAt: clip.editedAt,
     hasThumb: Boolean(clip.thumbKey),
     mime: clip.mime,
     sizeBytes: clip.sizeBytes,

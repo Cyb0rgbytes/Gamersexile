@@ -44,7 +44,9 @@
     "deleting": "Deleting…",
     "noVideo": "Your browser can't play this video format.",
     "size": "{size}",
-    "duration": "{duration}"
+    "duration": "{duration}",
+    "edit": "Edit",
+    "edited": "edited"
   },
   "reactions": {
     "label": "Reactions",
@@ -88,6 +90,9 @@
     "titlePlaceholder": "1v4 clutch on Ascent",
     "gameLabel": "Game",
     "gamePlaceholder": "Choose a game",
+    "descriptionLabel": "Description (optional)",
+    "descriptionHint": "Up to {max} characters. Made with AI tools? Say so here.",
+    "descriptionPlaceholder": "What happened, who was playing, which rank…",
     "fileLabel": "Video file",
     "fileHint": "MP4, WebM or MOV · max {max}",
     "choose": "Choose a video",
@@ -116,6 +121,7 @@
     "consent-required": "Please accept the current Terms of Service and Privacy Policy first.",
     "invalid-title": "Titles need 3 to 80 characters.",
     "invalid-game": "Pick a game from the list.",
+    "invalid-description": "Descriptions can be up to 500 characters.",
     "invalid-type": "That file type isn't supported. Use MP4, WebM or MOV.",
     "too-large": "That file is over 45 MB. Trim it down and try again.",
     "bad-signature": "That file doesn't look like a real video of the type it claims to be.",
@@ -128,5 +134,13 @@
     "already-reported": "You've already reported this clip.",
     "network": "Network error. Check your connection and try again.",
     "server": "Something went wrong on our side. Please try again."
+  },
+  "edit": {
+    "eyebrow": "Clips",
+    "title": "Edit clip",
+    "lead": "Change the title, game or description. The video itself can't be replaced.",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "cancel": "Cancel"
   }
 }

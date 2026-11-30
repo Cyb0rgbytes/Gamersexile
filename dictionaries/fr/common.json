@@ -14,6 +14,14 @@
   },
   "skipToContent": "Aller au contenu",
   "language": "Langue",
+  "theme": {
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
+  },
+  "motion": {
+    "pause": "Mettre en pause le texte défilant",
+    "play": "Relancer le texte défilant"
+  },
   "auth": {
     "signIn": "Connexion",
     "signUp": "Inscription",

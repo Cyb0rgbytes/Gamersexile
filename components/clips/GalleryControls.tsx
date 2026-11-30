@@ -61,7 +61,7 @@ export function GalleryControls({ sort, game, games, labels }: GalleryControlsPr
             key={game ?? "all"}
             defaultValue={game ?? ""}
             onChange={(e) => e.currentTarget.form?.requestSubmit()}
-            className="clip-notch-sm min-w-48 border border-steel-line bg-steel px-3 py-2 text-sm text-bone focus:border-crimson"
+            className="clip-notch-sm min-w-48 border border-field-line bg-steel px-3 py-2 text-sm text-bone focus:border-crimson"
           >
             <option value="">{labels.allGames}</option>
             {games.map((g) => (

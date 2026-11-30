@@ -78,6 +78,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       userId,
       title: pending.title,
       game: pending.game,
+      // Pending records from before descriptions existed have none.
+      description: pending.description ?? null,
       videoKey: pending.key,
       thumbKey,
       mime: pending.mime,
