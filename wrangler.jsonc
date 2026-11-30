@@ -3,7 +3,10 @@
   // Must match the Worker that serves gamersexile.net. Rename if the
   // existing Worker in the Cloudflare dashboard has a different name.
   "name": "gamersexile",
-  "main": ".open-next/worker.js",
+  // OpenNext's worker plus the retention cron (custom-worker.ts).
+  "main": "custom-worker.ts",
+  // Daily data-retention clean-up (lib/retention.ts), 03:17 UTC.
+  "triggers": { "crons": ["17 3 * * *"] },
   // Serve only on the custom domains (gamersexile.net / .org). The
   // *.workers.dev address and per-version preview URLs would be extra public
   // copies of the site where production sign-in doesn't work.
