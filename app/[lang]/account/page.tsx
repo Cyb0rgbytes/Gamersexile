@@ -3,10 +3,13 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { LocaleLink as Link } from "@/components/i18n/LocaleLink";
 import { AuthUnavailable, SignInPrompt } from "@/components/auth/AuthPanels";
 import { DiscordForm } from "@/components/auth/DiscordForm";
+import { ConfirmAction } from "@/components/teams/ConfirmAction";
 import { Avatar } from "@/components/teams/Avatar";
 import { regionLabel, roleLabel } from "@/components/teams/TeamCard";
 import { Chip } from "@/components/ui/Chip";
 import { NotchButton } from "@/components/ui/NotchButton";
+import { clearDiscordUsername, deleteAccount } from "@/lib/account/actions";
+import { DELETE_CONFIRM_WORD } from "@/lib/account/config";
 import { AUTH_ENABLED, getUserId, syncProfile } from "@/lib/auth";
 import { gameByKey } from "@/lib/games";
 import { localePath } from "@/lib/i18n/config";
@@ -53,6 +56,17 @@ export default async function AccountPage({ searchParams }: PageProps<"/[lang]/a
             <div className="mt-4">
               <DiscordForm t={ta} tTeams={t.teams} current={profile.discordUsername} next={next} />
             </div>
+            {profile.discordUsername && (
+              <ConfirmAction
+                action={clearDiscordUsername}
+                hidden={{}}
+                label={ta.account.discordRemove}
+                question={ta.account.discordRemoveQuestion}
+                t={t.teams}
+                tone="ghost"
+                className="mt-3"
+              />
+            )}
           </div>
         </section>
 
@@ -88,6 +102,42 @@ export default async function AccountPage({ searchParams }: PageProps<"/[lang]/a
             <NotchButton href="/teams/new" size="sm">
               {ta.account.createTeam}
             </NotchButton>
+          </div>
+        </section>
+
+        <section aria-labelledby="acc-data" className="clip-notch border border-steel-line bg-steel p-5 sm:p-7 lg:col-span-2">
+          <h2 id="acc-data" className="font-display text-sm font-bold tracking-[0.16em] text-bone uppercase">
+            {ta.account.dataTitle}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-bone-dim">{ta.account.dataLead}</p>
+          <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div>
+              <h3 className="font-display text-xs font-bold tracking-[0.18em] text-bone uppercase">{ta.account.download}</h3>
+              <p id="acc-download-hint" className="mt-1.5 text-xs text-bone-faint">
+                {ta.account.downloadHint}
+              </p>
+              <a
+                href="/api/account/export"
+                download
+                aria-describedby="acc-download-hint"
+                className="clip-notch-sm mt-4 inline-flex items-center border border-steel-hi px-4 py-2 font-display text-xs font-semibold tracking-[0.14em] text-bone uppercase transition-colors hover:border-crimson"
+              >
+                {ta.account.download}
+              </a>
+            </div>
+            <div>
+              <h3 className="font-display text-xs font-bold tracking-[0.18em] text-rose uppercase">{ta.account.deleteTitle}</h3>
+              <p className="mt-1.5 text-xs text-bone-faint">{ta.account.deleteLead}</p>
+              <ConfirmAction
+                action={deleteAccount}
+                hidden={{ locale }}
+                label={ta.account.deleteButton}
+                question={ta.account.deleteQuestion}
+                t={t.teams}
+                typeToConfirm={{ name: "confirmWord", label: ta.account.deleteTypeLabel, expected: DELETE_CONFIRM_WORD }}
+                className="mt-4"
+              />
+            </div>
           </div>
         </section>
       </div>
