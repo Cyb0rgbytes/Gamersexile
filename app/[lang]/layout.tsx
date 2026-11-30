@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { THEME_SCRIPT } from "@/lib/theme";
+import { ConsentRedirect } from "@/components/legal/ConsentRedirect";
+import { CookieNotice } from "@/components/legal/CookieNotice";
 import {
   Chakra_Petch,
   Inter,
@@ -128,8 +131,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#07060B",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f4f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#07060B" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
@@ -151,7 +157,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
 
   return (
     /* No scroll-behavior anywhere: Lenis owns scrolling. */
-    <html lang={locale} dir={dirOf(locale)} className={fontVars}>
+    // data-theme is set by THEME_SCRIPT before React hydrates.
+    <html lang={locale} dir={dirOf(locale)} className={fontVars} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="bg-void text-bone-dim antialiased">
         <AuthProvider>
           <script
@@ -178,6 +188,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <DiscordBeacon />
 
           <PlaceholderNotice />
+          <CookieNotice t={t.common.cookieNotice} />
+          {AUTH_ENABLED && <ConsentRedirect />}
         </AuthProvider>
       </body>
     </html>

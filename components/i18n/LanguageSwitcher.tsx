@@ -31,6 +31,7 @@ export function LanguageSwitcher({ label, className = "" }: { label: string; cla
   const listId = useId();
   const root = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLButtonElement | null)[]>([]);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -51,7 +52,14 @@ export function LanguageSwitcher({ label, className = "" }: { label: string; cla
   }
 
   function onKey(e: React.KeyboardEvent, i: number) {
-    if (e.key === "Escape") setOpen(false);
+    if (e.key === "Escape") {
+      setOpen(false);
+      trigger.current?.focus();
+    }
+    if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      items.current[e.key === "Home" ? 0 : LOCALES.length - 1]?.focus();
+    }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       const n = (i + (e.key === "ArrowDown" ? 1 : -1) + LOCALES.length) % LOCALES.length;
@@ -60,8 +68,16 @@ export function LanguageSwitcher({ label, className = "" }: { label: string; cla
   }
 
   return (
-    <div ref={root} className={`relative ${className}`}>
+    <div
+      ref={root}
+      className={`relative ${className}`}
+      onBlur={(e) => {
+        // Close when focus leaves the switcher (Tab / Shift+Tab out).
+        if (open && !root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
       <button
+        ref={trigger}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}

@@ -14,6 +14,14 @@
   },
   "skipToContent": "Saltar al contenido",
   "language": "Idioma",
+  "theme": {
+    "toLight": "Cambiar al tema claro",
+    "toDark": "Cambiar al tema oscuro"
+  },
+  "motion": {
+    "pause": "Pausar el texto en movimiento",
+    "play": "Reanudar el texto en movimiento"
+  },
   "auth": {
     "signIn": "Iniciar sesión",
     "signUp": "Registrarse",
@@ -38,7 +46,7 @@
   "cta": {
     "joinDiscord": "Únete al Discord",
     "joinTheDiscord": "Únete al Discord",
-    "freeLine": "Gratis para siempre · Sin solicitud · Todos los niveles"
+    "freeLine": "Unirse es gratis · Sin solicitud · Todos los niveles"
   },
   "brand": {
     "homeLabel": "{name} — inicio",
@@ -54,8 +62,11 @@
     "getInTouch": "Contacto",
     "contactLead": "Colaboraciones, prensa o consultas sobre torneos.",
     "rights": "© {year} {name}. Todos los derechos reservados.",
-    "privacy": "Privacidad y cookies",
-    "terms": "Términos y reembolsos"
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "terms": "Términos",
+    "refunds": "Reembolsos",
+    "legalNav": "Legal"
   },
   "beacon": {
     "label": "Únete al Discord",
@@ -109,5 +120,11 @@
   },
   "social": {
     "onPlatform": "{name} en {platform}"
+  },
+  "cookieNotice": {
+    "label": "Aviso de cookies",
+    "text": "Gamers Exile solo usa las cookies necesarias para iniciar sesión, tu idioma y la seguridad. Sin rastreo ni anuncios.",
+    "policy": "Política de cookies",
+    "ok": "Entendido"
   }
 }

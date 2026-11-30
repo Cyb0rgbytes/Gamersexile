@@ -2,6 +2,7 @@ import "server-only";
 import { and, count, eq, gte } from "drizzle-orm";
 import { AuthError, requireUserId } from "@/lib/auth";
 import { getClipsBucket, getDb, schema } from "@/lib/db";
+import { hasAcceptedTerms } from "@/lib/consent";
 import { isJsonRequest, isSameOrigin } from "@/lib/security/origin";
 import { isRateLimited } from "@/lib/security/ratelimit";
 import {
@@ -56,6 +57,7 @@ const STATUS: Partial<Record<ClipErrorCode, number>> = {
   "not-found": 404,
   "rate-limited": 429,
   "too-fast": 429,
+  "consent-required": 403,
   "too-large": 413,
   server: 500,
 };
@@ -75,20 +77,33 @@ export function errorResponse(err: unknown): Response {
 
 /* ── Request guards ───────────────────────────────────────────────────── */
 
-/** Every upload route: same-origin (CSRF), signed in, per-minute limit.
+/** Every upload route: same-origin (CSRF), signed in, per-minute limit,
+ *  current Terms accepted.
  *  `json` routes also require a JSON content type. Returns the user id. */
 export async function guardUpload(req: Request, opts: { json?: boolean } = {}): Promise<string> {
   if (!isSameOrigin(req) || (opts.json && !isJsonRequest(req))) throw new ClipError("forbidden");
   const userId = await requireUserId();
   if (await isRateLimited("upload", userId)) throw new ClipError("too-fast");
+  if (!(await hasAcceptedTerms(userId))) throw new ClipError("consent-required");
   return userId;
 }
 
-/** Signed-in user for a clip Server Action, with the per-minute limit. */
+/** Signed-in user for a clip Server Action: per-minute limit, Terms accepted. */
 export async function actionUser(): Promise<string> {
   const userId = await requireUserId();
   if (await isRateLimited("actions", userId)) throw new ClipError("too-fast");
+  if (!(await hasAcceptedTerms(userId))) throw new ClipError("consent-required");
   return userId;
+}
+
+/** The caller's own clip, or not-found / forbidden. */
+export async function ownClip(id: unknown, userId: string) {
+  if (!isClipId(id)) throw new ClipError("not-found");
+  const db = await getDb();
+  const clip = await db.query.clips.findFirst({ where: eq(schema.clips.id, id) });
+  if (!clip) throw new ClipError("not-found");
+  if (clip.userId !== userId) throw new ClipError("forbidden");
+  return clip;
 }
 
 /* ── Rate limit ───────────────────────────────────────────────────────── */
@@ -184,7 +199,10 @@ export interface PendingUpload {
   parts: number;
   title: string;
   game: string;
+  description: string | null;
   durationS: number | null;
+  /** Set when this upload replaces the video of an existing clip (a re-cut). */
+  replaces?: string | null;
   createdAt: number;
 }
 

@@ -1,16 +1,16 @@
 import type { LegalDoc } from "./types";
 
-/* Terms of Service & Refund Policy. Written for the site as it runs today:
- * everything is free, no purchases, no paid entry, no virtual currency, no
- * prize draws. Rewrite the "free", "tournaments" and "refunds" sections (and
- * get them reviewed) BEFORE adding anything paid. */
+/* Terms of Service. Written for the site as it runs today: everything is
+ * free, no purchases, subscriptions, paid entry, virtual currency or prize
+ * draws. Refunds are in refunds.ts. Rewrite the "free", "tournaments" and
+ * refund sections (and get them reviewed) BEFORE adding anything paid. */
 
 export const termsEn: LegalDoc = {
   eyebrow: "Terms",
-  title: "Terms of Service & Refund Policy",
-  lead: "The rules for using Gamers Exile, and how refunds work.",
+  title: "Terms of Service",
+  lead: "The rules for using Gamers Exile.",
   metaDescription:
-    "The Gamers Exile terms of service and refund policy: who can join, teams, clips, community rules, moderation and appeals, tournaments and refunds.",
+    "The Gamers Exile terms of service: who can join, teams, clips, community rules, copyright complaints, moderation and appeals, and tournaments.",
   updatedLabel: "Last updated",
   contentsLabel: "Contents",
   sections: [
@@ -19,7 +19,7 @@ export const termsEn: LegalDoc = {
       heading: "Agreement",
       blocks: [
         {
-          p: "These terms apply when you use gamersexile.net or gamersexile.org (\"Gamers Exile\", \"we\"). By creating an account or using the site, you agree to them and to our Privacy & Cookie Policy. The Gamers Exile Discord server is also governed by Discord's own terms.",
+          p: "These terms apply when you use gamersexile.net or gamersexile.org (\"Gamers Exile\", \"we\"). When you join, we ask you to tick a box to accept them and our Privacy Policy, and another to confirm you are 18 or older. We record which version you accepted and when. If we change these terms significantly, we will ask you to accept the new version before you continue. The Gamers Exile Discord server is also governed by Discord's own terms.",
         },
       ],
     },
@@ -42,7 +42,10 @@ export const termsEn: LegalDoc = {
       heading: "Gamers Exile is free",
       blocks: [
         {
-          p: "Everything on Gamers Exile is currently free: membership, teams, clips, reactions and tournaments. We don't sell anything on the site. There are no paid entries, paid random rewards, loot boxes, betting, wagering or virtual currency, and you can't buy, sell or trade anything through the site.",
+          p: "Everything on Gamers Exile is currently free: membership, teams, clips, reactions and tournaments. We don't sell anything on the site. There are no subscriptions or automatic renewals, no paid entries, paid random rewards, loot boxes, betting, wagering or virtual currency, and you can't buy, sell or trade anything through the site.",
+        },
+        {
+          p: "If we ever offer a subscription, we will show the price, how often you are charged and that it renews automatically before you pay, remind you before a renewal where the law requires it, and let you cancel online from your account in a few clicks. Our Refund Policy explains your rights.",
         },
       ],
     },
@@ -69,10 +72,34 @@ export const termsEn: LegalDoc = {
           list: [
             "You keep ownership of the clips, names and other content you post.",
             "You give us a non-exclusive, worldwide, royalty-free licence to host, show, copy and share your content on Gamers Exile and our official channels (such as our Discord and social accounts) while it is on the site, plus a reasonable time to remove copies after you delete it.",
+            "This licence doesn't let us, or anyone we work with, use your content to train artificial intelligence models.",
             "Only post what you have the right to post. Game footage must follow the publisher's content policy, and don't include music, streams or videos you don't have rights to.",
+            "If you post content made or substantially changed with AI tools, say so in its title or description.",
+            "You can edit the title, game and description of your clips, or delete them, at any time.",
             "Clips can be up to 45 MB (MP4, WebM or MOV), and each person can upload 10 clips a day.",
-            "To report a copyright problem, email hello@gamersexile.net with the work concerned, the clip link, your contact details and a statement that you believe in good faith the use isn't authorised. We act quickly and tell the uploader, who can respond.",
           ],
+        },
+      ],
+    },
+    {
+      id: "copyright",
+      heading: "Copyright complaints",
+      blocks: [
+        {
+          p: "If you believe a clip or other content on Gamers Exile infringes your copyright, email hello@gamersexile.net with:",
+        },
+        {
+          list: [
+            "the work you say is infringed",
+            "the link to the content on Gamers Exile",
+            "your name, address, email address and phone number",
+            "a statement that you believe in good faith that the use isn't authorised by you, your agent or the law",
+            "a statement that the information in your notice is accurate and that you are the owner, or are authorised to act for the owner",
+            "your physical or electronic signature",
+          ],
+        },
+        {
+          p: "We act quickly, remove or disable the content where appropriate, and tell the uploader. If you uploaded the content and believe it was removed by mistake, you can send a counter-notice to the same address explaining why. We close the accounts of people who repeatedly infringe.",
         },
       ],
     },
@@ -91,6 +118,7 @@ export const termsEn: LegalDoc = {
             "cheat, exploit, boost, share accounts in competitions, or use fake identities",
             "impersonate staff, creators, brands or other players",
             "spam, use fake accounts, mass-report, or farm reactions",
+            "try to break, overload or get around the site's security, rate limits or moderation",
           ],
         },
       ],
@@ -102,7 +130,7 @@ export const termsEn: LegalDoc = {
         {
           list: [
             "Use the Report button on any clip. Reports are anonymous to the person reported. False or bad-faith reports break these terms too.",
-            "A clip reported by several members may be hidden automatically until a moderator reviews it.",
+            "A clip reported by several established members may be hidden automatically until a moderator reviews it.",
             "We may remove content, or restrict, suspend or close accounts, that break these terms or the law.",
             "Where we can, we tell you what we did, why, and which rule applied.",
             "You can appeal any decision within 6 months by emailing hello@gamersexile.net. Someone who wasn't involved in the first decision reviews it.",
@@ -124,7 +152,7 @@ export const termsEn: LegalDoc = {
       heading: "Other services",
       blocks: [
         {
-          p: "The site links to and works with services we don't control, such as Discord, MEE6, Clerk, and game publishers and stores. Their own terms and policies apply when you use them.",
+          p: "The site links to and works with services we don't control, such as Discord, MEE6, Clerk, and game publishers and stores. Their own terms and policies apply when you use them. Game names and logos belong to their owners and are used only to identify the games; Gamers Exile isn't affiliated with or endorsed by them.",
         },
       ],
     },
@@ -142,7 +170,7 @@ export const termsEn: LegalDoc = {
       heading: "Closing your account",
       blocks: [
         {
-          p: "You can stop using Gamers Exile at any time and ask us to delete your account by emailing hello@gamersexile.net. We may close accounts that seriously or repeatedly break these terms.",
+          p: "You can delete your account at any time from your Account page, or ask us by emailing hello@gamersexile.net. We may close accounts that seriously or repeatedly break these terms.",
         },
       ],
     },
@@ -151,7 +179,7 @@ export const termsEn: LegalDoc = {
       heading: "Changes to these terms",
       blocks: [
         {
-          p: "We will post any update here and change the date at the top. For significant changes, we will give at least 14 days' notice on the site or on our Discord before they take effect.",
+          p: "We will post any update here and change the date at the top. For significant changes, we will give at least 14 days' notice on the site or on our Discord before they take effect, and ask you to accept the new version.",
         },
       ],
     },
@@ -165,19 +193,6 @@ export const termsEn: LegalDoc = {
       ],
     },
     {
-      id: "refunds",
-      heading: "Refund policy",
-      blocks: [
-        { p: "Gamers Exile doesn't sell anything today, so there is nothing to refund." },
-        {
-          p: "If we ever introduce paid features, we will publish their prices and refund terms here before the first sale. Your legal rights will always apply, including the 14-day right to cancel online purchases in the EU and the UK, and the protections of consumer law in the UAE, Saudi Arabia and other countries.",
-        },
-        {
-          p: "We never charge to enter tournaments or events, and we never ask for payment or passwords by Discord message. If anyone asks you to pay in our name, report it to hello@gamersexile.net.",
-        },
-      ],
-    },
-    {
       id: "contact",
       heading: "Contact",
       blocks: [{ p: "Questions about these terms: hello@gamersexile.net" }],
@@ -187,10 +202,10 @@ export const termsEn: LegalDoc = {
 
 export const termsAr: LegalDoc = {
   eyebrow: "الشروط",
-  title: "شروط الخدمة وسياسة الاسترداد",
-  lead: "قواعد استخدام Gamers Exile، وكيف يتم الاسترداد.",
+  title: "شروط الخدمة",
+  lead: "قواعد استخدام Gamers Exile.",
   metaDescription:
-    "شروط خدمة Gamers Exile وسياسة الاسترداد: من يحق له الانضمام، والفرق، والمقاطع، وقواعد المجتمع، والإشراف والاعتراض، والبطولات والاسترداد.",
+    "شروط خدمة Gamers Exile: من يحق له الانضمام، والفرق، والمقاطع، وقواعد المجتمع، وشكاوى حقوق النشر، والإشراف والاعتراض، والبطولات.",
   updatedLabel: "آخر تحديث",
   contentsLabel: "المحتويات",
   sections: [
@@ -199,7 +214,7 @@ export const termsAr: LegalDoc = {
       heading: "الاتفاق",
       blocks: [
         {
-          p: "تسري هذه الشروط عند استخدامك gamersexile.net أو gamersexile.org (\"Gamers Exile\" أو \"نحن\"). بإنشاء حساب أو استخدام الموقع، توافق عليها وعلى سياسة الخصوصية وملفات تعريف الارتباط. ويخضع خادم Gamers Exile على Discord أيضًا لشروط Discord الخاصة.",
+          p: "تسري هذه الشروط عند استخدامك gamersexile.net أو gamersexile.org (\"Gamers Exile\" أو \"نحن\"). عند انضمامك، نطلب منك تحديد مربع للموافقة عليها وعلى سياسة الخصوصية، ومربع آخر لتأكيد أن عمرك 18 عامًا فأكثر، ونسجّل النسخة التي وافقت عليها وتاريخ موافقتك. وإذا عدّلنا هذه الشروط تعديلًا جوهريًا، سنطلب منك الموافقة على النسخة الجديدة قبل المتابعة. ويخضع خادم Gamers Exile على Discord أيضًا لشروط Discord الخاصة.",
         },
       ],
     },
@@ -222,7 +237,10 @@ export const termsAr: LegalDoc = {
       heading: "Gamers Exile مجاني",
       blocks: [
         {
-          p: "كل ما في Gamers Exile مجاني حاليًا: العضوية والفرق والمقاطع والتفاعلات والبطولات. لا نبيع أي شيء على الموقع. لا توجد رسوم مشاركة، ولا مكافآت عشوائية مدفوعة، ولا صناديق غنائم، ولا مراهنات أو رهانات، ولا عملة افتراضية، ولا يمكنك شراء أو بيع أو مبادلة أي شيء عبر الموقع.",
+          p: "كل ما في Gamers Exile مجاني حاليًا: العضوية والفرق والمقاطع والتفاعلات والبطولات. لا نبيع أي شيء على الموقع. لا توجد اشتراكات ولا تجديد تلقائي، ولا رسوم مشاركة، ولا مكافآت عشوائية مدفوعة، ولا صناديق غنائم، ولا مراهنات أو رهانات، ولا عملة افتراضية، ولا يمكنك شراء أو بيع أو مبادلة أي شيء عبر الموقع.",
+        },
+        {
+          p: "إذا قدّمنا اشتراكًا يومًا ما، سنعرض السعر وعدد مرات الخصم وأنه يتجدد تلقائيًا قبل أن تدفع، ونذكّرك قبل التجديد حيث يشترط القانون ذلك، ونتيح لك الإلغاء عبر الإنترنت من حسابك بنقرات قليلة. وتوضح سياسة الاسترداد حقوقك.",
         },
       ],
     },
@@ -249,10 +267,34 @@ export const termsAr: LegalDoc = {
           list: [
             "تبقى مالكًا للمقاطع والأسماء وأي محتوى آخر تنشره.",
             "تمنحنا ترخيصًا غير حصري وعالميًا ومجانيًا لاستضافة محتواك وعرضه ونسخه ومشاركته على Gamers Exile وقنواتنا الرسمية (مثل Discord وحساباتنا على مواقع التواصل) طوال وجوده على الموقع، ومدة معقولة لإزالة النسخ بعد حذفه.",
+            "لا يسمح هذا الترخيص لنا، ولا لأي جهة نتعامل معها، باستخدام محتواك لتدريب نماذج الذكاء الاصطناعي.",
             "لا تنشر إلا ما يحق لك نشره. يجب أن تلتزم لقطات الألعاب بسياسة المحتوى لدى الناشر، ولا تُدرج موسيقى أو بثوثًا أو مقاطع لا تملك حقوقها.",
+            "إذا نشرت محتوى أُنشئ أو عُدّل بشكل كبير بأدوات الذكاء الاصطناعي، فاذكر ذلك في عنوانه أو وصفه.",
+            "يمكنك تعديل عنوان مقاطعك واللعبة والوصف، أو حذفها، في أي وقت.",
             "يصل حجم المقطع إلى 45 ميغابايت (MP4 أو WebM أو MOV)، ويمكن لكل شخص رفع 10 مقاطع يوميًا.",
-            "للإبلاغ عن مشكلة في حقوق النشر، راسلنا على hello@gamersexile.net مع ذكر العمل المعني ورابط المقطع وبيانات التواصل وإقرار بأنك تعتقد بحسن نية أن الاستخدام غير مصرّح به. نتصرف بسرعة ونبلغ صاحب المقطع، ويحق له الرد.",
           ],
+        },
+      ],
+    },
+    {
+      id: "copyright",
+      heading: "شكاوى حقوق النشر",
+      blocks: [
+        {
+          p: "إذا كنت تعتقد أن مقطعًا أو محتوى آخر على Gamers Exile ينتهك حقوق النشر الخاصة بك، راسلنا على hello@gamersexile.net مع:",
+        },
+        {
+          list: [
+            "العمل الذي تقول إنه انتُهك",
+            "رابط المحتوى على Gamers Exile",
+            "اسمك وعنوانك وبريدك الإلكتروني ورقم هاتفك",
+            "إقرارًا بأنك تعتقد بحسن نية أن الاستخدام غير مصرّح به منك أو من وكيلك أو بموجب القانون",
+            "إقرارًا بأن المعلومات الواردة في إشعارك دقيقة وأنك المالك أو مفوّض بالتصرف نيابة عنه",
+            "توقيعك الخطي أو الإلكتروني",
+          ],
+        },
+        {
+          p: "نتصرف بسرعة، ونزيل المحتوى أو نعطّله عند الاقتضاء، ونبلغ صاحب المقطع. وإذا كنت من رفع المحتوى وتعتقد أنه أُزيل خطأً، يمكنك إرسال إشعار مضاد إلى العنوان نفسه توضح فيه السبب. ونغلق حسابات من يكررون الانتهاك.",
         },
       ],
     },
@@ -271,6 +313,7 @@ export const termsAr: LegalDoc = {
             "الغش أو استغلال الثغرات أو رفع التصنيف بالنيابة أو مشاركة الحسابات في المنافسات أو استخدام هويات مزيفة",
             "انتحال شخصية الفريق أو صنّاع المحتوى أو العلامات التجارية أو لاعبين آخرين",
             "الرسائل المزعجة أو الحسابات الوهمية أو البلاغات الجماعية أو تضخيم التفاعلات",
+            "محاولة اختراق الموقع أو إثقاله أو التحايل على أمانه أو حدود الطلبات أو الإشراف",
           ],
         },
       ],
@@ -282,7 +325,7 @@ export const termsAr: LegalDoc = {
         {
           list: [
             "استخدم زر الإبلاغ على أي مقطع. لا يعرف المبلَّغ عنه هوية المبلِّغ، والبلاغات الكاذبة أو المغرضة تُعدّ مخالفة لهذه الشروط.",
-            "قد يُخفى المقطع الذي يبلّغ عنه عدد من الأعضاء تلقائيًا حتى يراجعه المشرف.",
+            "قد يُخفى المقطع الذي يبلّغ عنه عدد من الأعضاء الموثوقين تلقائيًا حتى يراجعه المشرف.",
             "يحق لنا إزالة المحتوى أو تقييد الحسابات أو إيقافها أو إغلاقها عند مخالفة هذه الشروط أو القانون.",
             "نبلغك حيثما أمكن بما فعلناه وسببه والقاعدة المطبّقة.",
             "يمكنك الاعتراض على أي قرار خلال 6 أشهر بمراسلة hello@gamersexile.net، ويراجعه شخص لم يشارك في القرار الأول.",
@@ -304,7 +347,7 @@ export const termsAr: LegalDoc = {
       heading: "الخدمات الأخرى",
       blocks: [
         {
-          p: "يرتبط الموقع بخدمات لا نتحكم فيها ويعمل معها، مثل Discord وMEE6 وClerk وناشري الألعاب ومتاجرها. تسري شروطها وسياساتها الخاصة عند استخدامك لها.",
+          p: "يرتبط الموقع بخدمات لا نتحكم فيها ويعمل معها، مثل Discord وMEE6 وClerk وناشري الألعاب ومتاجرها. تسري شروطها وسياساتها الخاصة عند استخدامك لها. أسماء الألعاب وشعاراتها مملوكة لأصحابها وتُستخدم فقط للتعريف بالألعاب، ولا يرتبط Gamers Exile بهم ولا يحظى بتأييدهم.",
         },
       ],
     },
@@ -322,7 +365,7 @@ export const termsAr: LegalDoc = {
       heading: "إغلاق حسابك",
       blocks: [
         {
-          p: "يمكنك التوقف عن استخدام Gamers Exile في أي وقت وطلب حذف حسابك بمراسلة hello@gamersexile.net. ويحق لنا إغلاق الحسابات التي تخالف هذه الشروط مخالفة جسيمة أو متكررة.",
+          p: "يمكنك حذف حسابك في أي وقت من صفحة حسابك، أو طلب ذلك بمراسلة hello@gamersexile.net. ويحق لنا إغلاق الحسابات التي تخالف هذه الشروط مخالفة جسيمة أو متكررة.",
         },
       ],
     },
@@ -331,7 +374,7 @@ export const termsAr: LegalDoc = {
       heading: "التعديلات على هذه الشروط",
       blocks: [
         {
-          p: "ننشر أي تحديث هنا ونغيّر التاريخ في أعلى الصفحة. وفي حال التعديلات الجوهرية، نعلن عنها على الموقع أو على Discord قبل 14 يومًا على الأقل من سريانها.",
+          p: "ننشر أي تحديث هنا ونغيّر التاريخ في أعلى الصفحة. وفي حال التعديلات الجوهرية، نعلن عنها على الموقع أو على Discord قبل 14 يومًا على الأقل من سريانها، ونطلب منك الموافقة على النسخة الجديدة.",
         },
       ],
     },
@@ -341,19 +384,6 @@ export const termsAr: LegalDoc = {
       blocks: [
         {
           p: "تخضع هذه الشروط لقوانين الدولة التي يقيم فيها مشغّل Gamers Exile. إذا كنت تقيم في الاتحاد الأوروبي أو في دولة تمنحك قوانين حماية المستهلك فيها حقوقًا لا يجوز التنازل عنها، فإنك تحتفظ بتلك الحقوق ويحق لك رفع الدعوى أمام محاكم بلدك. يرجى التواصل معنا أولًا، فمعظم المشكلات تُحل بسرعة.",
-        },
-      ],
-    },
-    {
-      id: "refunds",
-      heading: "سياسة الاسترداد",
-      blocks: [
-        { p: "لا يبيع Gamers Exile أي شيء حاليًا، لذا لا يوجد ما يُسترد." },
-        {
-          p: "إذا أضفنا ميزات مدفوعة يومًا ما، سننشر أسعارها وشروط استردادها هنا قبل أول عملية بيع. وستبقى حقوقك القانونية سارية دائمًا، بما فيها حق إلغاء المشتريات عبر الإنترنت خلال 14 يومًا في الاتحاد الأوروبي والمملكة المتحدة، وحماية قوانين المستهلك في الإمارات والمملكة العربية السعودية وغيرهما.",
-        },
-        {
-          p: "لا نفرض أي رسوم للمشاركة في البطولات أو الفعاليات، ولا نطلب أبدًا مدفوعات أو كلمات مرور عبر رسائل Discord. إذا طلب منك أحد الدفع باسمنا، فأبلغ عنه على hello@gamersexile.net",
         },
       ],
     },
