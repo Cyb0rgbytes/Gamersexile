@@ -98,7 +98,16 @@ export async function syncProfile(): Promise<Profile> {
       set: { displayName: values.displayName, avatarUrl: values.avatarUrl, discordUsername: values.discordUsername, updatedAt: values.updatedAt },
     });
 
-  return { ...values, createdAt: existing?.createdAt ?? values.updatedAt };
+  return {
+    termsVersion: null,
+    termsAcceptedAt: null,
+    ageConfirmedAt: null,
+    marketingOptIn: false,
+    marketingChangedAt: null,
+    createdAt: values.updatedAt,
+    ...existing,
+    ...values,
+  };
 }
 
 /** Set the Discord username shown to teammates (validated by the caller's UI too). */

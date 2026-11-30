@@ -113,6 +113,7 @@
     "not-found": "Ce clip n'existe pas ou a été supprimé.",
     "rate-limited": "Tu as posté 10 clips ces dernières 24 heures. Réessaie plus tard.",
     "too-fast": "Tu vas trop vite. Attends une minute puis réessaie.",
+    "consent-required": "Accepte d'abord les Conditions d'utilisation et la Politique de confidentialité actuelles.",
     "invalid-title": "Les titres doivent faire entre 3 et 80 caractères.",
     "invalid-game": "Choisis un jeu dans la liste.",
     "invalid-type": "Ce type de fichier n'est pas pris en charge. Utilise MP4, WebM ou MOV.",

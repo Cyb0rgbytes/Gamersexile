@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { ConsentRedirect } from "@/components/legal/ConsentRedirect";
+import { CookieNotice } from "@/components/legal/CookieNotice";
 import {
   Chakra_Petch,
   Inter,
@@ -178,6 +180,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <DiscordBeacon />
 
           <PlaceholderNotice />
+          <CookieNotice t={t.common.cookieNotice} />
+          {AUTH_ENABLED && <ConsentRedirect />}
         </AuthProvider>
       </body>
     </html>

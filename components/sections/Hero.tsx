@@ -184,7 +184,7 @@ export function Hero({ t }: { t: Dictionary["home"]["hero"] }) {
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.75 }}
-            className="mt-12 grid max-w-xl grid-cols-3 gap-x-6 gap-y-6"
+            className="mt-12 grid max-w-sm grid-cols-2 gap-x-6 gap-y-6"
           >
             {HIGHLIGHTS.map((stat) => (
               <div key={stat.key} className="flex flex-col border-s border-crimson/50 ps-4">

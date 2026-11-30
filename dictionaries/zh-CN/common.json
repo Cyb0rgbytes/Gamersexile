@@ -38,7 +38,7 @@
   "cta": {
     "joinDiscord": "加入 Discord",
     "joinTheDiscord": "加入 Discord",
-    "freeLine": "永久免费 · 无需申请 · 所有水平均可"
+    "freeLine": "免费加入 · 无需申请 · 所有水平均可"
   },
   "brand": {
     "homeLabel": "{name} — 首页",
@@ -54,8 +54,11 @@
     "getInTouch": "联系我们",
     "contactLead": "合作、媒体或比赛相关咨询。",
     "rights": "© {year} {name}。保留所有权利。",
-    "privacy": "隐私与 Cookie",
-    "terms": "条款与退款"
+    "privacy": "隐私",
+    "cookies": "Cookie",
+    "terms": "条款",
+    "refunds": "退款",
+    "legalNav": "法律信息"
   },
   "beacon": {
     "label": "加入 Discord",
@@ -109,5 +112,11 @@
   },
   "social": {
     "onPlatform": "{name} 的 {platform}"
+  },
+  "cookieNotice": {
+    "label": "Cookie 提示",
+    "text": "Gamers Exile 仅使用登录、语言设置和安全所必需的 Cookie。没有跟踪，没有广告。",
+    "policy": "Cookie 政策",
+    "ok": "知道了"
   }
 }
