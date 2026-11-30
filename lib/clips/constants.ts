@@ -133,9 +133,11 @@ export type ClipErrorCode = (typeof ERROR_CODES)[number];
 
 export type ActionResult<T = undefined> = { ok: true; data: T } | { ok: false; error: ClipErrorCode };
 
-/** Media URLs (served by app/api/clips/[id]/…). */
-export const videoUrl = (id: string) => `/api/clips/${id}/video`;
-export const thumbUrl = (id: string) => `/api/clips/${id}/thumb`;
+/** Media URLs (served by app/api/clips/[id]/…). Published media is cached for
+ *  a year, so pass the clip's `editedAt`: a re-cut then gets a fresh URL. */
+const version = (v?: number | null) => (v ? `?v=${v}` : "");
+export const videoUrl = (id: string, v?: number | null) => `/api/clips/${id}/video${version(v)}`;
+export const thumbUrl = (id: string, v?: number | null) => `/api/clips/${id}/thumb${version(v)}`;
 
 export type ReactionCounts = Record<ReactionKind, number>;
 

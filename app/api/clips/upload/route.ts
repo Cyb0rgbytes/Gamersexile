@@ -20,6 +20,7 @@ import {
   savePending,
   videoKeyFor,
   guardUpload,
+  ownClip,
 } from "@/lib/clips/server";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -44,7 +45,6 @@ import {
 export async function POST(req: Request) {
   try {
     const userId = await guardUpload(req, { json: true });
-    await assertUploadQuota(userId, { includePending: true });
 
     const raw = await readBodyCapped(req, 4096);
     let body: Record<string, unknown>;
@@ -54,14 +54,25 @@ export async function POST(req: Request) {
       throw new ClipError("invalid-upload");
     }
 
-    const title = normaliseTitle(body.title);
-    if (!title) throw new ClipError("invalid-title");
-
-    const game = typeof body.game === "string" ? body.game : "";
-    if (!GAME_KEYS.includes(game)) throw new ClipError("invalid-game");
-
-    const description = normaliseDescription(body.description);
-    if (description === undefined) throw new ClipError("invalid-description");
+    // A re-cut replaces an existing clip's video: same row, title and reactions.
+    // It isn't a new clip, so it doesn't use the daily quota.
+    let replaces: string | null = null;
+    let title: string | null;
+    let game: string;
+    let description: string | null | undefined;
+    if (body.replaces !== undefined) {
+      const clip = await ownClip(body.replaces, userId);
+      replaces = clip.id;
+      ({ title, game, description } = clip);
+    } else {
+      await assertUploadQuota(userId, { includePending: true });
+      title = normaliseTitle(body.title);
+      if (!title) throw new ClipError("invalid-title");
+      game = typeof body.game === "string" ? body.game : "";
+      if (!GAME_KEYS.includes(game)) throw new ClipError("invalid-game");
+      description = normaliseDescription(body.description);
+      if (description === undefined) throw new ClipError("invalid-description");
+    }
 
     const name = typeof body.fileName === "string" ? body.fileName.slice(0, 255) : "";
     const type = typeof body.mime === "string" ? body.mime : "";
@@ -96,6 +107,7 @@ export async function POST(req: Request) {
       game,
       description,
       durationS,
+      replaces,
       createdAt: nowS(),
     });
 

@@ -37,7 +37,7 @@ export function ClipCard({ clip, locale, t }: ClipCardProps) {
         {clip.hasThumb ? (
           // eslint-disable-next-line @next/next/no-img-element -- R2-served poster, already 640px WebP/JPEG
           <img
-            src={thumbUrl(clip.id)}
+            src={thumbUrl(clip.id, clip.editedAt)}
             alt=""
             loading="lazy"
             decoding="async"

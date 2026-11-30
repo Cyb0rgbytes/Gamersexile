@@ -40,8 +40,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const game = gameByKey(clip.game)?.name ?? clip.game;
   const path = `/clips/${clip.id}`;
   const description = fill(t.clips.meta.clipDescription, { game, author: clip.author.name });
-  const image = clip.hasThumb ? `${SITE.url}${thumbUrl(clip.id)}` : undefined;
-  const video = `${SITE.url}${videoUrl(clip.id)}`;
+  const image = clip.hasThumb ? `${SITE.url}${thumbUrl(clip.id, clip.editedAt)}` : undefined;
+  const video = `${SITE.url}${videoUrl(clip.id, clip.editedAt)}`;
 
   return {
     title: clip.title,
@@ -102,8 +102,8 @@ export default async function ClipPage({ params }: { params: Params }) {
           controls
           playsInline
           preload="metadata"
-          poster={clip.hasThumb ? thumbUrl(clip.id) : undefined}
-          src={videoUrl(clip.id)}
+          poster={clip.hasThumb ? thumbUrl(clip.id, clip.editedAt) : undefined}
+          src={videoUrl(clip.id, clip.editedAt)}
           aria-label={clip.title}
           className="aspect-video max-h-[75svh] w-full bg-black"
         >

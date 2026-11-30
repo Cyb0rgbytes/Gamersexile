@@ -96,6 +96,16 @@ export async function actionUser(): Promise<string> {
   return userId;
 }
 
+/** The caller's own clip, or not-found / forbidden. */
+export async function ownClip(id: unknown, userId: string) {
+  if (!isClipId(id)) throw new ClipError("not-found");
+  const db = await getDb();
+  const clip = await db.query.clips.findFirst({ where: eq(schema.clips.id, id) });
+  if (!clip) throw new ClipError("not-found");
+  if (clip.userId !== userId) throw new ClipError("forbidden");
+  return clip;
+}
+
 /* ── Rate limit ───────────────────────────────────────────────────────── */
 
 /** Unfinished uploads this user opened in the last day. */
@@ -191,6 +201,8 @@ export interface PendingUpload {
   game: string;
   description: string | null;
   durationS: number | null;
+  /** Set when this upload replaces the video of an existing clip (a re-cut). */
+  replaces?: string | null;
   createdAt: number;
 }
 
