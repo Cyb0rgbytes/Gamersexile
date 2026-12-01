@@ -15,7 +15,8 @@
 | 3. Launch, security and compliance | Code on GitHub, live deployment, security audit and fixes, compliance review, legal pages | Done and live |
 | 4. Compliance, security and clip editing | Rate limits and CSRF checks, data export and account deletion, recorded consent, four legal pages, light theme, accessibility fixes, clip editing with in-browser trimming, automatic checks on every PR | Done and live |
 
-**Live version:** `556ccf29`, deployed 30 November 2026 (21:51 UTC) from `main` at PR #10.
+**Live version:** `556ccf29`, deployed 30 November 2026 (21:51 UTC) from `main` at PR #10. The Clerk secret key was rotated on 1 December (a secret change only; no new code).
+**Work log for 30 November – 1 December:** [work-log-2026-11-30-to-12-01.md](work-log-2026-11-30-to-12-01.md)
 
 ---
 
@@ -53,8 +54,10 @@ Full item-by-item status: [compliance-security-report-2026-11-30.md](compliance-
 | #6 | Security hardening (rate limits, CSRF, logging, CSP) |
 | #7–#9 | Data rights and consent. These merged into the stacked branches, not `main`, and reached `main` through #10 |
 | #10 | Everything else from phase 4, including in-browser trimming |
-| #11 | Report and progress-summary update |
+| #11 | Compliance report update |
 | #12 | Automatic checks on every pull request |
+| #13 | This progress summary |
+| #14 | Work log for 30 November – 1 December |
 
 ### Repository safeguards
 - `main` is protected:
@@ -180,7 +183,7 @@ The fixes, all live:
 
 | # | Item | Why |
 |---|---|---|
-| 1 | Rotate the Clerk production secret key, then store the new one with `wrangler secret put CLERK_SECRET_KEY` | Old Worker versions still contain the previous key |
+| 1 | Delete the OLD Clerk secret key on the Clerk API keys page (the new key was rotated in on 1 December and checked live) | The old key keeps working until it is deleted |
 | 2 | Give yourself admin rights in the production Clerk instance (public metadata `{ "role": "admin" }`) | Without it nobody can open `/admin/clips`, so clips hidden automatically after reports are never reviewed |
 | 3 | Make sure `hello@gamersexile.net` exists in Proton Mail and is read | The policies promise replies to privacy requests, appeals and copyright complaints within a month |
 | 4 | Register the company, then add its name and address to the Privacy Policy and bump `LEGAL_UPDATED` | The policies currently name the "Gamers Exile team" |
