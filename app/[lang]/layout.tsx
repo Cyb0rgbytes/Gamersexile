@@ -18,6 +18,7 @@ import { SITE } from "@/lib/site";
 import { LOCALES, OG_LOCALE, dirOf, languageAlternates } from "@/lib/i18n/config";
 import { getDictionary, getLocale } from "@/lib/i18n/dictionaries";
 import { clerkAppearance } from "@/lib/clerk-appearance";
+import { ogImages } from "@/lib/og";
 import { AUTH_ENABLED } from "@/lib/auth/enabled";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Header } from "@/components/layout/Header";
@@ -48,11 +49,16 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+/* Japanese accents. Google serves CJK faces as ~120 unicode-range slices per
+ * weight, and preloading them all forced every page to download ~260 font
+ * files (3.7 MB). Without preload the browser fetches only the slices for the
+ * glyphs actually on the page. */
 const zen = Zen_Kaku_Gothic_New({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-zen",
   weight: ["400", "500", "700"],
+  preload: false,
 });
 
 const yuji = Yuji_Boku({
@@ -124,8 +130,9 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: SITE.name,
       title,
       description: t.common.meta.description,
+      images: ogImages(locale),
     },
-    twitter: { card: "summary_large_image", title, description: t.common.meta.description },
+    twitter: { card: "summary_large_image", title, description: t.common.meta.description, images: ogImages(locale) },
     robots: { index: true, follow: true },
   };
 }
