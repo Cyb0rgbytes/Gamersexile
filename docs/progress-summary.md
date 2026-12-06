@@ -193,3 +193,4 @@ The fixes, all live:
 | 11 | Add a DNS record for www.gamersexile.org | It doesn't resolve today |
 | 12 | Send the Discord Server ID (on hold) | Enables the live MEE6 leaderboard |
 | 13 | Before adding anything paid, AI-powered or age-checked, follow the compliance build checklist and update the policies first | These features carry the legal risks found in the review |
+| 14 | Keep the `gamersexile.org` Redirect Rule (Cloudflare dashboard, gamersexile.org zone → Rules → Redirect Rules) while the Worker Cache is on. To turn the cache off, set `"cache": { "enabled": false }` in `wrangler.jsonc` and deploy | The cache ignores the hostname, so without the rule a cached .net page would be served on .org. A new version never reuses old cache entries, so turning it off takes effect at once |

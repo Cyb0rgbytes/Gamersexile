@@ -12,6 +12,13 @@
   // copies of the site where production sign-in doesn't work.
   "workers_dev": false,
   "preview_urls": false,
+  // Cloudflare's Worker Cache: answers from cache before the Worker runs, so
+  // cached pages skip start-up entirely. What may be stored is decided per
+  // response in lib/edge-cache.ts (only the fixed pages; everything else is
+  // no-store). Each new version starts with an empty cache. REQUIRES the
+  // gamersexile.org Redirect Rule in the Cloudflare dashboard: the cache key
+  // ignores the hostname. To turn it off, set false and deploy.
+  "cache": { "enabled": true },
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
