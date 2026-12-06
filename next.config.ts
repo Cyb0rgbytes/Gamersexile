@@ -3,7 +3,9 @@ import type { NextConfig } from "next";
 /* gamersexile.net is canonical. Visitors on gamersexile.org (with or without
  * www) are sent to the same path on .net with a permanent 308, so links and
  * search rankings consolidate on one domain. Both domains must point at this
- * deployment in DNS / the host's domain settings for this to take effect. */
+ * deployment in DNS / the host's domain settings for this to take effect.
+ * Since the Worker Cache (wrangler.jsonc) the gamersexile.org redirect is done
+ * by a Cloudflare Redirect Rule before the Worker runs; this is the fallback. */
 const ALT_HOSTS = ["gamersexile.org", "www.gamersexile.org", "www.gamersexile.net"];
 
 /* Hosts the pages legitimately load from: Clerk (production frontend API on
