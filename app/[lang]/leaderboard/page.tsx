@@ -12,6 +12,7 @@ import { getDictionary, getLocale } from "@/lib/i18n/dictionaries";
 import { OG_LOCALE, fill, languageAlternates } from "@/lib/i18n/config";
 import { MEE6_PUBLIC_URL, getLeaderboard } from "@/lib/mee6";
 import { SITE } from "@/lib/site";
+import { ogImages } from "@/lib/og";
 
 /* ISR: the page (and the MEE6 fetch inside it, see lib/mee6.ts) is
  * regenerated at most every 10 minutes. Must be a literal for static analysis. */
@@ -31,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: SITE.name,
       title: t.meta.title,
       description: t.meta.description,
+      images: ogImages(locale),
     },
   };
 }

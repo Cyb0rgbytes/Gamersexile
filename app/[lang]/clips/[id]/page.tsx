@@ -16,6 +16,7 @@ import { getDictionary, getLocale } from "@/lib/i18n/dictionaries";
 import { thumbUrl, videoUrl } from "@/lib/clips/constants";
 import { formatBytes, formatDuration, relativeTime } from "@/lib/clips/format";
 import { getClip, viewerState } from "@/lib/clips/queries";
+import { ogImages } from "@/lib/og";
 
 type Params = Promise<{ lang: string; id: string }>;
 
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title: clip.title,
       description,
       videos: [{ url: video, secureUrl: video, type: clip.mime }],
-      ...(image ? { images: [{ url: image, alt: clip.title }] } : {}),
+      images: image ? [{ url: image, alt: clip.title }] : ogImages(locale),
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",

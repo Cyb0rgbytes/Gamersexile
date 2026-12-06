@@ -10,6 +10,7 @@ import { fill, languageAlternates, localePath } from "@/lib/i18n/config";
 import { getDictionary, getLocale } from "@/lib/i18n/dictionaries";
 import { clipsHref, type ClipSort } from "@/lib/clips/constants";
 import { listClips } from "@/lib/clips/queries";
+import { ogImages } from "@/lib/og";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -20,7 +21,12 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t.clips.meta.title,
     description: t.clips.meta.description,
     alternates: { canonical: localePath(locale, "/clips"), languages: languageAlternates("/clips") },
-    openGraph: { title: t.clips.meta.title, description: t.clips.meta.description, url: localePath(locale, "/clips") },
+    openGraph: {
+      title: t.clips.meta.title,
+      description: t.clips.meta.description,
+      url: localePath(locale, "/clips"),
+      images: ogImages(locale),
+    },
   };
 }
 
