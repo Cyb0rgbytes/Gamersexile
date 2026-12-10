@@ -10,6 +10,7 @@ export type SecurityEvent =
   | "cross-origin-blocked"
   | "clip-auto-hidden"
   | "clip-moderated"
+  | "account-created"
   | "account-deleted"
   | "webhook-rejected"
   | "csp-violation";
