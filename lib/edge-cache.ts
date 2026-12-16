@@ -31,7 +31,7 @@ const CANONICAL_HOST = "gamersexile.net";
 /** Prerendered pages whose HTML is identical for every visitor (sign-in
  *  state is drawn by client-side Clerk). Leaderboard is left out: it
  *  refreshes itself every 10 minutes. */
-const STATIC_PAGES = ["community", "cookies", "creators", "join", "privacy", "refunds", "terms", "tournaments"];
+export const STATIC_PAGES = ["community", "cookies", "creators", "join", "privacy", "refunds", "terms", "tournaments"];
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const STATIC_PATH = new RegExp(`^/(${LOCALES.map(escape).join("|")})(/(${STATIC_PAGES.join("|")}))?$`);
