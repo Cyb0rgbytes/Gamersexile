@@ -30,8 +30,10 @@ function pickLocale(req: NextRequest): string {
 function localeRedirect(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // API routes and Clerk's own endpoints are language-neutral.
+  // API routes, Clerk's own endpoints and the agent paths (answered by
+  // custom-worker.ts before Next) are language-neutral.
   if (pathname.startsWith("/api") || pathname.startsWith("/__clerk")) return;
+  if (pathname.startsWith("/.well-known/") || pathname === "/mcp") return;
 
   const first = pathname.split("/")[1] ?? "";
   if (isLocale(first)) return;

@@ -26,6 +26,8 @@ import { Footer } from "@/components/layout/Footer";
 import { NoiseDefs } from "@/components/ui/Texture";
 import { PlaceholderNotice } from "@/components/ui/PlaceholderNotice";
 import { DiscordBeacon } from "@/components/ui/DiscordBeacon";
+import { WebMcpTools } from "@/components/agent/WebMcpTools";
+import { AGENT_META } from "@/lib/agent/config";
 
 /* ── Fonts ─────────────────────────────────────────────────────────────────
  * Chakra Petch carries the display voice and Inter the body, but Chakra has
@@ -134,6 +136,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: { card: "summary_large_image", title, description: t.common.meta.description, images: ogImages(locale) },
     robots: { index: true, follow: true },
+    // Search for Agents: tells agents where the site search lives.
+    other: {
+      "agent:endpoint": AGENT_META.endpoint,
+      "agent:method": AGENT_META.method,
+      "agent:instructions": AGENT_META.instructions,
+      "agent:documentation": AGENT_META.documentation,
+    },
   };
 }
 
@@ -193,6 +202,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           </SmoothScroll>
 
           <DiscordBeacon />
+          <WebMcpTools locale={locale} />
 
           <PlaceholderNotice />
           <CookieNotice t={t.common.cookieNotice} />
