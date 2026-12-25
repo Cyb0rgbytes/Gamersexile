@@ -12,6 +12,7 @@ import {
 } from "@/lib/clips/constants";
 import {
   ClipError,
+  assertPendingLimit,
   assertUploadQuota,
   errorResponse,
   newClipId,
@@ -55,13 +56,15 @@ export async function POST(req: Request) {
     }
 
     // A re-cut replaces an existing clip's video: same row, title and reactions.
-    // It isn't a new clip, so it doesn't use the daily quota.
+    // It isn't a new clip, so it doesn't use the daily quota; only the number
+    // of unfinished uploads is limited.
     let replaces: string | null = null;
     let title: string | null;
     let game: string;
     let description: string | null | undefined;
     if (body.replaces !== undefined) {
       const clip = await ownClip(body.replaces, userId);
+      await assertPendingLimit(userId);
       replaces = clip.id;
       ({ title, game, description } = clip);
     } else {
