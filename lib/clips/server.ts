@@ -133,6 +133,12 @@ export async function assertUploadQuota(userId: string, opts: { includePending: 
   if ((row?.n ?? 0) + pending >= UPLOADS_PER_DAY) throw new ClipError("rate-limited");
 }
 
+/** A re-cut isn't a new clip, so it skips the daily quota, but its unfinished
+ *  uploads hold R2 storage like any other and share the same ceiling. */
+export async function assertPendingLimit(userId: string): Promise<void> {
+  if ((await countPending(userId)) >= UPLOADS_PER_DAY) throw new ClipError("rate-limited");
+}
+
 /* ── Magic bytes ──────────────────────────────────────────────────────── */
 
 const ascii = (b: Uint8Array, from: number, to: number) => String.fromCharCode(...b.subarray(from, to));
