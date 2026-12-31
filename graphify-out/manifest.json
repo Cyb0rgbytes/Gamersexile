@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "app/[lang]/layout.tsx": {
-    "mtime": 1798721145.2451491,
-    "seen": 1798721441.3678374,
-    "ast_hash": "6d831c1ee671ffdbd4673bfd3c4ccff1",
+    "mtime": 1798731312.6962986,
+    "seen": 1798731453.8249984,
+    "ast_hash": "ecc2e817c319b18285b8fd1462141b46",
     "semantic_hash": ""
   },
   "app/[lang]/leaderboard/page.tsx": {
@@ -96,15 +96,15 @@
     "semantic_hash": ""
   },
   "app/[lang]/sign-in/[[...sign-in]]/page.tsx": {
-    "mtime": 1798717374.6103382,
-    "seen": 1798719841.4080994,
-    "ast_hash": "d64d86abf43ecd1e81067f6965febb51",
+    "mtime": 1798731312.697302,
+    "seen": 1798731453.8249984,
+    "ast_hash": "6eec4ef22a9d4be90a3e16827733fec3",
     "semantic_hash": ""
   },
   "app/[lang]/sign-up/[[...sign-up]]/page.tsx": {
-    "mtime": 1798717374.6103382,
-    "seen": 1798719841.4080994,
-    "ast_hash": "e62907a492055d8c93f42c7eb40a240d",
+    "mtime": 1798731312.6978724,
+    "seen": 1798731453.8249984,
+    "ast_hash": "523d1a46d43372ae19a1c81ce29bf473",
     "semantic_hash": ""
   },
   "app/[lang]/teams/[slug]/page.tsx": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "components/i18n/LocaleLink.tsx": {
-    "mtime": 1798717374.8780868,
-    "seen": 1798719841.4080994,
-    "ast_hash": "8deb9477c3e8038bf1835656cf778b16",
+    "mtime": 1798731312.69923,
+    "seen": 1798731453.8490798,
+    "ast_hash": "c1582292908caa21224b842f170e3bec",
     "semantic_hash": ""
   },
   "components/layout/Footer.tsx": {
@@ -354,15 +354,15 @@
     "semantic_hash": ""
   },
   "components/layout/Header.tsx": {
-    "mtime": 1798717374.8780868,
-    "seen": 1798719841.4080994,
-    "ast_hash": "1410761c5b0185f43eace345ad26137c",
+    "mtime": 1798731312.69923,
+    "seen": 1798731453.8490798,
+    "ast_hash": "601e2798b34372e6d6ef9d4ee6775812",
     "semantic_hash": ""
   },
   "components/layout/HeaderAuth.tsx": {
-    "mtime": 1798717374.8820932,
-    "seen": 1798719841.4080994,
-    "ast_hash": "5bf0c4334fd04c3bf7b31433b43838bb",
+    "mtime": 1798731312.6978724,
+    "seen": 1798731453.8490798,
+    "ast_hash": "8adffe12e424a15057f8e70d3c56dbe2",
     "semantic_hash": ""
   },
   "components/layout/HeaderBar.tsx": {
@@ -2121,6 +2121,18 @@
     "mtime": 1798720456.233,
     "seen": 1798721441.4619174,
     "ast_hash": "0e44858c97804b902535071dca462ffd",
+    "semantic_hash": ""
+  },
+  "components/auth/ClerkShell.tsx": {
+    "mtime": 1798731312.3505428,
+    "seen": 1798731453.840949,
+    "ast_hash": "dbc4ae4e16d4143a40c00f90796f837d",
+    "semantic_hash": ""
+  },
+  "lib/auth/clerk-ui.ts": {
+    "mtime": 1798731312.152857,
+    "seen": 1798731453.9186,
+    "ast_hash": "3c289e4cc62d2b25f7f76b38f609763d",
     "semantic_hash": ""
   },
   "package-lock.json": {

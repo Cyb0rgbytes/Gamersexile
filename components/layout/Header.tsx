@@ -24,7 +24,7 @@ export async function Header() {
   return (
     <HeaderBar
       labels={labels}
-      auth={AUTH_ENABLED ? <HeaderAuth signInLabel={t.common.auth.signIn} /> : null}
+      auth={AUTH_ENABLED ? <HeaderAuth signInLabel={t.common.auth.signIn} accountLabel={t.common.auth.account} /> : null}
     />
   );
 }

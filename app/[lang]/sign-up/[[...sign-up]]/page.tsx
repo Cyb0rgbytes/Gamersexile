@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SignUp } from "@clerk/nextjs";
+import { NeedsClerkUi } from "@/components/auth/ClerkShell";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { AuthUnavailable } from "@/components/auth/AuthPanels";
 import { LocaleLink as Link } from "@/components/i18n/LocaleLink";
@@ -21,12 +22,14 @@ export default async function SignUpPage() {
     <AuthShell eyebrow={t.auth.signUp.eyebrow} jp="登録" title={t.auth.signUp.title} lead={t.auth.signUp.lead} watermark="登">
       {AUTH_ENABLED ? (
         <>
-          <SignUp
-            path={localePath(locale, "/sign-up")}
-            routing="path"
-            signInUrl={localePath(locale, "/sign-in")}
-            fallbackRedirectUrl={`${localePath(locale, "/welcome")}?next=${encodeURIComponent(localePath(locale, "/account"))}`}
-          />
+          <NeedsClerkUi>
+            <SignUp
+              path={localePath(locale, "/sign-up")}
+              routing="path"
+              signInUrl={localePath(locale, "/sign-in")}
+              fallbackRedirectUrl={`${localePath(locale, "/welcome")}?next=${encodeURIComponent(localePath(locale, "/account"))}`}
+            />
+          </NeedsClerkUi>
           <p className="mt-5 max-w-sm text-xs text-bone-faint">
             {richFill(t.auth.signUp.legalNote, {
               terms: (
