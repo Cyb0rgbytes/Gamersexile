@@ -72,8 +72,8 @@
     "semantic_hash": ""
   },
   "app/[lang]/layout.tsx": {
-    "mtime": 1798731312.6962986,
-    "seen": 1798731453.8249984,
+    "mtime": 1798732385.1708455,
+    "seen": 1798734350.099261,
     "ast_hash": "ecc2e817c319b18285b8fd1462141b46",
     "semantic_hash": ""
   },
@@ -96,14 +96,14 @@
     "semantic_hash": ""
   },
   "app/[lang]/sign-in/[[...sign-in]]/page.tsx": {
-    "mtime": 1798731312.697302,
-    "seen": 1798731453.8249984,
+    "mtime": 1798732385.171856,
+    "seen": 1798734350.1022696,
     "ast_hash": "6eec4ef22a9d4be90a3e16827733fec3",
     "semantic_hash": ""
   },
   "app/[lang]/sign-up/[[...sign-up]]/page.tsx": {
-    "mtime": 1798731312.6978724,
-    "seen": 1798731453.8249984,
+    "mtime": 1798732385.1728592,
+    "seen": 1798734350.1022696,
     "ast_hash": "523d1a46d43372ae19a1c81ce29bf473",
     "semantic_hash": ""
   },
@@ -342,8 +342,8 @@
     "semantic_hash": ""
   },
   "components/i18n/LocaleLink.tsx": {
-    "mtime": 1798731312.69923,
-    "seen": 1798731453.8490798,
+    "mtime": 1798732385.173863,
+    "seen": 1798734350.1196315,
     "ast_hash": "c1582292908caa21224b842f170e3bec",
     "semantic_hash": ""
   },
@@ -354,14 +354,14 @@
     "semantic_hash": ""
   },
   "components/layout/Header.tsx": {
-    "mtime": 1798731312.69923,
-    "seen": 1798731453.8490798,
+    "mtime": 1798732385.1749468,
+    "seen": 1798734350.1196315,
     "ast_hash": "601e2798b34372e6d6ef9d4ee6775812",
     "semantic_hash": ""
   },
   "components/layout/HeaderAuth.tsx": {
-    "mtime": 1798731312.6978724,
-    "seen": 1798731453.8490798,
+    "mtime": 1798732385.1759503,
+    "seen": 1798734350.1196315,
     "ast_hash": "8adffe12e424a15057f8e70d3c56dbe2",
     "semantic_hash": ""
   },
@@ -2082,9 +2082,9 @@
     "semantic_hash": ""
   },
   "lib/observe/relay.ts": {
-    "mtime": 1798718128.825528,
-    "seen": 1798719841.4080994,
-    "ast_hash": "c9f1af42cbf940f46c29161eb3f8db1e",
+    "mtime": 1798734267.5558019,
+    "seen": 1798734350.2050414,
+    "ast_hash": "55d8c75a71fb4c50ed19c5be28b3866e",
     "semantic_hash": ""
   },
   "lib/observe/scrub.ts": {
@@ -2094,9 +2094,9 @@
     "semantic_hash": ""
   },
   "lib/observe/sentry.ts": {
-    "mtime": 1798719655.8294022,
-    "seen": 1798719841.4080994,
-    "ast_hash": "9d02b42b724dff84ba390959f6140b50",
+    "mtime": 1798734267.556805,
+    "seen": 1798734350.2050414,
+    "ast_hash": "f2f313d9e2eafe2c3c7e7de5eb5ab3c1",
     "semantic_hash": ""
   },
   "scripts/sentry-maps.mjs": {
@@ -2106,9 +2106,9 @@
     "semantic_hash": ""
   },
   "docs/INTEGRATIONS.md": {
-    "mtime": 1798721261.2360313,
-    "seen": 1798721441.4597685,
-    "ast_hash": "f3dcbd6a3c5cf680043e5811e86743bc",
+    "mtime": 1798734267.5578084,
+    "seen": 1798734350.2191594,
+    "ast_hash": "5e32289f88ace596350877bf5429a8fd",
     "semantic_hash": ""
   },
   "scripts/jp-font.mjs": {
@@ -2124,15 +2124,15 @@
     "semantic_hash": ""
   },
   "components/auth/ClerkShell.tsx": {
-    "mtime": 1798731312.3505428,
-    "seen": 1798731453.840949,
-    "ast_hash": "dbc4ae4e16d4143a40c00f90796f837d",
+    "mtime": 1798732385.1728592,
+    "seen": 1798734350.1120136,
+    "ast_hash": "ac0f3145ad2ff787bfdc3998e6c649ec",
     "semantic_hash": ""
   },
   "lib/auth/clerk-ui.ts": {
-    "mtime": 1798731312.152857,
-    "seen": 1798731453.9186,
-    "ast_hash": "3c289e4cc62d2b25f7f76b38f609763d",
+    "mtime": 1798732385.1849804,
+    "seen": 1798734350.19293,
+    "ast_hash": "c89dc2df69cef92f47c60a82e709d7bf",
     "semantic_hash": ""
   },
   "package-lock.json": {
