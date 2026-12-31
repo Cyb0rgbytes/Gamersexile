@@ -16,13 +16,13 @@ export async function Footer() {
     <footer className="relative overflow-hidden border-t border-steel-line bg-steel/30">
       <PatternOverlay pattern="dotgrid" opacity={0.04} />
 
-      {/* Gate band: the neon torii scene (public/art/background.jpg), framed
+      {/* Gate band: the neon torii scene (public/art/background.webp), framed
        * on the gate and faded into the page above and the footer below so it
        * reads as a view through to the shrine, not a pasted rectangle. In
        * flow (not absolute) so it can never collide with the link columns. */}
       <div aria-hidden="true" className="pointer-events-none relative h-64 overflow-hidden md:h-80">
         <Image
-          src="/art/background.jpg"
+          src="/art/background.webp"
           alt=""
           fill
           sizes="100vw"

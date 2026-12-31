@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, ne, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, ne, sql } from "drizzle-orm";
 import { deleteClipEverywhere } from "@/lib/clips/server";
 import { getClipsBucket, getDb, schema } from "@/lib/db";
 import { securityEvent } from "@/lib/security/log";
@@ -58,8 +58,8 @@ export async function exportUserData(userId: string) {
   };
 }
 
-const reactionCount = (clipId: string, kind: (typeof schema.REACTIONS)[number]) =>
-  sql<number>`(select count(*) from ${clipReactions} where ${clipReactions.clipId} = ${clipId} and ${clipReactions.kind} = ${kind})`;
+const reactionCount = (kind: (typeof schema.REACTIONS)[number]) =>
+  sql<number>`(select count(*) from ${clipReactions} where ${clipReactions.clipId} = ${clips.id} and ${clipReactions.kind} = ${kind})`;
 
 /** Remove everything stored about a member. Captaincy of a team passes to
  *  its longest-standing member; a team with no one else is disbanded. */
@@ -86,18 +86,19 @@ export async function deleteUserData(userId: string, source: "account" | "webhoo
     db.delete(clipReactions).where(eq(clipReactions.userId, userId)),
     db.delete(clipReports).where(eq(clipReports.userId, userId)),
   ]);
-  for (const id of touched) {
+  // D1 allows 100 values per statement.
+  for (let i = 0; i < touched.length; i += 90) {
     await db
       .update(clips)
       .set({
-        respectCount: reactionCount(id, "respect"),
-        ggCount: reactionCount(id, "gg"),
-        hypeCount: reactionCount(id, "hype"),
-        clutchCount: reactionCount(id, "clutch"),
-        lolCount: reactionCount(id, "lol"),
-        reportCount: sql`(select count(*) from ${clipReports} where ${clipReports.clipId} = ${id})`,
+        respectCount: reactionCount("respect"),
+        ggCount: reactionCount("gg"),
+        hypeCount: reactionCount("hype"),
+        clutchCount: reactionCount("clutch"),
+        lolCount: reactionCount("lol"),
+        reportCount: sql`(select count(*) from ${clipReports} where ${clipReports.clipId} = ${clips.id})`,
       })
-      .where(eq(clips.id, id));
+      .where(inArray(clips.id, touched.slice(i, i + 90)));
   }
 
   // Teams this member captains.
