@@ -260,10 +260,10 @@
    * Japanese to Zen Kaku. The browser picks per glyph. */
   --font-display: var(--font-chakra), var(--font-cyrillic-display), var(--font-arabic), var(--font-sc), var(--font-zen), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), var(--font-arabic), var(--font-sc), var(--font-zen), ui-sans-serif, system-ui, sans-serif;
-  --font-jp: var(--font-zen), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-jp: var(--font-jp-labels), var(--font-zen), var(--font-inter), ui-sans-serif, sans-serif;
   /* Brush kanji — large display words ONLY (情熱, 団結…). Always paired with
    * its English label; never used for running text. */
-  --font-brush: var(--font-yuji), var(--font-zen), serif;
+  --font-brush: var(--font-jp-brush), var(--font-yuji), var(--font-zen), serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
@@ -387,6 +387,30 @@
  *  This kills everything else: token-driven animations, transitions, and the
  *  scroll-linked parallax that would otherwise keep running.
  * ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Hero entrance. Position only: text at opacity 0 would not count as shown. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(16px);
+  }
+}
+@keyframes hero-word {
+  from {
+    transform: translateY(110%);
+  }
+}
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-word {
+  animation: hero-word 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-word {
+    animation: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

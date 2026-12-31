@@ -87,7 +87,7 @@ export const privacyEn: LegalDoc = {
                 "Up to 30 days",
               ],
               [
-                "Page counts and browser error reports, only if you allow them: the page opened, the site you came from, your browser, system, screen size, language and time zone, and what went wrong when a page breaks. No cookies, account or name",
+                "Page counts and browser error reports, only if you allow them: the page opened, how fast it loaded, the site you came from, your browser, system, screen size, language and time zone, and what went wrong when a page breaks. No cookies, account or name",
                 "To see which pages are useful and fix what breaks",
                 "Consent",
                 "Page counts up to 1 year, error reports up to 90 days; no individual profile is built",
@@ -304,7 +304,7 @@ export const privacyAr: LegalDoc = {
                 "حتى 30 يومًا",
               ],
               [
-                "إحصاء الصفحات وتقارير أخطاء المتصفح، فقط إذا سمحت بها: الصفحة التي فُتحت، والموقع الذي جئت منه، ومتصفحك ونظامك وحجم شاشتك ولغتك ومنطقتك الزمنية، وما حدث عند تعطّل صفحة. دون ملفات تعريف ارتباط أو حساب أو اسم",
+                "إحصاء الصفحات وتقارير أخطاء المتصفح، فقط إذا سمحت بها: الصفحة التي فُتحت، وسرعة تحميلها، والموقع الذي جئت منه، ومتصفحك ونظامك وحجم شاشتك ولغتك ومنطقتك الزمنية، وما حدث عند تعطّل صفحة. دون ملفات تعريف ارتباط أو حساب أو اسم",
                 "معرفة الصفحات المفيدة وإصلاح الأعطال",
                 "الموافقة",
                 "إحصاء الصفحات حتى سنة، وتقارير الأخطاء حتى 90 يومًا؛ ولا يُبنى أي ملف فردي",
