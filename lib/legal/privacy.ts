@@ -86,11 +86,17 @@ export const privacyEn: LegalDoc = {
                 "Legitimate interests",
                 "Up to 30 days",
               ],
+              [
+                "Page counts and browser error reports, only if you allow them: the page opened, the site you came from, your browser, system, screen size, language and time zone, and what went wrong when a page breaks. No cookies, account or name",
+                "To see which pages are useful and fix what breaks",
+                "Consent",
+                "Page counts up to 1 year, error reports up to 90 days; no individual profile is built",
+              ],
             ],
           },
         },
         {
-          p: "We do not sell your personal data, show advertising, or use analytics or tracking tools. We do not make decisions about you based solely on automated processing. The only automated step is that a clip reported by several established members is hidden until a moderator reviews it.",
+          p: "We do not sell your personal data, show advertising, or follow you to other sites. We count visits only if you allow it. We do not make decisions about you based solely on automated processing. The only automated step is that a clip reported by several established members is hidden until a moderator reviews it.",
         },
         {
           p: "The leaderboard shows the public ranking of our Discord server as published by MEE6 (usernames, avatars, levels and XP). MEE6 controls that data; to change what it publishes, use your MEE6 or Discord settings or contact MEE6.",
@@ -102,7 +108,7 @@ export const privacyEn: LegalDoc = {
       heading: "Emails",
       blocks: [
         {
-          p: "We send account emails (such as sign-in codes) through Clerk because the service needs them. We send news and event emails only if you tick the separate, optional box for them; it is never pre-ticked and isn't needed to use the site. You can change your mind at any time on your Account page, and every news email will include an unsubscribe link. We don't send any news emails today.",
+          p: "We send account emails (such as sign-in codes) through Clerk because the service needs them, and one welcome email through Resend when you join. We send news and event emails only if you tick the separate, optional box for them; it is never pre-ticked and isn't needed to use the site. You can change your mind at any time on your Account page, and every news email will include an unsubscribe link. We don't send any news emails today.",
         },
       ],
     },
@@ -125,6 +131,9 @@ export const privacyEn: LegalDoc = {
             rows: [
               ["Clerk", "Sign-in, account management, account emails and hosting profile pictures", "United States"],
               ["Cloudflare", "Hosting, database, file storage, security and bot protection", "Global network"],
+              ["Resend", "Sending the welcome email, using your email address", "United States"],
+              ["Sentry", "Error reports, with email addresses and private links removed first. Reports from your browser are sent only if you allow them", "European Union"],
+              ["PostHog", "Page counts, only if you allow them. It turns your IP address and browser into a code that changes daily, then drops the address", "European Union"],
               [
                 "Discord, Google, Twitch",
                 "Only if you sign in with them: they confirm who you are and share your basic profile with us",
@@ -140,7 +149,7 @@ export const privacyEn: LegalDoc = {
           },
         },
         {
-          p: "Clerk and Cloudflare process data on our behalf under data processing agreements that require them to protect it and use it only to provide their service to us.",
+          p: "Clerk, Cloudflare, Resend, Sentry and PostHog process data on our behalf, under terms that require them to protect it and use it only to provide their service to us.",
         },
       ],
     },
@@ -193,7 +202,7 @@ export const privacyEn: LegalDoc = {
       heading: "Cookies",
       blocks: [
         {
-          p: "We use only cookies that are strictly necessary for the site to work, and no tracking. Our Cookie Policy lists each one.",
+          p: "We use only cookies that are strictly necessary for the site to work, and no tracking cookies. Our Cookie Policy lists each one, and explains the page counts you can allow.",
         },
       ],
     },
@@ -294,11 +303,17 @@ export const privacyAr: LegalDoc = {
                 "المصلحة المشروعة",
                 "حتى 30 يومًا",
               ],
+              [
+                "إحصاء الصفحات وتقارير أخطاء المتصفح، فقط إذا سمحت بها: الصفحة التي فُتحت، والموقع الذي جئت منه، ومتصفحك ونظامك وحجم شاشتك ولغتك ومنطقتك الزمنية، وما حدث عند تعطّل صفحة. دون ملفات تعريف ارتباط أو حساب أو اسم",
+                "معرفة الصفحات المفيدة وإصلاح الأعطال",
+                "الموافقة",
+                "إحصاء الصفحات حتى سنة، وتقارير الأخطاء حتى 90 يومًا؛ ولا يُبنى أي ملف فردي",
+              ],
             ],
           },
         },
         {
-          p: "لا نبيع بياناتك الشخصية، ولا نعرض إعلانات، ولا نستخدم أدوات تحليل أو تتبع. ولا نتخذ قرارات بشأنك تعتمد على المعالجة الآلية وحدها. الخطوة الآلية الوحيدة هي إخفاء المقطع الذي يبلّغ عنه عدد من الأعضاء الموثوقين حتى يراجعه المشرف.",
+          p: "لا نبيع بياناتك الشخصية، ولا نعرض إعلانات، ولا نتتبعك إلى مواقع أخرى. ولا نُحصي الزيارات إلا إذا سمحت بذلك. ولا نتخذ قرارات بشأنك تعتمد على المعالجة الآلية وحدها. الخطوة الآلية الوحيدة هي إخفاء المقطع الذي يبلّغ عنه عدد من الأعضاء الموثوقين حتى يراجعه المشرف.",
         },
         {
           p: "تعرض لوحة الصدارة الترتيب العام لخادم Discord الخاص بنا كما ينشره MEE6 (أسماء المستخدمين والصور الرمزية والمستويات ونقاط الخبرة). يتحكم MEE6 في هذه البيانات، ولتغيير ما ينشره استخدم إعدادات MEE6 أو Discord أو تواصل مع MEE6.",
@@ -310,7 +325,7 @@ export const privacyAr: LegalDoc = {
       heading: "الرسائل البريدية",
       blocks: [
         {
-          p: "نرسل رسائل الحساب (مثل رموز تسجيل الدخول) عبر Clerk لأن الخدمة تحتاجها. ولا نرسل الرسائل الإخبارية ورسائل الفعاليات إلا إذا حدّدت المربع الاختياري المنفصل الخاص بها؛ وهو غير محدَّد مسبقًا أبدًا، ولا يلزم لاستخدام الموقع. يمكنك تغيير رأيك في أي وقت من صفحة حسابك، وستتضمن كل رسالة إخبارية رابطًا لإلغاء الاشتراك. لا نرسل أي رسائل إخبارية حاليًا.",
+          p: "نرسل رسائل الحساب (مثل رموز تسجيل الدخول) عبر Clerk لأن الخدمة تحتاجها، ورسالة ترحيب واحدة عبر Resend عند انضمامك. ولا نرسل الرسائل الإخبارية ورسائل الفعاليات إلا إذا حدّدت المربع الاختياري المنفصل الخاص بها؛ وهو غير محدَّد مسبقًا أبدًا، ولا يلزم لاستخدام الموقع. يمكنك تغيير رأيك في أي وقت من صفحة حسابك، وستتضمن كل رسالة إخبارية رابطًا لإلغاء الاشتراك. لا نرسل أي رسائل إخبارية حاليًا.",
         },
       ],
     },
@@ -333,6 +348,9 @@ export const privacyAr: LegalDoc = {
             rows: [
               ["Clerk", "تسجيل الدخول وإدارة الحسابات ورسائل الحساب واستضافة صور الملفات الشخصية", "الولايات المتحدة"],
               ["Cloudflare", "الاستضافة وقاعدة البيانات وتخزين الملفات والأمان والحماية من الروبوتات", "شبكة عالمية"],
+              ["Resend", "إرسال رسالة الترحيب إلى بريدك الإلكتروني", "الولايات المتحدة"],
+              ["Sentry", "تقارير الأخطاء، بعد إزالة عناوين البريد والروابط الخاصة. ولا تُرسل التقارير من متصفحك إلا إذا سمحت بها", "الاتحاد الأوروبي"],
+              ["PostHog", "إحصاء الصفحات، فقط إذا سمحت به. يحوّل عنوان IP ومتصفحك إلى رمز يتغيّر يوميًا ثم يتخلّص من العنوان", "الاتحاد الأوروبي"],
               [
                 "Discord وGoogle وTwitch",
                 "فقط إذا سجّلت الدخول عبرها: تؤكد هويتك وتشاركنا ملفك الأساسي",
@@ -348,7 +366,7 @@ export const privacyAr: LegalDoc = {
           },
         },
         {
-          p: "تعالج Clerk وCloudflare البيانات نيابة عنا بموجب اتفاقيات معالجة بيانات تُلزمهما بحمايتها وعدم استخدامها إلا لتقديم خدمتهما لنا.",
+          p: "تعالج Clerk وCloudflare وResend وSentry وPostHog البيانات نيابة عنا، بموجب شروط تُلزمها بحمايتها وعدم استخدامها إلا لتقديم خدماتها لنا.",
         },
       ],
     },

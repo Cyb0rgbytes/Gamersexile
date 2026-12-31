@@ -122,9 +122,11 @@
     "onPlatform": "{platform}の{name}"
   },
   "cookieNotice": {
-    "label": "Cookieのお知らせ",
-    "text": "Gamers Exileは、ログイン、言語設定、セキュリティに必要なCookieのみを使用します。トラッキングや広告はありません。",
+    "label": "アクセス統計の選択",
+    "text": "Gamers Exileは、ログイン、言語設定、セキュリティに必要なCookieのみを使用します。加えて、訪問数の集計とエラー報告の受信を許可しますか？Cookieも広告もなく、あなたのプロフィールも作成しません。",
     "policy": "Cookieポリシー",
-    "ok": "OK"
+    "allow": "許可する",
+    "decline": "許可しない",
+    "change": "アクセス統計の設定"
   }
 }

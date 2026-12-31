@@ -7,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { syncProfile } from "@/lib/auth";
 import { TERMS_VERSION } from "@/lib/consent";
 import { getDb, schema } from "@/lib/db";
+import { sendWelcome } from "@/lib/email/welcome";
 import { DEFAULT_LOCALE, isLocale, localePath } from "@/lib/i18n/config";
 import { TeamError, requireSignedIn } from "@/lib/teams/guard";
 import { safeNextPath, type ActionState } from "@/lib/teams/config";
@@ -39,7 +40,7 @@ export async function acceptTerms(_prev: ConsentState, fd: FormData): Promise<Co
     const db = await getDb();
     const before = await db.query.profiles.findFirst({
       where: eq(schema.profiles.userId, userId),
-      columns: { marketingOptIn: true },
+      columns: { marketingOptIn: true, termsAcceptedAt: true },
     });
     await db
       .update(schema.profiles)
@@ -55,6 +56,12 @@ export async function acceptTerms(_prev: ConsentState, fd: FormData): Promise<Co
     // Mirror for the client-side redirect; merges with other public metadata (role).
     const clerk = await clerkClient();
     await clerk.users.updateUserMetadata(userId, { publicMetadata: { termsVersion: TERMS_VERSION } });
+    // First acceptance only: this is the moment someone has joined.
+    if (!before?.termsAcceptedAt) {
+      const locale = String(fd.get("locale") ?? "");
+      const to = (await clerk.users.getUser(userId)).primaryEmailAddress?.emailAddress;
+      if (to) await sendWelcome(to, userId, isLocale(locale) ? locale : DEFAULT_LOCALE).catch(() => console.error("Welcome email skipped"));
+    }
   } catch (e) {
     const r = fail(e);
     return { ok: false, error: r && !r.ok ? r.error : "unknown" };
