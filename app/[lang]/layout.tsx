@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { THEME_SCRIPT } from "@/lib/theme";
+import { ClerkShell } from "@/components/auth/ClerkShell";
 import { ConsentRedirect } from "@/components/legal/ConsentRedirect";
 import { CookieNotice } from "@/components/legal/CookieNotice";
 import {
@@ -13,7 +14,6 @@ import {
   Russo_One,
 } from "next/font/google";
 import localFont from "next/font/local";
-import { ClerkProvider } from "@clerk/nextjs";
 import "../globals.css";
 import { SITE } from "@/lib/site";
 import { LOCALES, OG_LOCALE, dirOf, languageAlternates } from "@/lib/i18n/config";
@@ -239,7 +239,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   );
 }
 
-/** <ClerkProvider> only when Clerk keys are configured. */
+/** Clerk only when Clerk keys are configured. */
 function AuthProvider({ children }: { children: React.ReactNode }) {
-  return AUTH_ENABLED ? <ClerkProvider appearance={clerkAppearance}>{children}</ClerkProvider> : <>{children}</>;
+  return AUTH_ENABLED ? <ClerkShell appearance={clerkAppearance}>{children}</ClerkShell> : <>{children}</>;
 }

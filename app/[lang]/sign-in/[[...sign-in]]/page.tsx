@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SignIn } from "@clerk/nextjs";
+import { NeedsClerkUi } from "@/components/auth/ClerkShell";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { AuthUnavailable } from "@/components/auth/AuthPanels";
 import { AUTH_ENABLED } from "@/lib/auth/enabled";
@@ -19,12 +20,14 @@ export default async function SignInPage() {
     <AuthShell eyebrow={t.auth.signIn.eyebrow} jp="入場" title={t.auth.signIn.title} lead={t.auth.signIn.lead} watermark="入">
       {AUTH_ENABLED ? (
         /* Clerk honours ?redirect_url= over the fallback below. */
-        <SignIn
-          path={localePath(locale, "/sign-in")}
-          routing="path"
-          signUpUrl={localePath(locale, "/sign-up")}
-          fallbackRedirectUrl={localePath(locale, "/account")}
-        />
+        <NeedsClerkUi>
+          <SignIn
+            path={localePath(locale, "/sign-in")}
+            routing="path"
+            signUpUrl={localePath(locale, "/sign-up")}
+            fallbackRedirectUrl={localePath(locale, "/account")}
+          />
+        </NeedsClerkUi>
       ) : (
         <AuthUnavailable t={t.auth} />
       )}
