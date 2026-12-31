@@ -71,7 +71,7 @@ export const cookiesEn: LegalDoc = {
       heading: "No tracking",
       blocks: [
         {
-          p: "We use no advertising, social media or other tracking cookies, pixels or scripts. With your permission only, we count the pages opened (through PostHog) and receive a report when a page breaks (through Sentry). Both go through gamersexile.net, set no cookies and build no profile of you. Nothing loads before you choose, Allow and No thanks are equal, and you can change your mind at any time with \"Analytics choice\" at the bottom of every page. If your browser sends Do Not Track or Global Privacy Control, we don't count your visit even if you allowed it.",
+          p: "We use no advertising, social media or other tracking cookies, pixels or scripts. With your permission only, we count the pages opened and how fast they loaded (through PostHog) and receive a report when a page breaks (through Sentry). Both go through gamersexile.net, set no cookies and build no profile of you. Nothing loads before you choose, Allow and No thanks are equal, and you can change your mind at any time with \"Analytics choice\" at the bottom of every page. If your browser sends Do Not Track or Global Privacy Control, we don't count your visit even if you allowed it.",
         },
       ],
     },
@@ -159,7 +159,7 @@ export const cookiesAr: LegalDoc = {
       heading: "لا تتبع",
       blocks: [
         {
-          p: "لا نستخدم ملفات تعريف ارتباط أو وحدات بكسل أو برامج نصية للإعلانات أو مواقع التواصل أو أي تتبع آخر. وبإذنك فقط، نُحصي الصفحات المفتوحة (عبر PostHog) ونتلقى تقريرًا عند تعطّل صفحة (عبر Sentry). يمرّ كلاهما عبر gamersexile.net، ولا يضعان ملفات تعريف ارتباط ولا يبنيان ملفًا عنك. لا يُحمَّل شيء قبل أن تختار، وخيارا السماح والرفض متساويان، ويمكنك تغيير رأيك في أي وقت من \"خيار التحليلات\" أسفل كل صفحة. وإذا أرسل متصفحك إشارة Do Not Track أو Global Privacy Control فلن نُحصي زيارتك حتى إن سمحت.",
+          p: "لا نستخدم ملفات تعريف ارتباط أو وحدات بكسل أو برامج نصية للإعلانات أو مواقع التواصل أو أي تتبع آخر. وبإذنك فقط، نُحصي الصفحات المفتوحة وسرعة تحميلها (عبر PostHog) ونتلقى تقريرًا عند تعطّل صفحة (عبر Sentry). يمرّ كلاهما عبر gamersexile.net، ولا يضعان ملفات تعريف ارتباط ولا يبنيان ملفًا عنك. لا يُحمَّل شيء قبل أن تختار، وخيارا السماح والرفض متساويان، ويمكنك تغيير رأيك في أي وقت من \"خيار التحليلات\" أسفل كل صفحة. وإذا أرسل متصفحك إشارة Do Not Track أو Global Privacy Control فلن نُحصي زيارتك حتى إن سمحت.",
         },
       ],
     },

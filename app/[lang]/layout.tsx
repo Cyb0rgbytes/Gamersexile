@@ -12,6 +12,7 @@ import {
   Noto_Sans_SC,
   Russo_One,
 } from "next/font/google";
+import localFont from "next/font/local";
 import { ClerkProvider } from "@clerk/nextjs";
 import "../globals.css";
 import { SITE } from "@/lib/site";
@@ -38,7 +39,8 @@ import { AGENT_META } from "@/lib/agent/config";
  * preloaded, so an English visitor downloads none of them. */
 
 const chakra = Chakra_Petch({
-  subsets: ["latin", "latin-ext"],
+  // Only preloads these. Other alphabets are fetched by the pages that use them.
+  subsets: ["latin"],
   display: "swap",
   variable: "--font-chakra",
   weight: ["400", "500", "600", "700"],
@@ -46,9 +48,33 @@ const chakra = Chakra_Petch({
 });
 
 const inter = Inter({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
+});
+
+/* The site's own Japanese labels, in one small file per weight that holds only
+ * their characters (scripts/jp-font.mjs). The full faces below are for
+ * everything else: Japanese pages and what members write. */
+const jpLabels = localFont({
+  src: [
+    { path: "../fonts/jp-400.woff2", weight: "400" },
+    { path: "../fonts/jp-500.woff2", weight: "500" },
+    { path: "../fonts/jp-700.woff2", weight: "700" },
+  ],
+  display: "swap",
+  variable: "--font-jp-labels",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+const jpBrush = localFont({
+  src: "../fonts/jp-brush.woff2",
+  weight: "400",
+  display: "swap",
+  variable: "--font-jp-brush",
+  preload: false,
+  adjustFontFallback: false,
 });
 
 /* Japanese accents. Google serves CJK faces as ~120 unicode-range slices per
@@ -105,7 +131,7 @@ const russo = Russo_One({
   preload: false,
 });
 
-const fontVars = [chakra, inter, zen, yuji, jetbrains, plexArabic, notoSc, russo]
+const fontVars = [chakra, inter, jpLabels, jpBrush, zen, yuji, jetbrains, plexArabic, notoSc, russo]
   .map((f) => f.variable)
   .join(" ");
 

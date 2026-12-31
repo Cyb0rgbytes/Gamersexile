@@ -1,4 +1,4 @@
-import { and, eq, lt, or, sql } from "drizzle-orm";
+import { and, eq, inArray, lt, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "./db/schema";
 
@@ -55,11 +55,12 @@ async function purgeDatabase(env: Env, now: number) {
     .where(lt(clipReports.createdAt, now - REPORT_RETENTION_S))
     .returning({ clipId: clipReports.clipId });
   const touched = [...new Set(oldReports.map((r) => r.clipId))];
-  for (const clipId of touched) {
+  // D1 allows 100 values per statement.
+  for (let i = 0; i < touched.length; i += 90) {
     await db
       .update(clips)
-      .set({ reportCount: sql`(select count(*) from ${clipReports} where ${clipReports.clipId} = ${clipId})` })
-      .where(eq(clips.id, clipId));
+      .set({ reportCount: sql`(select count(*) from ${clipReports} where ${clipReports.clipId} = ${clips.id})` })
+      .where(inArray(clips.id, touched.slice(i, i + 90)));
   }
 
   const invites = await db

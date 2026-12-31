@@ -2,12 +2,10 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion } from "motion/react";
 import { NotchButton } from "@/components/ui/NotchButton";
 import { Grain } from "@/components/ui/Texture";
 import { Sakura } from "@/components/art/Sakura";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { SITE } from "@/lib/site";
 import { HIGHLIGHTS } from "@/lib/community";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -32,6 +30,9 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
  *  shrine slowly pushes in and the content lifts away. Below 768px there is
  *  no pin (pins on phones fight the browser chrome); the image gets a light
  *  parallax instead.
+ *
+ *  Entrance: CSS only (.hero-rise, .hero-word). The text is painted with the
+ *  HTML and moves into place; it never waits, invisible, for JavaScript.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 /* The headline is a list of words from the dictionary (home.hero.headline)
@@ -40,7 +41,6 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
  * the server page. */
 
 export function Hero({ t }: { t: Dictionary["home"]["hero"] }) {
-  const reduce = usePrefersReducedMotion();
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -125,11 +125,8 @@ export function Hero({ t }: { t: Dictionary["home"]["hero"] }) {
 
       <div data-l="content" className="relative z-10 mx-auto w-full max-w-[110rem] px-gutter">
         <div className="max-w-4xl">
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1"
+          <div
+            className="hero-rise flex flex-wrap items-center gap-x-3 gap-y-1"
           >
             {/* nowrap on both halves: at 390px the katakana broke mid-word. */}
             <span lang="ja" className="font-jp text-sm whitespace-nowrap text-crimson-hot">{SITE.nameJp}</span>
@@ -137,39 +134,33 @@ export function Hero({ t }: { t: Dictionary["home"]["hero"] }) {
             <span className="font-display text-eyebrow tracking-eyebrow whitespace-nowrap text-bone-faint uppercase">
               {t.eyebrow}
             </span>
-          </motion.div>
+          </div>
 
           {/* Per-word stagger. Each word has its own overflow mask so the
            * letters rise from behind a hard edge rather than fading in. */}
           <h1 className="mt-6 font-display text-display leading-display font-bold tracking-display text-bone uppercase italic">
             {t.headline.map((word, i) => (
               <span key={i} className="inline-block overflow-hidden pe-[0.22em] align-bottom">
-                <motion.span
-                  className={`inline-block ${i === t.highlightIndex ? "text-crimson-hot" : ""}`}
-                  initial={reduce ? false : { y: "110%" }}
-                  animate={{ y: "0%" }}
-                  transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
+                <span
+                  className={`hero-word inline-block ${i === t.highlightIndex ? "text-crimson-hot" : ""}`}
+                  style={{ animationDelay: `${0.1 + i * 0.09}s` }}
                 >
                   {word}
-                </motion.span>
+                </span>
               </span>
             ))}
           </h1>
 
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-xl text-base text-bone-dim lg:text-lg"
+          <p
+            className="hero-rise mt-6 max-w-xl text-base text-bone-dim lg:text-lg"
+            style={{ animationDelay: "0.45s" }}
           >
             {t.lead}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.56, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 flex flex-wrap gap-4"
+          <div
+            className="hero-rise mt-10 flex flex-wrap gap-4"
+            style={{ animationDelay: "0.56s" }}
           >
             <NotchButton href={SITE.discord} external size="lg">
               {t.ctaPrimary}
@@ -177,14 +168,12 @@ export function Hero({ t }: { t: Dictionary["home"]["hero"] }) {
             <NotchButton href="/tournaments" variant="outline" size="lg">
               {t.ctaSecondary}
             </NotchButton>
-          </motion.div>
+          </div>
 
           {/* ── Highlights row ── */}
-          <motion.dl
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.75 }}
-            className="mt-12 grid max-w-sm grid-cols-2 gap-x-6 gap-y-6"
+          <dl
+            className="hero-rise mt-12 grid max-w-sm grid-cols-2 gap-x-6 gap-y-6"
+            style={{ animationDelay: "0.67s" }}
           >
             {HIGHLIGHTS.map((stat) => (
               <div key={stat.key} className="flex flex-col border-s border-crimson/50 ps-4">
@@ -199,7 +188,7 @@ export function Hero({ t }: { t: Dictionary["home"]["hero"] }) {
                 <dd className="order-1 font-mono text-xl font-bold text-bone">{stat.value ?? t.soon}</dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </div>
       </div>
 
