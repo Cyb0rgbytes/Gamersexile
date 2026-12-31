@@ -73,9 +73,9 @@
     "MEE6_GUILD_ID": "",
     // Page counts, error reports and email (docs/INTEGRATIONS.md). The key and the
     // DSN are public by design; empty means off. RESEND_API_KEY is a secret.
-    "POSTHOG_KEY": "",
+    "POSTHOG_KEY": "phc_CWkxV7szoMb4wehaA7BpndK8FfF99tXAjboh8goUb7Ap",
     "POSTHOG_HOST": "https://eu.i.posthog.com",
-    "SENTRY_DSN": "",
+    "SENTRY_DSN": "https://8f18b25596d44220f2266912e401b8dc@o4512696957992960.ingest.de.sentry.io/4512697161547856",
     "SENTRY_ENVIRONMENT": "production",
     "EMAIL_FROM": "Gamer's Exile <hello@mail.gamersexile.net>",
     "EMAIL_REPLY_TO": "hello@gamersexile.net"
