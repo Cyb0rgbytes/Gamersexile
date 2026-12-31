@@ -1,17 +1,17 @@
-# Graph Report - Gamers Exile Website  (2026-12-16)
+# Graph Report - GamersExile-integrations  (2026-12-31)
 
 ## Corpus Check
-- 320 files · ~207,777 words
+- 340 files · ~213,054 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 5 file(s) not represented in the graph (top: (none) 2, .example 1, .ico 1)
+- Unclassified: 6 file(s) not represented in the graph (top: (none) 3, .example 1, .ico 1)
 
 ## Summary
-- 3300 nodes · 6352 edges · 229 communities (68 shown, 161 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 27 edges (avg confidence: 0.87)
+- 3401 nodes · 6545 edges · 240 communities (78 shown, 162 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7a94b10b`
+- Built from commit: `556b8e0d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,19 +25,19 @@
 - constants.ts
 - legal/index.ts
 - well-known.ts
-- UploadForm.tsx
-- leaderboard/page.tsx
+- Gamer's Exile
+- [id]/page.tsx
+- usePrefersReducedMotion
 - Hero.tsx
-- community/page.tsx
 - mee6.ts
 - Gamers Exile: Phase 2 summary
 - server.ts
-- package.json
+- overrides
 - getDictionary
 - package.json
 - clips/actions.ts
-- leaderboard/page.tsx
-- securityEvent
+- community/page.tsx
+- clips/queries.ts
 - Console
 - TransformStream
 - URL
@@ -61,12 +61,12 @@
 - fr/index.ts
 - ru/index.ts
 - zh-CN/index.ts
-- fill
+- account/page.tsx
 - Blob
 - Body
 - FormData
 - URLPattern
-- custom-worker.ts
+- db/index.ts
 - scripts
 - error.tsx
 - DurableObjectState
@@ -109,7 +109,7 @@
 - ReadableStreamDefaultReader
 - TextDecoder
 - tracing
-- eslint.config.mjs
+- CaptainPanel.tsx
 - AiGateway
 - Comment
 - DurableObjectFacets
@@ -220,13 +220,13 @@
 - __RPC_TARGET_BRAND
 - __WORKER_ENTRYPOINT_BRAND
 - __WORKFLOW_ENTRYPOINT_BRAND
-- transcode.ts
+- useVideoPrep
 - media.ts
 - HeaderBar.tsx
 - checks.yml
 - creators/page.tsx
 - getDb
-- tournaments/page.tsx
+- Countdown.tsx
 - mcp.ts
 - agent/index.ts
 - markdown.ts
@@ -234,7 +234,7 @@
 - search.ts
 - Compliance, security and UX pass: report
 - http.ts
-- teams/page.tsx
+- fill
 - progress-summary.md
 - Gamers Exile: progress summary
 - 3. Phase 3: launch, security and compliance
@@ -245,15 +245,26 @@
 - dictionaries.ts
 - EventContext
 - EventPluginContext
+- relay.ts
+- teams/config.ts
+- observe/client.ts
+- account/actions.ts
+- CookieNotice.tsx
+- welcome.ts
+- teams/queries.ts
+- scrub.ts
+- Integrations: PostHog, Sentry, Resend
+- SmoothScroll.tsx
+- PlaceholderNotice.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `getDictionary()` - 92 edges
 2. `getLocale()` - 72 edges
 3. `fill()` - 59 edges
 4. `localePath()` - 58 edges
-5. `next` - 57 edges
+5. `next` - 58 edges
 6. `getDb()` - 56 edges
-7. `react` - 51 edges
+7. `react` - 52 edges
 8. `PageHeader()` - 35 edges
 9. `NotchButton()` - 34 edges
 10. `Reveal()` - 30 edges
@@ -273,19 +284,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (229 total, 161 thin omitted)
+## Communities (240 total, 162 thin omitted)
 
 ### Community 0 - "cloudflare-env.d.ts"
 Cohesion: 0.00
 Nodes (963): AgentMemoryGetSummaryOptions, AgentMemoryGetSummaryResponse, AgentMemoryIncomingMemory, AgentMemoryIngestOptions, AgentMemoryListMemoriesOptions, AgentMemoryListMemoriesResult, AgentMemoryMemory, AgentMemoryMemoryListEntry (+955 more)
 
 ### Community 1 - "teams/actions.ts"
-Cohesion: 0.07
-Nodes (83): DiscordForm(), CaptainPanelProps, ConfirmAction(), Props, buttonClass, describedBy(), Field(), fieldError() (+75 more)
+Cohesion: 0.18
+Nodes (33): createInvite(), createTeam(), disbandTeam(), ensureDiscord(), fail(), failWithField(), FieldError, inviteToken() (+25 more)
 
 ### Community 2 - "tournaments/page.tsx"
-Cohesion: 0.15
-Nodes (21): NotFound(), RedSun(), RedSunProps, pagoda(), rng(), Skyline(), SkylineProps, GATE (+13 more)
+Cohesion: 0.14
+Nodes (28): NotFound(), COMING_SOON_SLOTS, TournamentsPage(), RedSun(), RedSunProps, pagoda(), rng(), Skyline() (+20 more)
 
 ### Community 3 - "ServiceWorkerGlobalScope"
 Cohesion: 0.04
@@ -296,12 +307,12 @@ Cohesion: 0.04
 Nodes (12): CloseEvent, CustomEvent, EmailEvent, ErrorEvent, Event, ExtendableEvent, FetchEvent, MessageEvent (+4 more)
 
 ### Community 5 - "types/index.ts"
-Cohesion: 0.08
-Nodes (30): BAND_JP, BELONGING, ENTRY_STEPS, EVENTS, HIGHLIGHTS, JOIN_STEPS, PILLARS, VALUES (+22 more)
+Cohesion: 0.10
+Nodes (25): DrawOnScroll(), Bracket(), MatchCard(), BRACKET_ROUNDS, FEATURED_TOURNAMENT, FINISHED_TOURNAMENTS, getTournamentStatus(), LIVE_TOURNAMENTS (+17 more)
 
 ### Community 6 - "constants.ts"
-Cohesion: 0.07
-Nodes (40): POST(), Action, ModerationActionsProps, FlagIcon(), ReportButton(), ReportButtonProps, UploadFormProps, ActionResult (+32 more)
+Cohesion: 0.06
+Nodes (42): EditClipForm(), onSubmit(), Labels, Props, Action, ModerationActions(), run(), ModerationActionsProps (+34 more)
 
 ### Community 7 - "legal/index.ts"
 Cohesion: 0.12
@@ -311,21 +322,21 @@ Nodes (30): CookiesPage(), generateMetadata(), generateMetadata(), PrivacyPage()
 Cohesion: 0.07
 Nodes (34): AI_TRAINING_BOTS, dynamic, ROBOTS, ModelContext, WebMcpTool, AGENT_META, CONTENT_SIGNAL, DOCS_PATH (+26 more)
 
-### Community 9 - "UploadForm.tsx"
+### Community 9 - "Gamer's Exile"
 Cohesion: 0.29
 Nodes (7): Before launch — required, Content, Design system notes, Gamer's Exile, Stack, Verified, Where things live
 
-### Community 10 - "leaderboard/page.tsx"
-Cohesion: 0.13
-Nodes (28): AdminClipsPage(), ClipPage(), generateMetadata(), loadVisible, Params, Avatar(), AvatarProps, hueOf() (+20 more)
-
-### Community 11 - "Hero.tsx"
+### Community 10 - "[id]/page.tsx"
 Cohesion: 0.12
-Nodes (18): Petal, Sakura(), SakuraProps, GlitchText(), GlitchTextProps, DrawOnScrollProps, SmoothScroll(), Hero() (+10 more)
+Nodes (29): ClipPage(), loadVisible, Params, Avatar(), AvatarProps, hueOf(), DeleteClipButton(), ShareButton() (+21 more)
 
-### Community 12 - "community/page.tsx"
-Cohesion: 0.16
-Nodes (20): CommunityPage(), JoinPage(), LogoLockup(), LogoLockupProps, ServerLogo(), ServerLogoProps, Footer(), PageHeader() (+12 more)
+### Community 11 - "usePrefersReducedMotion"
+Cohesion: 0.22
+Nodes (12): Petal, SakuraProps, GlitchText(), GlitchTextProps, Accordion(), getServerSnapshot(), getSnapshot(), noopSubscribe() (+4 more)
+
+### Community 12 - "Hero.tsx"
+Cohesion: 0.27
+Nodes (5): Sakura(), BrushRevealProps, DrawOnScrollProps, ParallaxLayerProps, Hero()
 
 ### Community 13 - "mee6.ts"
 Cohesion: 0.14
@@ -336,48 +347,48 @@ Cohesion: 0.15
 Nodes (13): 1. What this phase delivered, 2. Decisions made with the owner, 3. How it's built, 4. Verification, 5. Open items for the owner, 6. Suggested next phase, Clips, Content cleanup (start of the phase) (+5 more)
 
 ### Community 15 - "server.ts"
-Cohesion: 0.22
-Nodes (28): POST(), PUT(), DELETE(), PUT(), CLIP_ID_RE, isThumbMime(), ThumbMime, UPLOADS_PER_DAY (+20 more)
+Cohesion: 0.18
+Nodes (34): POST(), PUT(), DELETE(), PUT(), POST(), isThumbMime(), isVideoMime(), normaliseDescription() (+26 more)
 
-### Community 16 - "package.json"
-Cohesion: 0.15
-Nodes (12): gsap@^3.13.0, @types/negotiator@^0.6.5, @types/react-dom@^19, name, cookie, overrides, @opennextjs/aws, private (+4 more)
+### Community 16 - "overrides"
+Cohesion: 0.29
+Nodes (7): ws, terser, cookie, overrides, miniflare, @node-minify/terser, @opennextjs/aws
 
 ### Community 17 - "getDictionary"
-Cohesion: 0.17
-Nodes (37): generateMetadata(), generateMetadata(), EditClipPage(), generateMetadata(), Params, generateMetadata(), NewClipPage(), generateMetadata() (+29 more)
+Cohesion: 0.14
+Nodes (42): generateMetadata(), AdminClipsPage(), generateMetadata(), EditClipPage(), generateMetadata(), Params, generateMetadata(), generateMetadata() (+34 more)
 
 ### Community 18 - "package.json"
-Cohesion: 0.12
-Nodes (15): devDependencies, drizzle-kit@^0.31.11, tailwindcss@^4, @tailwindcss/postcss@^4, @types/node@^20, @types/react@^19, typescript@^5, wrangler@^4.166.0 (+7 more)
+Cohesion: 0.09
+Nodes (27): eslintConfig, devDependencies, drizzle-kit@^0.31.11, eslint@^9.39.5, eslint-config-next@^16.4.6, tailwindcss@^4, @tailwindcss/postcss@^4, @types/negotiator@^0.6.5 (+19 more)
 
 ### Community 19 - "clips/actions.ts"
-Cohesion: 0.19
-Nodes (23): onSubmit(), run(), react(), isEstablishedAccount(), ClipEdit, deleteClip(), fail(), moderateClip() (+15 more)
+Cohesion: 0.27
+Nodes (20): isEstablishedAccount(), ClipEdit, deleteClip(), fail(), moderateClip(), publishedClip(), reactionCount(), reportClip() (+12 more)
 
-### Community 20 - "leaderboard/page.tsx"
-Cohesion: 0.14
-Nodes (27): LeaderboardPage(), revalidate, HomePage(), HankoSeal(), HankoSealProps, KanjiRail(), KanjiRailProps, PageHeaderProps (+19 more)
+### Community 20 - "community/page.tsx"
+Cohesion: 0.15
+Nodes (30): CommunityPage(), JoinPage(), HomePage(), KanjiRail(), KanjiRailProps, PageHeader(), PageHeaderProps, BrushReveal() (+22 more)
 
-### Community 21 - "securityEvent"
-Cohesion: 0.14
-Nodes (19): ClipCardProps, ReactionBarProps, ReactionIconProps, STROKE, ReactionState, PAGE_SIZE, ReactionCounts, ReactionKind (+11 more)
+### Community 21 - "clips/queries.ts"
+Cohesion: 0.23
+Nodes (12): ClipCardProps, countsOf(), ReactionCounts, ClipSummary, getClip(), listClips(), ModerationItem, moderationQueue() (+4 more)
 
 ### Community 23 - "TransformStream"
 Cohesion: 0.10
 Nodes (7): CompressionStream, DecompressionStream, FixedLengthStream, IdentityTransformStream, TextDecoderStream, TextEncoderStream, TransformStream
 
 ### Community 25 - "dependencies"
-Cohesion: 0.11
-Nodes (18): dependencies, @clerk/nextjs@^7.10.7, drizzle-orm@^0.45.4, @formatjs/intl-localematcher@^0.10.2, @gsap/react@^2.1.2, lenis@^1.3.26, mediabunny@^1.66.5, negotiator@^1.1.0 (+10 more)
+Cohesion: 0.09
+Nodes (22): dependencies, @clerk/nextjs@^7.10.7, drizzle-orm@^0.45.4, @formatjs/intl-localematcher@^0.10.2, gsap@^3.13.0, @gsap/react@^2.1.2, lenis@^1.3.26, mediabunny@^1.66.5 (+14 more)
 
 ### Community 26 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 27 - "i18n/config.ts"
-Cohesion: 0.19
-Nodes (13): CONTENT_UPDATED, PAGES, sitemap(), DEFAULT_LOCALE, isLocale(), LOCALE_COOKIE, LOCALE_NAMES, LOCALE_SHORT (+5 more)
+Cohesion: 0.18
+Nodes (14): CONTENT_UPDATED, PAGES, sitemap(), rememberLocale(), DEFAULT_LOCALE, isLocale(), LOCALE_COOKIE, LOCALE_NAMES (+6 more)
 
 ### Community 28 - "ArtifactsRepo"
 Cohesion: 0.12
@@ -387,29 +398,29 @@ Nodes (4): ArtifactsRepo, Disposable, HyperdriveDynamic, WorkflowInstanceSubscri
 Cohesion: 0.14
 Nodes (13): mcpServers, uses, models, apiKey, model, name, provider, uses (+5 more)
 
-### Community 45 - "fill"
-Cohesion: 0.16
-Nodes (26): AccountPage(), InvitePage(), generateMetadata(), TeamPage(), MarketingForm(), Avatar(), hueOf(), Block() (+18 more)
+### Community 45 - "account/page.tsx"
+Cohesion: 0.26
+Nodes (15): AccountPage(), generateMetadata(), TeamPage(), MarketingForm(), Avatar(), hueOf(), regionLabel(), roleLabel() (+7 more)
 
 ### Community 47 - "Body"
 Cohesion: 0.15
 Nodes (3): Body, Request, Response
 
-### Community 50 - "custom-worker.ts"
-Cohesion: 0.14
-Nodes (13): CLIP_STATUSES, clipReactions, clipReports, clips, now, profiles, ReactionKind, REACTIONS (+5 more)
+### Community 50 - "db/index.ts"
+Cohesion: 0.10
+Nodes (17): hasAcceptedTerms(), CLIP_STATUSES, clipReactions, clipReports, clips, now, profiles, ReactionKind (+9 more)
 
 ### Community 51 - "scripts"
-Cohesion: 0.15
-Nodes (13): scripts, build, cf-typegen, db:generate, db:migrate:local, db:migrate:remote, deploy, dev (+5 more)
+Cohesion: 0.14
+Nodes (14): scripts, build, cf-typegen, db:generate, db:migrate:local, db:migrate:remote, deploy, dev (+6 more)
 
 ### Community 52 - "error.tsx"
-Cohesion: 0.20
-Nodes (4): copyFor(), Error(), ErrorCopy, ERRORS
+Cohesion: 0.15
+Nodes (6): copyFor(), Error(), ErrorCopy, ERRORS, reportError(), Window
 
 ### Community 55 - "next"
-Cohesion: 0.11
-Nodes (24): ClipsPage(), one(), SearchParams, EditClipForm(), Labels, Props, GalleryControls(), tab() (+16 more)
+Cohesion: 0.15
+Nodes (17): GalleryControls(), tab(), GalleryControlsProps, LocaleLink(), Props, ConsentForm(), Props, ConsentRedirect() (+9 more)
 
 ### Community 56 - "StreamError"
 Cohesion: 0.18
@@ -420,20 +431,20 @@ Cohesion: 0.22
 Nodes (3): ByteLengthQueuingStrategy, CountQueuingStrategy, QueuingStrategy
 
 ### Community 68 - "check-i18n.mjs"
-Cohesion: 0.15
-Nodes (8): flat(), locales, namespaces, only, envFile, hits, lines, removed
+Cohesion: 0.11
+Nodes (10): flat(), locales, namespaces, only, live, out, envFile, hits (+2 more)
 
 ### Community 77 - "UploadForm.tsx"
-Cohesion: 0.11
-Nodes (22): Loaded, Phase, RecutLabels, RecutVideo(), load(), save(), fmt(), Props (+14 more)
+Cohesion: 0.08
+Nodes (34): Loaded, Phase, RecutLabels, RecutVideo(), load(), save(), fmt(), Props (+26 more)
 
 ### Community 81 - "layout.tsx"
-Cohesion: 0.09
-Nodes (26): AuthProvider(), chakra, fontVars, inter, jetbrains, notoSc, plexArabic, RootLayout() (+18 more)
+Cohesion: 0.11
+Nodes (18): AuthProvider(), chakra, fontVars, inter, jetbrains, notoSc, plexArabic, RootLayout() (+10 more)
 
-### Community 93 - "eslint.config.mjs"
-Cohesion: 0.33
-Nodes (5): eslintConfig, eslint@^9.39.5, eslint-config-next@^16.4.6, eslint, eslint-config-next
+### Community 93 - "CaptainPanel.tsx"
+Cohesion: 0.17
+Nodes (26): DiscordForm(), Block(), CaptainPanel(), CaptainPanelProps, invitePath(), ConfirmAction(), Props, CopyButton() (+18 more)
 
 ### Community 113 - "allowScripts"
 Cohesion: 0.40
@@ -456,36 +467,36 @@ Cohesion: 0.67
 Nodes (3): RequestInitCfPropertiesVaryAcceptHeader, RequestInitCfPropertiesVaryAcceptLanguageHeader, RequestInitCfPropertiesVaryHeader
 
 ### Community 161 - "guard.ts"
-Cohesion: 0.16
-Nodes (20): GET(), originOf(), pathOf(), POST(), Report, POST(), deleteUserData(), exportUserData() (+12 more)
+Cohesion: 0.19
+Nodes (18): GET(), originOf(), pathOf(), POST(), Report, POST(), deleteUserData(), exportUserData() (+10 more)
 
-### Community 204 - "transcode.ts"
-Cohesion: 0.12
-Nodes (15): noSubscribe(), useVideoPrep(), get(), canProcessVideo(), createTranscoder(), ask(), MAX_SOURCE_BYTES, MIN_CLIP_S (+7 more)
+### Community 204 - "useVideoPrep"
+Cohesion: 0.20
+Nodes (7): noSubscribe(), useVideoPrep(), get(), canProcessVideo(), createTranscoder(), ask(), Transcoder
 
 ### Community 205 - "media.ts"
-Cohesion: 0.26
+Cohesion: 0.23
 Nodes (10): Ctx, GET(), HEAD(), Ctx, GET(), HEAD(), notFound(), parseRange() (+2 more)
 
 ### Community 206 - "HeaderBar.tsx"
-Cohesion: 0.17
-Nodes (20): LanguageSwitcher(), choose(), rememberLocale(), BAR, HeaderBar(), HeaderLabels, MORE, MoreMenu() (+12 more)
+Cohesion: 0.14
+Nodes (23): LogoLockup(), LogoLockupProps, ServerLogo(), ServerLogoProps, LanguageSwitcher(), choose(), Header(), HeaderAuth() (+15 more)
 
 ### Community 207 - "checks.yml"
 Cohesion: 0.08
 Nodes (24): env, runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group, NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY (+16 more)
 
 ### Community 208 - "creators/page.tsx"
-Cohesion: 0.23
-Nodes (19): CreatorsPage(), ComingSoonCreatorCard(), ComingSoonCreatorLabels, comingSoonCreatorLabels(), CreatorCard(), CreatorCardLabels, creatorCardLabels(), PLATFORM_NAMES (+11 more)
+Cohesion: 0.12
+Nodes (29): CreatorsPage(), ComingSoonCreatorCard(), ComingSoonCreatorLabels, comingSoonCreatorLabels(), CreatorCard(), CreatorCardLabels, creatorCardLabels(), PLATFORM_NAMES (+21 more)
 
 ### Community 209 - "getDb"
-Cohesion: 0.22
-Nodes (18): Platform, acceptTerms(), clearDiscordUsername(), fail(), nowS(), setMarketingConsent(), AuthError, isAdmin() (+10 more)
+Cohesion: 0.38
+Nodes (10): Platform, AuthError, isAdmin(), Profile, requireAdmin(), requireUserId(), setDiscordUsername(), syncProfile() (+2 more)
 
-### Community 210 - "tournaments/page.tsx"
-Cohesion: 0.21
-Nodes (16): COMING_SOON_SLOTS, TournamentsPage(), ComingSoonCard(), seedOf(), TournamentCard(), Arrow(), Chip(), Countdown() (+8 more)
+### Community 210 - "Countdown.tsx"
+Cohesion: 0.38
+Nodes (6): Countdown(), CountdownLabels, CountdownProps, diff(), pad(), Parts
 
 ### Community 211 - "mcp.ts"
 Cohesion: 0.20
@@ -515,9 +526,9 @@ Nodes (11): 1. Why rotate the Clerk production secret key, 2. Status of every it
 Cohesion: 0.25
 Nodes (8): BASE_HEADERS, ReplyOptions, EDGE_CACHE_HEADER, EDGE_CACHEABLE, EDGE_NO_STORE, isEdgeCacheable(), STATIC_PATH, withEdgeCachePolicy()
 
-### Community 218 - "teams/page.tsx"
-Cohesion: 0.31
-Nodes (9): one(), queryString(), readFilters(), TeamsPage(), signInHref(), FilterValues, TeamFilters(), GAME_KEYS (+1 more)
+### Community 218 - "fill"
+Cohesion: 0.14
+Nodes (26): LeaderboardPage(), revalidate, InvitePage(), one(), queryString(), readFilters(), TeamsPage(), Panel() (+18 more)
 
 ### Community 219 - "progress-summary.md"
 Cohesion: 0.31
@@ -547,25 +558,65 @@ Nodes (7): 3. What changed, Brand assets (supplied by the owner), Discord and do
 Cohesion: 0.47
 Nodes (5): cache, deepMerge(), getDictionaryFor(), isPlainObject(), loaders
 
+### Community 229 - "relay.ts"
+Cohesion: 0.15
+Nodes (15): Dsn, empty(), envelopeRequest(), eventsRequest(), handleRelay(), parseDsn(), readCapped(), RELAY_PREFIX (+7 more)
+
+### Community 230 - "teams/config.ts"
+Cohesion: 0.16
+Nodes (15): FIELDS, FilterValues, DESCRIPTION_MAX, DISCORD_RE, INVITE_EXPIRY_DAYS, INVITE_MAX_USES, NAME_MAX, NAME_MIN (+7 more)
+
+### Community 231 - "observe/client.ts"
+Cohesion: 0.20
+Nodes (17): browser(), campaign, cleanPath(), Config, flush(), optedOut(), ours(), pageview() (+9 more)
+
+### Community 232 - "account/actions.ts"
+Cohesion: 0.27
+Nodes (12): acceptTerms(), clearDiscordUsername(), deleteAccount(), fail(), nowS(), setMarketingConsent(), ConsentState, DELETE_CONFIRM_WORD (+4 more)
+
+### Community 233 - "CookieNotice.tsx"
+Cohesion: 0.29
+Nodes (11): CookieNotice(), choose(), AnalyticsChoice, askAgain(), listeners, onAskAgain(), read(), saveAnalyticsChoice() (+3 more)
+
+### Community 234 - "welcome.ts"
+Cohesion: 0.29
+Nodes (10): Email, EmailEnv, emailOn(), EmailResult, escapeHtml(), Letter, letter(), p() (+2 more)
+
+### Community 235 - "teams/queries.ts"
+Cohesion: 0.20
+Nodes (10): CARD_AVATARS, TEAMS_PAGE_SIZE, escapeLike(), Invite, InviteLookup, listTeams(), RosterEntry, Team (+2 more)
+
+### Community 236 - "scrub.ts"
+Cohesion: 0.32
+Nodes (6): send(), ErrorEvent, PATTERNS, scrubEvent(), @sentry/browser@11.21.0, @sentry/browser
+
+### Community 237 - "Integrations: PostHog, Sentry, Resend"
+Cohesion: 0.33
+Nodes (5): Integrations: PostHog, Sentry, Resend, Local development, PostHog, Resend, Sentry
+
+### Community 238 - "SmoothScroll.tsx"
+Cohesion: 0.40
+Nodes (3): SmoothScroll(), motion@^13.0.0, motion
+
 ## Knowledge Gaps
 - **12 isolated node(s):** `RFC-5246`, `RFC-2253`, `RFC-9440`, `RFC-3339`, `RFC-8288` (+7 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2160 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **161 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2201 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **162 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `teams/actions.ts`, `constants.ts`, `legal/index.ts`, `well-known.ts`, `next.config.ts`, `leaderboard/page.tsx`, `Hero.tsx`, `community/page.tsx`, `server.ts`, `package.json`, `getDictionary`, `clips/actions.ts`, `leaderboard/page.tsx`, `dependencies`, `i18n/config.ts`, `guard.ts`, `fill`, `UploadForm.tsx`, `HeaderBar.tsx`, `creators/page.tsx`, `layout.tsx`, `tournaments/page.tsx`, `getDb`, `teams/page.tsx`, `dictionaries.ts`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
+- **Why does `WorkerEntrypoint` connect `WorkerEntrypoint` to `cloudflare-env.d.ts`?**
+  _High betweenness centrality (0.469) - this node is a cross-community bridge._
 - **What connects `RFC-5246`, `RFC-2253`, `RFC-9440` to the rest of the system?**
   _12 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `cloudflare-env.d.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.002068252326783868 - nodes in this community are weakly interconnected._
-- **Why does `AbortSignal` connect `ServiceWorkerGlobalScope` to `cloudflare-env.d.ts`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Should `teams/actions.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.06775383420695011 - nodes in this community are weakly interconnected._
-- **Why does `BrowserRunDevtools` connect `BrowserRunDevtools` to `cloudflare-env.d.ts`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `teams/actions.ts`, `tournaments/page.tsx`, `constants.ts`, `legal/index.ts`, `well-known.ts`, `next.config.ts`, `[id]/page.tsx`, `Hero.tsx`, `server.ts`, `getDictionary`, `package.json`, `clips/actions.ts`, `community/page.tsx`, `dependencies`, `i18n/config.ts`, `guard.ts`, `account/page.tsx`, `UploadForm.tsx`, `HeaderBar.tsx`, `creators/page.tsx`, `layout.tsx`, `fill`, `dictionaries.ts`, `account/actions.ts`, `teams/queries.ts`?**
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
 - **Should `tournaments/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1471264367816092 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1402439024390244 - nodes in this community are weakly interconnected._
+- **Why does `server-only` connect `guard.ts` to `dictionaries.ts`, `welcome.ts`, `teams/queries.ts`, `media.ts`, `mee6.ts`, `server.ts`, `getDb`, `db/index.ts`, `package.json`, `clips/queries.ts`, `dependencies`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Should `ServiceWorkerGlobalScope` be split into smaller, more focused modules?**
+  _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._

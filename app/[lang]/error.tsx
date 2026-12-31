@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { RedSun } from "@/components/art/RedSun";
 import { useLocale } from "@/lib/i18n/client";
+import { reportError } from "@/lib/observe/idle";
 import { fill, type Locale } from "@/lib/i18n/config";
 import en from "@/dictionaries/en/errors.json";
 import ar from "@/dictionaries/ar/errors.json";
@@ -53,6 +54,7 @@ export default function Error({
 
   useEffect(() => {
     console.error(error);
+    reportError(error);
   }, [error]);
 
   return (

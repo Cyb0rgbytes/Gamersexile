@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AnalyticsChoiceButton } from "@/components/legal/CookieNotice";
 import { LocaleLink as Link } from "@/components/i18n/LocaleLink";
 import { LogoLockup } from "@/components/brand/LogoLockup";
 import { SocialIcon } from "@/components/ui/SocialIcon";
@@ -136,6 +137,7 @@ export async function Footer() {
                   {f[k]}
                 </Link>
               ))}
+              <AnalyticsChoiceButton label={t.common.cookieNotice.change} className="text-bone-dim transition-colors hover:text-crimson-hot" />
             </nav>
           </div>
           <p lang="ja" className="font-jp text-xs tracking-[0.3em] text-bone-faint">

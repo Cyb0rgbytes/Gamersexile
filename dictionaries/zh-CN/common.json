@@ -122,9 +122,11 @@
     "onPlatform": "{name} 的 {platform}"
   },
   "cookieNotice": {
-    "label": "Cookie 提示",
-    "text": "Gamers Exile 仅使用登录、语言设置和安全所必需的 Cookie。没有跟踪，没有广告。",
+    "label": "您对访问统计的选择",
+    "text": "Gamers Exile 仅使用登录、语言设置和安全所必需的 Cookie。是否也允许我们统计访问量并接收错误报告？不使用 Cookie，没有广告，也不会建立您的个人画像。",
     "policy": "Cookie 政策",
-    "ok": "知道了"
+    "allow": "允许",
+    "decline": "不允许",
+    "change": "访问统计选择"
   }
 }

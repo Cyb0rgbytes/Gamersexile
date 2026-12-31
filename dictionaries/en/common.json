@@ -122,9 +122,11 @@
     "onPlatform": "{name} on {platform}"
   },
   "cookieNotice": {
-    "label": "Cookie notice",
-    "text": "Gamers Exile only uses cookies that are needed for sign-in, your language and security. No tracking or ads.",
+    "label": "Your choice on analytics",
+    "text": "Gamers Exile uses only the cookies it needs for sign-in, your language and security. May we also count visits and receive error reports? No cookies, no ads, no profile of you.",
     "policy": "Cookie Policy",
-    "ok": "OK"
+    "allow": "Allow",
+    "decline": "No thanks",
+    "change": "Analytics choice"
   }
 }

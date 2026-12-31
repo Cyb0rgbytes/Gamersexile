@@ -8,7 +8,7 @@ import { buttonClass } from "@/components/teams/fields";
 import { richFill } from "@/components/ui/RichText";
 import { acceptTerms } from "@/lib/account/actions";
 import type { ConsentState } from "@/lib/account/config";
-import { useLocalePath } from "@/lib/i18n/client";
+import { useLocale, useLocalePath } from "@/lib/i18n/client";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 /* The acceptance step every member passes once per Terms version. Two
@@ -32,6 +32,7 @@ export function ConsentForm({ t, tTeams, next, marketing }: Props) {
   const { user } = useUser();
   const router = useRouter();
   const toLocale = useLocalePath();
+  const locale = useLocale();
   const uid = useId();
 
   useEffect(() => {
@@ -45,6 +46,7 @@ export function ConsentForm({ t, tTeams, next, marketing }: Props) {
 
   return (
     <form action={action} noValidate className="space-y-5">
+      <input type="hidden" name="locale" value={locale} />
       {next && <input type="hidden" name="next" value={next} />}
 
       <fieldset className="space-y-4">

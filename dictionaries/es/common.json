@@ -122,9 +122,11 @@
     "onPlatform": "{name} en {platform}"
   },
   "cookieNotice": {
-    "label": "Aviso de cookies",
-    "text": "Gamers Exile solo usa las cookies necesarias para iniciar sesión, tu idioma y la seguridad. Sin rastreo ni anuncios.",
+    "label": "Tu elección sobre estadísticas",
+    "text": "Gamers Exile solo usa las cookies necesarias para iniciar sesión, tu idioma y la seguridad. ¿Podemos también contar visitas y recibir informes de errores? Sin cookies, sin anuncios y sin crear un perfil tuyo.",
     "policy": "Política de cookies",
-    "ok": "Entendido"
+    "allow": "Permitir",
+    "decline": "No, gracias",
+    "change": "Elección de estadísticas"
   }
 }

@@ -54,6 +54,8 @@
       "bucket_name": "gamersexile-opennext-cache"
     }
   ],
+  // The version id, used as the Sentry release when BUILD_SHA is not set.
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "images": {
     "binding": "IMAGES"
   },
@@ -62,12 +64,21 @@
   "ratelimits": [
     { "name": "RL_ACTIONS", "namespace_id": "47001", "simple": { "limit": 30, "period": 60 } },
     { "name": "RL_UPLOAD", "namespace_id": "47002", "simple": { "limit": 60, "period": 60 } },
-    { "name": "RL_PUBLIC", "namespace_id": "47003", "simple": { "limit": 20, "period": 60 } }
+    { "name": "RL_PUBLIC", "namespace_id": "47003", "simple": { "limit": 20, "period": 60 } },
+    { "name": "RL_RELAY", "namespace_id": "47004", "simple": { "limit": 120, "period": 60 } }
   ],
   "vars": {
     // Public values. Secrets (CLERK_SECRET_KEY) are set with
     //   npx wrangler secret put CLERK_SECRET_KEY
-    "MEE6_GUILD_ID": ""
+    "MEE6_GUILD_ID": "",
+    // Page counts, error reports and email (docs/INTEGRATIONS.md). The key and the
+    // DSN are public by design; empty means off. RESEND_API_KEY is a secret.
+    "POSTHOG_KEY": "",
+    "POSTHOG_HOST": "https://eu.i.posthog.com",
+    "SENTRY_DSN": "",
+    "SENTRY_ENVIRONMENT": "production",
+    "EMAIL_FROM": "Gamer's Exile <hello@mail.gamersexile.net>",
+    "EMAIL_REPLY_TO": "hello@gamersexile.net"
   },
   "observability": { "enabled": true }
 }

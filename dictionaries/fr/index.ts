@@ -12,6 +12,7 @@ import teams from "./teams.json";
 import clips from "./clips.json";
 import leaderboard from "./leaderboard.json";
 import admin from "./admin.json";
+import email from "./email.json";
 
-const dictionary = { common, home, tournaments, creators, community, join, errors, auth, teams, clips, leaderboard, admin };
+const dictionary = { common, home, tournaments, creators, community, join, errors, auth, teams, clips, leaderboard, admin, email };
 export default dictionary;

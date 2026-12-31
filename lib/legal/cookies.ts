@@ -1,16 +1,17 @@
 import type { LegalDoc } from "./types";
 
 /* Cookie Policy. Lists every cookie and browser-storage item the site sets
- * today. All are strictly necessary, so the cookie notice informs rather than
- * asks. Adding ANY analytics, advertising or optional cookie needs a consent
- * banner with equal Accept / Reject first, and an update here. */
+ * today. The cookies are all strictly necessary. Cookieless page counts and
+ * browser error reports load only after "Allow" in the consent banner
+ * (components/legal/CookieNotice). Anything else optional needs its own yes
+ * there first, and an update here. */
 
 export const cookiesEn: LegalDoc = {
   eyebrow: "Cookies",
   title: "Cookie Policy",
   lead: "The cookies and browser storage Gamers Exile uses, and why none of them track you.",
   metaDescription:
-    "The cookies and local storage Gamers Exile uses: only what is strictly necessary for sign-in, language, security and your display choices. No analytics or tracking.",
+    "The cookies and local storage Gamers Exile uses: only what is strictly necessary for sign-in, language, security and your display choices, plus page counts only if you allow them. No tracking.",
   updatedLabel: "Last updated",
   contentsLabel: "Contents",
   sections: [
@@ -48,7 +49,7 @@ export const cookiesEn: LegalDoc = {
           table: {
             head: ["Item", "Purpose", "Lasts"],
             rows: [
-              ["ge_cookie_notice", "Remembers that you closed the cookie notice", "Until you clear your browser data"],
+              ["ge_analytics", "Remembers whether you allowed page counts and error reports", "Until you clear your browser data"],
               ["ge_theme", "Remembers whether you chose the light or dark theme", "Until you clear your browser data"],
             ],
           },
@@ -70,7 +71,7 @@ export const cookiesEn: LegalDoc = {
       heading: "No tracking",
       blocks: [
         {
-          p: "We use no analytics, advertising, social media or other tracking cookies, pixels or scripts. Because everything above is strictly necessary, the law doesn't require us to ask for consent, so our cookie notice simply tells you about them. If we ever want to use optional cookies, we will ask first, with Accept and Reject options of equal weight, load nothing optional before you choose, and let you change your choice at any time.",
+          p: "We use no advertising, social media or other tracking cookies, pixels or scripts. With your permission only, we count the pages opened (through PostHog) and receive a report when a page breaks (through Sentry). Both go through gamersexile.net, set no cookies and build no profile of you. Nothing loads before you choose, Allow and No thanks are equal, and you can change your mind at any time with \"Analytics choice\" at the bottom of every page. If your browser sends Do Not Track or Global Privacy Control, we don't count your visit even if you allowed it.",
         },
       ],
     },
@@ -98,7 +99,7 @@ export const cookiesAr: LegalDoc = {
   title: "سياسة ملفات تعريف الارتباط",
   lead: "ملفات تعريف الارتباط وتخزين المتصفح التي يستخدمها Gamers Exile، ولماذا لا يتتبعك أي منها.",
   metaDescription:
-    "ملفات تعريف الارتباط والتخزين المحلي التي يستخدمها Gamers Exile: فقط ما هو ضروري لتسجيل الدخول واللغة والأمان وخيارات العرض. لا تحليلات ولا تتبع.",
+    "ملفات تعريف الارتباط والتخزين المحلي التي يستخدمها Gamers Exile: فقط ما هو ضروري لتسجيل الدخول واللغة والأمان وخيارات العرض، مع إحصاء للصفحات فقط إذا سمحت به. لا تتبع.",
   updatedLabel: "آخر تحديث",
   contentsLabel: "المحتويات",
   sections: [
@@ -136,7 +137,7 @@ export const cookiesAr: LegalDoc = {
           table: {
             head: ["العنصر", "الغرض", "المدة"],
             rows: [
-              ["ge_cookie_notice", "يتذكّر أنك أغلقت إشعار ملفات تعريف الارتباط", "حتى تمسح بيانات متصفحك"],
+              ["ge_analytics", "يتذكّر ما إذا سمحت بإحصاء الصفحات وتقارير الأخطاء", "حتى تمسح بيانات متصفحك"],
               ["ge_theme", "يتذكّر اختيارك للمظهر الفاتح أو الداكن", "حتى تمسح بيانات متصفحك"],
             ],
           },
@@ -158,7 +159,7 @@ export const cookiesAr: LegalDoc = {
       heading: "لا تتبع",
       blocks: [
         {
-          p: "لا نستخدم ملفات تعريف ارتباط أو وحدات بكسل أو برامج نصية للتحليلات أو الإعلانات أو مواقع التواصل أو أي تتبع آخر. ولأن كل ما سبق ضروري، لا يشترط القانون طلب موافقتك، لذا يكتفي إشعارنا بإعلامك بها. وإذا أردنا يومًا استخدام ملفات اختيارية، سنطلب موافقتك أولًا بخياري قبول ورفض متساويين، ولن نحمّل أي ملف اختياري قبل أن تختار، ويمكنك تغيير اختيارك في أي وقت.",
+          p: "لا نستخدم ملفات تعريف ارتباط أو وحدات بكسل أو برامج نصية للإعلانات أو مواقع التواصل أو أي تتبع آخر. وبإذنك فقط، نُحصي الصفحات المفتوحة (عبر PostHog) ونتلقى تقريرًا عند تعطّل صفحة (عبر Sentry). يمرّ كلاهما عبر gamersexile.net، ولا يضعان ملفات تعريف ارتباط ولا يبنيان ملفًا عنك. لا يُحمَّل شيء قبل أن تختار، وخيارا السماح والرفض متساويان، ويمكنك تغيير رأيك في أي وقت من \"خيار التحليلات\" أسفل كل صفحة. وإذا أرسل متصفحك إشارة Do Not Track أو Global Privacy Control فلن نُحصي زيارتك حتى إن سمحت.",
         },
       ],
     },

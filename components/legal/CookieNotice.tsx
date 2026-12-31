@@ -1,40 +1,36 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LocaleLink as Link } from "@/components/i18n/LocaleLink";
+import { askAgain, onAskAgain, saveAnalyticsChoice, useAnalyticsChoice } from "@/lib/analytics-choice";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { startWhenIdle } from "@/lib/observe/idle";
 
-/* Information notice, not a consent banner: every cookie the site sets is
- * strictly necessary (see /cookies). Dismissal is kept in localStorage, not a
- * cookie. If optional cookies are ever added, replace this with a consent
- * banner offering equal Accept / Reject before anything optional loads. */
-const KEY = "ge_cookie_notice";
-
-const readSeen = () => {
-  try {
-    return localStorage.getItem(KEY) === "1";
-  } catch {
-    return false;
-  }
-};
-const noSubscribe = () => () => {};
+/* Consent banner for the one optional thing on the site: cookieless page
+ * counts and browser error reports. Allow and No thanks are the same size and
+ * weight, and nothing optional loads before a yes. "Analytics choice" in the
+ * footer opens it again. */
+const BTN =
+  "clip-notch-sm flex-1 bg-crimson px-5 py-2 font-display text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-crimson-hot sm:flex-none";
 
 export function CookieNotice({ t }: { t: Dictionary["common"]["cookieNotice"] }) {
-  // Server render and hydration assume "seen", so the notice never flashes
-  // into static HTML; the real value is read on the client.
-  const seen = useSyncExternalStore(noSubscribe, readSeen, () => true);
-  const [dismissed, setDismissed] = useState(false);
-  const show = !seen && !dismissed;
+  const choice = useAnalyticsChoice();
+  const [reopened, setReopened] = useState(false);
+  const first = useRef<HTMLButtonElement>(null);
 
-  if (!show) return null;
+  useEffect(() => onAskAgain(() => setReopened(true)), []);
+  useEffect(() => {
+    if (reopened) first.current?.focus();
+  }, [reopened]);
+  useEffect(() => {
+    if (choice === "yes") startWhenIdle();
+  }, [choice]);
 
-  const dismiss = () => {
-    try {
-      localStorage.setItem(KEY, "1");
-    } catch {
-      // Storage blocked: the notice simply shows again next visit.
-    }
-    setDismissed(true);
+  if (choice !== null && !reopened) return null;
+
+  const choose = (value: "yes" | "no") => {
+    saveAnalyticsChoice(value);
+    setReopened(false);
   };
 
   return (
@@ -48,13 +44,23 @@ export function CookieNotice({ t }: { t: Dictionary["common"]["cookieNotice"] })
           {t.policy}
         </Link>
       </p>
-      <button
-        type="button"
-        onClick={dismiss}
-        className="clip-notch-sm shrink-0 bg-crimson px-5 py-2 font-display text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-crimson-hot"
-      >
-        {t.ok}
-      </button>
+      <div className="flex shrink-0 gap-2.5">
+        <button ref={first} type="button" onClick={() => choose("no")} className={BTN}>
+          {t.decline}
+        </button>
+        <button type="button" onClick={() => choose("yes")} className={BTN}>
+          {t.allow}
+        </button>
+      </div>
     </section>
+  );
+}
+
+/** The footer's way back to the choice. */
+export function AnalyticsChoiceButton({ label, className }: { label: string; className?: string }) {
+  return (
+    <button type="button" onClick={askAgain} className={className}>
+      {label}
+    </button>
   );
 }

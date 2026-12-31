@@ -6,6 +6,14 @@ interface __BaseEnv_CloudflareEnv {
 	NEXT_INC_CACHE_R2_BUCKET: R2Bucket;
 	DB: D1Database;
 	RL_ACTIONS: RateLimit;
+	RL_RELAY: RateLimit;
+	CF_VERSION_METADATA: WorkerVersionMetadata;
+	POSTHOG_KEY: string;
+	POSTHOG_HOST: string;
+	SENTRY_DSN: string;
+	SENTRY_ENVIRONMENT: string;
+	EMAIL_FROM: string;
+	EMAIL_REPLY_TO?: string;
 	RL_UPLOAD: RateLimit;
 	RL_PUBLIC: RateLimit;
 	IMAGES: ImagesBinding;
